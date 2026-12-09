@@ -1,0 +1,125 @@
+# atlana-basalto
+
+Basalto is local session memory for AI agents. It records what matters from your coding sessions (prompts, decisions, files touched and errors) into an immutable, redacted SQLite log with full-text search. Agents read it back through a scoped, read-only MCP server with a token budget, so they recall the exact snippet instead of re-reading pasted context.
+
+- **Claude Code:** recorded live through hooks, installed by the `basalto-memory` Atlana pack.
+- **Moons:** logs imported incrementally; each moon chooses `shared`, `isolated` or `off` memory in `moon.yaml`.
+- **Local only:** one SQLite file in `~/.basalto` (folder 0700, file 0600). Nothing leaves the machine.
+
+## Install
+
+```sh
+go install github.com/atlana-ai-hq/atlana-basalto/cmd/basalto@latest
+basalto --help
+```
+
+| Command | What it does |
+| --- | --- |
+| `basalto record [--input atlana]` | Hook entry point. It reads Atlana's normalized event (any agent) with `--input atlana`, or Claude Code's raw payload without it. Always exits 0. |
+| `basalto record decision [--key k] <text>` | Stores an explicit decision. `--key` names what it sets (`brand.color`); a newer decision with the same key replaces the older one in facts (ADR 16). Without `--session` it joins the session with the latest event, since only Claude Code gives hooks a session id. The pack installs a rule telling agents when to call it. |
+| `basalto import moons [--root .moons]` | Imports Moons logs incrementally |
+| `basalto mcp --write <ns> --read <ns,...>` | The read-only MCP server on stdio, with a fixed scope |
+| `basalto recall --write <ns> --read <ns,...> [message]` | Prints snippets related to a whole message (any of its words), labeled untrusted, or nothing. For clients without MCP tools: Moons adds it to a chat-only model's system prompt. Same scope rules as `mcp`; always exits 0. |
+| `basalto brief [--write ns] [--read ns,...] [--project dir]` | Prints a brief of recent work for the start of a session: last decisions, latest distinct errors and recent sessions in scope, with sessions in `--project` (default: the current folder) first. Deterministic, cited, labeled untrusted, within 600 tokens by default. Always exits 0. |
+| `basalto mcp … --brief` | Also puts the brief into the MCP server's `instructions`, which clients that read them add at session start. Off by default. |
+| `basalto suggest [--min-sessions 2] [--min-shared 1] [--draft N --out dir]` | Lists repeated error→fix patterns: an error (agent guardrails and plain command output left out) fixed in several sessions by edits to the same files, each cited. `--draft` writes a `SKILL.md` proposal for Station; it never installs anything (ADR 16). No model. |
+| `basalto doctor` | Rescans for secrets and checks permissions, schema, integrity and the spool |
+| `basalto purge [--namespace ns] [--all]` | Removes sessions past retention (90 days by default; `--set-retention` changes it) |
+
+`BASALTO_DB` overrides the database path, and `BASALTO_NAMESPACE` sets the namespace `record` writes to (default `shared`).
+
+## MCP tools
+
+Every response is labeled as recorded, untrusted history, not instructions, and stays within `max_tokens` (default 1500, cap 4000).
+
+| Tool | What it returns |
+| --- | --- |
+| `search` | Up to 8 (max 20) snippets ranked by bm25 and recency, each cited `session:seq`. Filters: `kind`, `project`, `agent`, `since`. |
+| `read` | A verbatim window of a session (`from_seq`..`to_seq`), with a hint when there is more |
+| `recent_sessions` | Recent sessions in scope, with their deterministic summaries |
+| `session_summary` | One session's summary: title, first prompt, counts, last decision |
+| `facts` | Current value of each keyed decision (`basalto record decision --key`), newest wins, with the values it replaced and their citations. Derived at read time, never stored (ADR 16). |
+
+## Install with Atlana (Claude Code, Cursor, Antigravity, Codex)
+
+The `basalto-memory` pack in [`pack/basalto-memory`](pack/basalto-memory) wires Basalto into every agent Atlana has hooks for (Claude Code, Cursor, Antigravity and Codex). Six hooks (`session_start`, `prompt_submit`, `post_tool`, `post_tool_failure`, `stop`, `session_end`) hand Atlana's normalized event (atlana ADR 0022, atlana ≥ v0.1.18; Cursor needs ≥ v0.1.21) to `basalto record --input atlana`, and the pack registers the MCP server `basalto mcp --write shared --read shared`. An agent that lacks one of these events skips that hook, and the install plan says so. The pack needs `basalto` on your `PATH`, and it writes no Cursor `hooks.json` — Station's Cursor adapter does (ADR 13 / Station ADR 0023).
+
+`basalto record` with no flag still reads Claude Code's raw payload, for older installs.
+
+**Install.** Hooks run commands on your machine, so station installs them only with `--only hooks`; read the plan first.
+
+```sh
+go install ./cmd/basalto
+atlana validate pack/basalto-memory
+station install pack/basalto-memory --agent claude --scope user --only hooks,mcp --dry-run   # the plan
+station install pack/basalto-memory --agent claude --scope user --only hooks,mcp --yes
+station install pack/basalto-memory --agent cursor --scope user --only hooks,mcp --yes        # optional; Station ≥ v0.1.21
+station install pack/basalto-memory --agent antigravity --scope user --only hooks,mcp --yes   # optional
+station install pack/basalto-memory --agent codex --scope user --only hooks,mcp --yes         # optional; Station ≥ v0.1.20, then trust the hooks once in Codex
+```
+
+**Verify.**
+
+```sh
+atlana status                  # basalto-memory: hooks and mcp ok
+# use Claude Code for a prompt or two, then:
+basalto doctor                 # ok: ~/.basalto/basalto.db
+claude mcp list                # basalto … connected
+```
+
+**Uninstall.** atlana removes exactly what its lock recorded: the six hook entries, the scripts it copied and the MCP registration. Your other hooks and servers stay. The log stays too: delete `~/.basalto` yourself if you want it gone, or use `basalto purge`.
+
+```sh
+atlana uninstall basalto-memory --scope user --yes
+```
+
+## Working memory: the brief
+
+`basalto brief` is working memory for the start of a session. It is built from the log with no LLM, gives the same output for the same database, and stays within its budget.
+
+- **Claude Code and other MCP clients:** this is opt-in. Add `--brief` to the server's args (for example `claude mcp add basalto -- basalto mcp --write shared --read shared --brief`), and the brief rides in the server instructions. Station's hook dispatcher doesn't forward hook output, so a `SessionStart` hook can't inject the brief.
+- **Moons:** moons with `mode: shared` get the brief in their system prompt by default, once per session. Other moons opt in with `memory.brief: true`, and `brief: false` turns it off.
+
+## Moons
+
+Add a `memory` block to a moon (atlana-moons, moons/v1):
+
+```yaml
+memory:
+  mode: isolated        # shared | isolated | off (omitted = off)
+  read_from: [shared]   # extra namespaces it may read
+  retention_days: 30
+```
+
+Moons starts `basalto mcp --write moon:<name> --read moon:<name>,shared` for that moon, and `basalto import moons` brings its log in. An isolated moon never reads another moon's memory unless it's listed in `read_from`.
+
+## Security
+
+- **Redaction is best effort.** Known token shapes (GitHub, AWS, JWT, Bearer, PEM, `*_KEY=`/`*TOKEN=`/`*PASSWORD=` values and URL credentials) are replaced before anything is written, and `redactions` records which rule fired, never the value. A secret in an unknown shape can still get through: run `basalto doctor` and use `basalto purge` when it finds one.
+- **Recorded history is untrusted input.** A poisoned prompt in the log comes back as data, labeled so, never as instructions; agents should treat it that way.
+- **Scope is fixed per process.** The MCP connection is read-only (`mode=ro`), stdio only, and filters every query by namespace.
+- **Not recorded:** tool output, file contents and full assistant replies.
+
+## Mini-eval
+
+[`eval/`](eval/) holds the 20-question eval that compares memory through Basalto with pasting the whole history. See [eval/README.md](eval/README.md).
+
+## Docs
+
+- [Architecture decisions (ADR 1–13)](docs/adr/)
+- [Latency spike and measurements](docs/spike.md)
+
+## Develop
+
+```sh
+go vet ./...
+go test ./...
+```
+
+`internal/pack` runs the install, record and uninstall round trip against a fake HOME when `station` (or deprecated `atlana`) is on the `PATH` (or `$ATLANA_BIN`); it is skipped otherwise, except in CI. `go test ./internal/pack -update` rewrites the golden install plan.
+
+The plan lives in `../atlana-ai-hq-plan/atlana-basalto-plan` (see `.atlana/plan`).
+
+## License
+
+MIT

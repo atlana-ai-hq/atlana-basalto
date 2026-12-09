@@ -1,0 +1,6 @@
+name: iso
+provider: claude
+memory:
+  mode: isolated
+  read_from: [shared]
+  retention_days: 30

@@ -1,0 +1,5 @@
+name: record-tool-failure
+event: post_tool_failure
+run: ./run.sh
+timeout: 5
+fallback: skip

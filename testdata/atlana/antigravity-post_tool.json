@@ -1,0 +1,1 @@
+{"event":"post_tool","agent":"antigravity","tool":"edit","path":"main.go","prompt":"fix it","cwd":"/q","session_id":"g-7","tool_name":"edit_file","outcome":"ok"}

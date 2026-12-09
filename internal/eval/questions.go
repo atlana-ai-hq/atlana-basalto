@@ -1,0 +1,148 @@
+package eval
+
+import (
+	"fmt"
+	"os"
+	"slices"
+	"strings"
+	"unicode"
+
+	"golang.org/x/text/runes"
+	"golang.org/x/text/transform"
+	"golang.org/x/text/unicode/norm"
+	"gopkg.in/yaml.v3"
+)
+
+// Question is one eval item; Expect holds keyword groups (see questions.yaml).
+type Question struct {
+	ID       string     `yaml:"id"`
+	Kind     string     `yaml:"kind"`
+	Question string     `yaml:"question"`
+	Answer   string     `yaml:"answer"`
+	Source   string     `yaml:"source"`
+	Expect   [][]string `yaml:"expect"`
+}
+
+// LoadQuestions reads and checks a question file.
+// kinds: US-5 (decision, error, file) and the US-10 harder set.
+var kinds = []string{"decision", "error", "file", "paraphrase", "temporal", "multihop", "abstain", "superseded"}
+
+func LoadQuestions(path string) ([]Question, error) {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var f struct {
+		Questions []Question `yaml:"questions"`
+	}
+	if err := yaml.Unmarshal(b, &f); err != nil {
+		return nil, err
+	}
+	seen := map[string]bool{}
+	for _, q := range f.Questions {
+		switch {
+		case q.ID == "" || seen[q.ID]:
+			return nil, fmt.Errorf("question %q: missing or duplicate id", q.ID)
+		case q.Question == "" || q.Answer == "" || q.Source == "":
+			return nil, fmt.Errorf("question %s: question, answer and source are required", q.ID)
+		case len(q.Expect) == 0:
+			return nil, fmt.Errorf("question %s: no expect groups", q.ID)
+		case !slices.Contains(kinds, q.Kind):
+			return nil, fmt.Errorf("question %s: kind must be one of %s", q.ID, strings.Join(kinds, ", "))
+		}
+		if score(q, q.Answer) != Correct {
+			return nil, fmt.Errorf("question %s: its own answer doesn't score correct", q.ID)
+		}
+		seen[q.ID] = true
+	}
+	return f.Questions, nil
+}
+
+// Verdict is the score of one answer.
+type Verdict string
+
+const (
+	Correct Verdict = "correct"
+	Partial Verdict = "partial"
+	Wrong   Verdict = "wrong"
+)
+
+// Points: correct 1, partial 0.5, wrong 0.
+func (v Verdict) Points() float64 {
+	switch v {
+	case Correct:
+		return 1
+	case Partial:
+		return 0.5
+	}
+	return 0
+}
+
+// Score checks an answer against the question's keyword groups.
+func Score(q Question, answer string) Verdict { return score(q, answer) }
+
+func score(q Question, answer string) Verdict {
+	a := fold(answer)
+	hit := 0
+	for _, group := range q.Expect {
+		for _, alt := range group {
+			if containsWord(a, fold(alt)) {
+				hit++
+				break
+			}
+		}
+	}
+	switch {
+	case hit == len(q.Expect):
+		return Correct
+	case hit > 0:
+		return Partial
+	}
+	return Wrong
+}
+
+// containsWord reports whether needle occurs in s with no letter or digit
+// right before or after it, so "3" doesn't match "3000" nor "go" "mongo".
+func containsWord(s, needle string) bool {
+	if needle == "" {
+		return false
+	}
+	for i := 0; ; {
+		j := strings.Index(s[i:], needle)
+		if j < 0 {
+			return false
+		}
+		start, end := i+j, i+j+len(needle)
+		if !wordRune(lastRune(s[:start])) && !wordRune(firstRune(s[end:])) {
+			return true
+		}
+		i = start + 1
+	}
+}
+
+func wordRune(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }
+
+func firstRune(s string) rune {
+	for _, r := range s {
+		return r
+	}
+	return 0
+}
+
+func lastRune(s string) rune {
+	r := rune(0)
+	for _, c := range s {
+		r = c
+	}
+	return r
+}
+
+var stripMarks = transform.Chain(norm.NFD, runes.Remove(runes.In(unicode.Mn)), norm.NFC)
+
+// fold lowercases, drops accents and collapses whitespace and markdown
+// backticks, so "`Bubble  Tea`" and "bubble tea" compare equal.
+func fold(s string) string {
+	s, _, _ = transform.String(stripMarks, strings.ToLower(s))
+	s = strings.NewReplacer("`", "", "*", "", "’", "'").Replace(s)
+	return strings.Join(strings.Fields(s), " ")
+}

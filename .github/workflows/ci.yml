@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "Unformatted files:"; echo "$unformatted"; exit 1
+          fi
+
+      - name: go vet
+        run: go vet ./...
+
+      # The pack round trip needs station with raw hook input (ADR 0021).
+      - name: install station
+        env:
+          ATLANA_REF: v0.1.21
+        run: go install github.com/atlana-ai-hq/atlana-station/cmd/station@${ATLANA_REF}
+
+      - name: go test
+        env:
+          BASALTO_REQUIRE_ATLANA: "1"
+        run: go test -race -cover ./...
+
+      - name: hook latency (p95 <= 50 ms)
+        run: scripts/bench-record.sh 200

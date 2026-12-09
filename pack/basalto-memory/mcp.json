@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "basalto": {
+      "command": "basalto",
+      "args": ["mcp", "--write", "shared", "--read", "shared"]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{"v":1,"ts":"2026-12-03T08:00:00Z","from":"iso","kind":"summary","text":"canal: decisão de manter FTS5"}
+{"v":1,"ts":"2026-12-03T08:01:00Z","from":"group","kind":"group_decision","text":"grupo decidiu adiar Cursor","group_id":"g1"}
+{"v":1,"ts":"2026-12-03T08:02:00Z","from":"user","kind":"goal","text":"GOAL-NOT-IMPORTED"}
+{"v":1,"ts":"2026-12-03T08:03:00Z","from":"shr","kind":"message","text":"MESSAGE-NOT-IMPORTED"}
+{"v":2,"ts":"2026-12-03T08:04:00Z","from":"iso","kind":"summary","text":"FUTURE-CHANNEL"}
+{"v":1,"ts":"2026-12-03T08:05:00Z","from":"off","kind":"summary","text":"OFF-CHANNEL-SUMMARY"}

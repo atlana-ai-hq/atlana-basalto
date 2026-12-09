@@ -1,0 +1,5 @@
+/basalto
+/dist/
+*.db
+*.db-*
+eval/private/

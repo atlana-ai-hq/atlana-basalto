@@ -1,0 +1,1 @@
+{"event":"post_tool_failure","agent":"cursor","tool":"shell","command":"false","cwd":"/proj","session_id":"conv-1","tool_name":"Shell","outcome":"error","error":"Command timed out after 30s","exit_code":1}

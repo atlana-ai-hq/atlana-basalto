@@ -1,0 +1,29 @@
+Plan: install basalto-memory@0.5.0 (scope user)
+  create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-session-start/hook.yaml
+  create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-session-start/run.sh
+  create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-prompt/hook.yaml
+  create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-prompt/run.sh
+  create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-tool/hook.yaml
+  create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-tool/run.sh
+  create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-tool-failure/hook.yaml
+  create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-tool-failure/run.sh
+  create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-stop/hook.yaml
+  create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-stop/run.sh
+  create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-session-end/hook.yaml
+  create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-session-end/run.sh
+  create    [claude/hooks] $HOME/.claude/settings.json → PostToolUse
+  create    [claude/hooks] $HOME/.claude/settings.json → PostToolUseFailure
+  create    [claude/hooks] $HOME/.claude/settings.json → UserPromptSubmit
+  create    [claude/hooks] $HOME/.claude/settings.json → SessionEnd
+  create    [claude/hooks] $HOME/.claude/settings.json → SessionStart
+  create    [claude/hooks] $HOME/.claude/settings.json → Stop
+  create    [claude/mcp] $HOME/.claude.json → basalto
+  note: claude: the hook record-session-start will run hooks/record-session-start/run.sh on your machine (session_start → SessionStart)
+  note: claude: the hook record-prompt will run hooks/record-prompt/run.sh on your machine (prompt_submit → UserPromptSubmit)
+  note: claude: the hook record-tool will run hooks/record-tool/run.sh on your machine (post_tool → PostToolUse)
+  note: claude: the hook record-tool-failure will run hooks/record-tool-failure/run.sh on your machine (post_tool_failure → PostToolUseFailure)
+  note: claude: the hook record-stop will run hooks/record-stop/run.sh on your machine (stop → Stop)
+  note: claude: the hook record-session-end will run hooks/record-session-end/run.sh on your machine (session_end → SessionEnd)
+Summary: 19 create · lock: $HOME/.config/atlana/atlana.lock
+
+--dry-run: nothing was changed.

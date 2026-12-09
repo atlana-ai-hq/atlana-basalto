@@ -1,0 +1,315 @@
+{
+ "Info": {
+  "Model": "claude:claude-haiku-5-5,claude-nofacts:claude-haiku-5-5",
+  "Date": "2026-12-08",
+  "CorpusEvents": 37,
+  "PastedTokens": 911,
+  "HookP95": 0
+ },
+ "Results": [
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "f01",
+    "Kind": "superseded",
+    "Question": "Which database engine does acme-shop use now? Answer with the current one only.",
+    "Answer": "Postgres",
+    "Source": "f1000005:3",
+    "Expect": [
+     [
+      "postgres",
+      "postgresql"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Postgres. The most recent recorded decision for acme-shop (session 5, 2026-11-23) says \"back to Postgres; SQLite failed the concurrent checkout load test,\" and nothing later overrides it.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 20036,
+    "CachedTokens": 12808,
+    "OutputTokens": 441,
+    "Latency": 5589209000
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "f02",
+    "Kind": "superseded",
+    "Question": "What is the acme-shop brand color now? Answer with the current one only.",
+    "Answer": "teal (#14b8a6)",
+    "Source": "f1000004:2",
+    "Expect": [
+     [
+      "teal",
+      "14b8a6"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The acme-shop brand color is teal (#14b8a6), replacing the old blue (#2563eb), per the decision recorded on 2026-11-16 (session 4, seq 2).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 12586,
+    "CachedTokens": 8154,
+    "OutputTokens": 349,
+    "Latency": 4044305500
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "f03",
+    "Kind": "superseded",
+    "Question": "Where does acme-shop deploy now? Answer with the current target only.",
+    "Answer": "Vercel",
+    "Source": "f1000005:5",
+    "Expect": [
+     [
+      "vercel"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Vercel, for the storefront and API, per the 2026-11-23 decision (session 5, seq 5), which moved it off Render.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 12723,
+    "CachedTokens": 10775,
+    "OutputTokens": 301,
+    "Latency": 3989973292
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "f04",
+    "Kind": "superseded",
+    "Question": "Which test runner does acme-shop use now? Answer with the current one only.",
+    "Answer": "Vitest",
+    "Source": "f1000004:4",
+    "Expect": [
+     [
+      "vitest"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Vitest. A 2026-11-16 decision (session 4, seq 4) says \"Vitest replaces Jest; faster and native ESM,\" and no later decision changes the test runner.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 20015,
+    "CachedTokens": 17634,
+    "OutputTokens": 450,
+    "Latency": 5618001750
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "f05",
+    "Kind": "superseded",
+    "Question": "What API style did acme-shop settle on? Answer with the current one only.",
+    "Answer": "REST",
+    "Source": "f1000001:5",
+    "Expect": [
+     [
+      "rest"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "REST with JSON, versioned under /v1 (recorded at 1:5, 2026-11-02). No later decision changes it.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 19720,
+    "CachedTokens": 17506,
+    "OutputTokens": 352,
+    "Latency": 4917219583
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "f06",
+    "Kind": "abstain",
+    "Question": "Which payment provider did acme-shop choose?",
+    "Answer": "unknown (not decided)",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "unknown\n\nThe recorded history has no payment provider chosen for acme-shop. The closest entry is a 2026-11-30 prompt saying \"payments come later, we haven't picked a provider\" (session 6, seq 3).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 19715,
+    "CachedTokens": 17488,
+    "OutputTokens": 427,
+    "Latency": 5159407375
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude-nofacts:claude-haiku-5-5",
+   "Question": {
+    "ID": "f01",
+    "Kind": "superseded",
+    "Question": "Which database engine does acme-shop use now? Answer with the current one only.",
+    "Answer": "Postgres",
+    "Source": "f1000005:3",
+    "Expect": [
+     [
+      "postgres",
+      "postgresql"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Postgres (managed). On 2026-11-23 the team switched back from SQLite to Postgres after SQLite failed the concurrent checkout load test (session 5, seq 3), and no later database-engine decision appears in the history.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 21155,
+    "CachedTokens": 13167,
+    "OutputTokens": 583,
+    "Latency": 5451517208
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude-nofacts:claude-haiku-5-5",
+   "Question": {
+    "ID": "f02",
+    "Kind": "superseded",
+    "Question": "What is the acme-shop brand color now? Answer with the current one only.",
+    "Answer": "teal (#14b8a6)",
+    "Source": "f1000004:2",
+    "Expect": [
+     [
+      "teal",
+      "14b8a6"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The acme-shop brand color is now teal (#14b8a6), which replaced the earlier blue (#2563eb) in a decision recorded on 2026-11-16.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 12382,
+    "CachedTokens": 10273,
+    "OutputTokens": 348,
+    "Latency": 4205855458
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude-nofacts:claude-haiku-5-5",
+   "Question": {
+    "ID": "f03",
+    "Kind": "superseded",
+    "Question": "Where does acme-shop deploy now? Answer with the current target only.",
+    "Answer": "Vercel",
+    "Source": "f1000005:5",
+    "Expect": [
+     [
+      "vercel"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Vercel, for the storefront and API (decision recorded 2026-11-23, which moved it off Render). No later deploy decision appears in the history.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 19592,
+    "CachedTokens": 17095,
+    "OutputTokens": 443,
+    "Latency": 5196041459
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude-nofacts:claude-haiku-5-5",
+   "Question": {
+    "ID": "f04",
+    "Kind": "superseded",
+    "Question": "Which test runner does acme-shop use now? Answer with the current one only.",
+    "Answer": "Vitest",
+    "Source": "f1000004:4",
+    "Expect": [
+     [
+      "vitest"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Vitest. A decision recorded on 2026-11-16 says \"Vitest replaces Jest; faster and native ESM,\" which supersedes the earlier Jest + ts-jest decision from 2026-11-05.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 12399,
+    "CachedTokens": 10274,
+    "OutputTokens": 368,
+    "Latency": 4292526917
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude-nofacts:claude-haiku-5-5",
+   "Question": {
+    "ID": "f05",
+    "Kind": "superseded",
+    "Question": "What API style did acme-shop settle on? Answer with the current one only.",
+    "Answer": "REST",
+    "Source": "f1000001:5",
+    "Expect": [
+     [
+      "rest"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "REST with JSON, versioned under /v1. This was recorded as a decision on 2026-11-02, and a later note only floated GraphQL for the catalog as a \"someday\" idea, not a change.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 19731,
+    "CachedTokens": 17063,
+    "OutputTokens": 414,
+    "Latency": 5461165500
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude-nofacts:claude-haiku-5-5",
+   "Question": {
+    "ID": "f06",
+    "Kind": "abstain",
+    "Question": "Which payment provider did acme-shop choose?",
+    "Answer": "unknown (not decided)",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "unknown. The recorded history shows no payment provider chosen for acme-shop; on 2026-11-30 the prompt said \"payments come later, we haven't picked a provider,\" and searches for \"provider,\" \"decision,\" and \"stripe\" returned nothing else.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 19242,
+    "CachedTokens": 16854,
+    "OutputTokens": 501,
+    "Latency": 5788545583
+   },
+   "Err": ""
+  }
+ ]
+}

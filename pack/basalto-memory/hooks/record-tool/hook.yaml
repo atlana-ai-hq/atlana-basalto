@@ -1,0 +1,5 @@
+name: record-tool
+event: post_tool
+run: ./run.sh
+timeout: 5
+fallback: skip

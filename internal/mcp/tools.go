@@ -1,0 +1,431 @@
+package mcp
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"strconv"
+	"strings"
+	"time"
+	"unicode"
+)
+
+type tool struct {
+	name, description string
+	schema            map[string]any
+	run               func(ctx context.Context, s *Server, args json.RawMessage) (string, error)
+}
+
+var tools []tool
+
+func init() {
+	tools = append(tools, []tool{
+		{
+			name: "search",
+			description: "Full-text search over past prompts, decisions, touched files and errors in scope. " +
+				"Returns ranked snippets, each cited as session:seq; use read to see the surrounding events.",
+			schema: obj(map[string]any{
+				"query":      str("Words to find (accents and case are ignored; the last word matches as a prefix)"),
+				"project":    str("Only sessions whose project path is or is under this path"),
+				"agent":      str("Only this agent, e.g. claude or moon:ui"),
+				"kind":       map[string]any{"type": "string", "enum": kinds},
+				"since":      str("Only events at or after this date/time (RFC 3339 or YYYY-MM-DD)"),
+				"limit":      num(fmt.Sprintf("Max results (default %d, max %d)", DefaultResults, CapResults)),
+				"max_tokens": num(fmt.Sprintf("Token budget (default %d, max %d)", DefaultMaxTokens, CapMaxTokens)),
+			}, "query"),
+			run: runSearch,
+		},
+		{
+			name:        "read",
+			description: "Read a verbatim window of one session's events, from_seq..to_seq. Pass a citation from search as `cite` (session:seq) or `session` plus seqs.",
+			schema: obj(map[string]any{
+				"cite":       str("A session:seq citation; reads a window around it"),
+				"session":    num("Session id (the part before ':' in a citation)"),
+				"from_seq":   num("First seq (default 1, or a few before the cited seq)"),
+				"to_seq":     num(fmt.Sprintf("Last seq (default from_seq + %d)", DefaultReadSpan-1)),
+				"max_tokens": num(fmt.Sprintf("Token budget (default %d, max %d)", DefaultMaxTokens, CapMaxTokens)),
+			}),
+			run: runRead,
+		},
+	}...)
+	sortTools()
+}
+
+var kinds = []string{"prompt", "decision", "error", "file_touch", "session_start", "session_end"}
+
+func obj(props map[string]any, required ...string) map[string]any {
+	m := map[string]any{"type": "object", "properties": props, "additionalProperties": false}
+	if len(required) > 0 {
+		m["required"] = required
+	}
+	return m
+}
+func str(d string) map[string]any { return map[string]any{"type": "string", "description": d} }
+func num(d string) map[string]any { return map[string]any{"type": "integer", "description": d} }
+
+func findTool(name string) (tool, bool) {
+	for _, t := range tools {
+		if t.name == name {
+			return t, true
+		}
+	}
+	return tool{}, false
+}
+
+func decode(args json.RawMessage, v any) error {
+	dec := json.NewDecoder(strings.NewReader(string(args)))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(v); err != nil {
+		return fmt.Errorf("invalid arguments: %v", err)
+	}
+	return nil
+}
+
+// errNoHistory is returned while nothing has been recorded yet.
+var errNoHistory = errors.New("no history recorded yet")
+
+// ftsQuery turns free text into a safe FTS5 query: every word becomes a
+// quoted term (so FTS syntax such as column filters, NEAR or OR is inert),
+// terms are ANDed and the last one matches as a prefix.
+func ftsQuery(q string) string {
+	words := strings.FieldsFunc(q, func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '_' })
+	if len(words) > 16 {
+		words = words[:16]
+	}
+	for i, w := range words {
+		words[i] = `"` + w + `"`
+	}
+	if len(words) > 0 {
+		words[len(words)-1] += "*"
+	}
+	return strings.Join(words, " ")
+}
+
+// anyWordQuery ORs the distinct words of 3+ characters (up to 16), for
+// recalling from a whole user message; bm25 ranks the matches.
+func anyWordQuery(q string) string {
+	words := strings.FieldsFunc(strings.ToLower(q), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '_' })
+	var out []string
+	seen := map[string]bool{}
+	for _, w := range words {
+		if len([]rune(w)) < 3 || seen[w] || stopWords[w] {
+			continue
+		}
+		seen[w] = true
+		out = append(out, `"`+w+`"`)
+		if len(out) == 16 {
+			break
+		}
+	}
+	return strings.Join(out, " OR ")
+}
+
+var stopWords = map[string]bool{}
+
+func init() {
+	for _, w := range strings.Fields("the and for with that this from what was were are you your can could would should how why when where which who has have had not but all any our out use did does about into then than them they there these those will just com para que com uma por como mais isso esse essa ele ela nao sim pode fazer") {
+		stopWords[w] = true
+	}
+}
+
+// Recall searches the scope for snippets related to a whole message (any of
+// its words), for clients that can't call tools: Moons adds the result to a
+// chat-only model's system prompt. The output is labeled untrusted, like
+// every tool result. An empty string means nothing matched.
+//
+// terms (US-13) are search words the caller's model wrote for the message:
+// synonyms and the words the history likely uses. They come first, so they
+// survive the 16-word cap, and the message's own words fill the rest. With
+// no terms, recall is the US-8 any-word search.
+func (s *Server) Recall(ctx context.Context, message string, limit, maxTokens int, terms ...string) (string, error) {
+	if t := strings.Join(terms, " "); strings.TrimSpace(t) != "" {
+		message = t + " " + message
+	}
+	if anyWordQuery(message) == "" {
+		return "", nil
+	}
+	b, _ := json.Marshal(map[string]any{"query": message, "limit": limit, "max_tokens": maxTokens})
+	var a searchArgs
+	if err := decode(b, &a); err != nil {
+		return "", err
+	}
+	a.anyWord = true
+	out, err := runSearchArgs(ctx, s, a)
+	if err != nil || strings.HasPrefix(out, header("No results")) {
+		return "", err
+	}
+	return out, nil
+}
+
+func parseSince(s string) (string, error) {
+	for _, layout := range []string{time.RFC3339Nano, "2006-01-02"} {
+		if t, err := time.Parse(layout, s); err == nil {
+			return t.UTC().Format(time.RFC3339Nano), nil
+		}
+	}
+	return "", fmt.Errorf("since: use RFC 3339 or YYYY-MM-DD")
+}
+
+func header(lines ...string) string { return Untrusted + "\n" + strings.Join(lines, "\n") }
+
+type searchArgs struct {
+	Query     string `json:"query"`
+	Project   string `json:"project"`
+	Agent     string `json:"agent"`
+	Kind      string `json:"kind"`
+	Since     string `json:"since"`
+	Limit     int    `json:"limit"`
+	MaxTokens int    `json:"max_tokens"`
+
+	anyWord bool // Recall: OR the words instead of AND (not exposed to agents)
+	widened bool // search fell back to any word (US-13)
+}
+
+func runSearch(ctx context.Context, s *Server, raw json.RawMessage) (string, error) {
+	var a searchArgs
+	if err := decode(raw, &a); err != nil {
+		return "", err
+	}
+	return runSearchArgs(ctx, s, a)
+}
+
+func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error) {
+	match := ftsQuery(a.Query)
+	if a.anyWord {
+		match = anyWordQuery(a.Query)
+	}
+	if match == "" {
+		return "", errors.New("query needs at least one word")
+	}
+	if s.Store == nil {
+		return header("No results: " + errNoHistory.Error() + "."), nil
+	}
+	limit := clamp(a.Limit, DefaultResults, CapResults)
+	maxTok := clamp(a.MaxTokens, DefaultMaxTokens, CapMaxTokens)
+
+	in, args := s.Scope.SQL()
+	q := `SELECT s.id, e.seq, e.ts, e.kind, s.agent, coalesce(s.project_path, ''),
+	        snippet(events_fts, 0, '«', '»', '…', 24)
+	      FROM events_fts
+	      JOIN events e ON e.id = events_fts.rowid
+	      JOIN sessions s ON s.id = e.session_id
+	      WHERE events_fts MATCH ? AND s.namespace IN (` + in + `)`
+	args = append([]any{match}, args...)
+	if a.Project != "" {
+		q += ` AND (s.project_path = ? OR s.project_path LIKE ? ESCAPE '\')`
+		args = append(args, a.Project, likePrefix(strings.TrimSuffix(a.Project, "/")+"/"))
+	}
+	if a.Agent != "" {
+		q += ` AND s.agent = ?`
+		args = append(args, a.Agent)
+	}
+	if a.Kind != "" {
+		if !contains(kinds, a.Kind) {
+			return "", fmt.Errorf("kind: one of %s", strings.Join(kinds, ", "))
+		}
+		q += ` AND e.kind = ?`
+		args = append(args, a.Kind)
+	}
+	if a.Since != "" {
+		since, err := parseSince(a.Since)
+		if err != nil {
+			return "", err
+		}
+		q += ` AND e.ts >= ?`
+		args = append(args, since)
+	}
+	q += ` ORDER BY bm25(events_fts), e.ts DESC LIMIT ?`
+	args = append(args, limit+1) // one extra to know whether more exist
+
+	rows, err := s.Store.DB.QueryContext(ctx, q, args...)
+	if err != nil {
+		return "", fmt.Errorf("search failed: %v", err)
+	}
+	defer rows.Close()
+	type hit struct {
+		sid, seq                       int64
+		ts, kind, agent, proj, snippet string
+	}
+	var hits []hit
+	for rows.Next() {
+		var h hit
+		if err := rows.Scan(&h.sid, &h.seq, &h.ts, &h.kind, &h.agent, &h.proj, &h.snippet); err != nil {
+			return "", err
+		}
+		hits = append(hits, h)
+	}
+	if err := rows.Err(); err != nil {
+		return "", err
+	}
+	more := len(hits) > limit
+	if more {
+		hits = hits[:limit]
+	}
+	if len(hits) == 0 {
+		// US-13: small models search with whole phrases; when no event has
+		// every word, show events with any of them, best match first.
+		if !a.anyWord && strings.Contains(match, " ") && anyWordQuery(a.Query) != "" {
+			a.anyWord, a.widened = true, true
+			return runSearchArgs(ctx, s, a)
+		}
+		msg := "No results for: " + a.Query
+		if a.Kind != "" || a.Agent != "" || a.Project != "" || a.Since != "" {
+			msg += " (try again without the kind, agent, project or since filters)"
+		}
+		return header(msg), nil
+	}
+	title := fmt.Sprintf("Results for %q (best match first):", a.Query)
+	if a.widened {
+		title = fmt.Sprintf("No event has every word of %q; results with any of them (best match first):", a.Query)
+	}
+	b := newBudget(maxTok, header(title))
+	shown := 0
+	for _, h := range hits {
+		entry := fmt.Sprintf("\n[%d:%d] %s · %s · %s · %s\n%s", h.sid, h.seq, h.ts, h.kind, h.agent, h.proj, h.snippet)
+		if !b.add(entry) {
+			break
+		}
+		shown++
+	}
+	switch {
+	case shown < len(hits):
+		b.parts = append(b.parts, fmt.Sprintf("\n(%d more results omitted by the token budget; raise max_tokens up to %d or narrow the query.)", len(hits)-shown, CapMaxTokens))
+	case more:
+		b.parts = append(b.parts, fmt.Sprintf("\n(More results exist; raise limit up to %d or narrow the query.)", CapResults))
+	}
+	b.parts = append(b.parts, "\nUse read with cite=\"session:seq\" to see the events around a result.")
+	return strings.Join(b.parts, "\n"), nil
+}
+
+type readArgs struct {
+	Cite      string `json:"cite"`
+	Session   int64  `json:"session"`
+	FromSeq   int64  `json:"from_seq"`
+	ToSeq     int64  `json:"to_seq"`
+	MaxTokens int    `json:"max_tokens"`
+}
+
+// errNotFound is the same for a missing session and an out-of-scope one,
+// so a caller cannot learn that a session exists outside its scope.
+var errNotFound = errors.New("session not found")
+
+func runRead(ctx context.Context, s *Server, raw json.RawMessage) (string, error) {
+	var a readArgs
+	if err := decode(raw, &a); err != nil {
+		return "", err
+	}
+	if a.Cite != "" {
+		n1, n2, ok := parseCite(a.Cite)
+		if !ok {
+			return "", errors.New("cite: use session:seq, e.g. 12:5")
+		}
+		a.Session = n1
+		if a.FromSeq == 0 && n2 > 0 {
+			a.FromSeq = max(1, n2-2)
+		}
+	}
+	if a.Session <= 0 {
+		return "", errors.New("give cite or session")
+	}
+	if a.FromSeq <= 0 {
+		a.FromSeq = 1
+	}
+	if a.ToSeq <= 0 {
+		a.ToSeq = a.FromSeq + DefaultReadSpan - 1
+	}
+	if a.ToSeq < a.FromSeq {
+		return "", errors.New("to_seq must be >= from_seq")
+	}
+	if s.Store == nil {
+		return "", errNotFound
+	}
+	maxTok := clamp(a.MaxTokens, DefaultMaxTokens, CapMaxTokens)
+
+	in, nsArgs := s.Scope.SQL()
+	var agent, proj, started string
+	err := s.Store.DB.QueryRowContext(ctx, `SELECT agent, coalesce(project_path, ''), started_at FROM sessions
+		WHERE id = ? AND namespace IN (`+in+`)`, append([]any{a.Session}, nsArgs...)...).Scan(&agent, &proj, &started)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", errNotFound
+	}
+	if err != nil {
+		return "", err
+	}
+	var last int64
+	s.Store.DB.QueryRowContext(ctx, `SELECT coalesce(max(seq), 0) FROM events WHERE session_id = ?`, a.Session).Scan(&last)
+
+	rows, err := s.Store.DB.QueryContext(ctx, `SELECT seq, ts, kind, coalesce(tool_name, ''), text, truncated
+		FROM events WHERE session_id = ? AND seq BETWEEN ? AND ? ORDER BY seq`, a.Session, a.FromSeq, a.ToSeq)
+	if err != nil {
+		return "", err
+	}
+	defer rows.Close()
+	b := newBudget(maxTok, header(fmt.Sprintf("Session %d · %s · %s · started %s · %d events", a.Session, agent, proj, started, last)))
+	var lastShown int64
+	for rows.Next() {
+		var seq int64
+		var ts, kind, toolName, text string
+		var truncated bool
+		if err := rows.Scan(&seq, &ts, &kind, &toolName, &text, &truncated); err != nil {
+			return "", err
+		}
+		label := kind
+		if toolName != "" {
+			label += " (" + toolName + ")"
+		}
+		if truncated {
+			label += " [truncated at record time]"
+		}
+		if !b.add(fmt.Sprintf("\n[%d:%d] %s · %s\n%s", a.Session, seq, ts, label, text)) {
+			break
+		}
+		lastShown = seq
+	}
+	if err := rows.Err(); err != nil {
+		return "", err
+	}
+	if lastShown == 0 {
+		b.parts = append(b.parts, fmt.Sprintf("\nNo events in seq %d..%d (session has %d).", a.FromSeq, a.ToSeq, last))
+	} else if lastShown < last {
+		b.parts = append(b.parts, fmt.Sprintf("\nShowing seq %d..%d of %d. For more, call read with session=%d from_seq=%d (or raise max_tokens up to %d).",
+			a.FromSeq, lastShown, last, a.Session, lastShown+1, CapMaxTokens))
+	}
+	return strings.Join(b.parts, "\n"), nil
+}
+
+func likePrefix(p string) string {
+	r := strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`)
+	return r.Replace(p) + "%"
+}
+
+func contains(list []string, s string) bool {
+	for _, x := range list {
+		if x == s {
+			return true
+		}
+	}
+	return false
+}
+
+// parseCite reads "12:5" (session 12, seq 5) and, for small models that
+// copy the placeholder (US-13), "session:12", "session 12", "12" and
+// "[12:5]"; seq is 0 when not given.
+func parseCite(c string) (session, seq int64, ok bool) {
+	c = strings.TrimSpace(strings.Trim(strings.TrimSpace(c), "[]"))
+	c = strings.TrimSpace(strings.TrimPrefix(strings.TrimPrefix(strings.ToLower(c), "session"), ":"))
+	sid, sq, hasSeq := strings.Cut(c, ":")
+	n1, err := strconv.ParseInt(strings.TrimSpace(sid), 10, 64)
+	if err != nil || n1 <= 0 {
+		return 0, 0, false
+	}
+	if !hasSeq {
+		return n1, 0, true
+	}
+	n2, err := strconv.ParseInt(strings.TrimSpace(sq), 10, 64)
+	if err != nil || n2 < 0 {
+		return 0, 0, false
+	}
+	return n1, n2, true
+}

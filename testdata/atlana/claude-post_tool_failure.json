@@ -1,0 +1,1 @@
+{"event":"post_tool_failure","agent":"claude","tool":"shell","command":"go test","cwd":"/p","session_id":"c-1","tool_name":"Bash","outcome":"error","exit_code":1,"error":"Exit code 1\nFAIL a_test.go"}

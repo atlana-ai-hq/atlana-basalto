@@ -1,0 +1,4 @@
+name: shr
+memory:
+  mode: shared
+  retention_days: 5

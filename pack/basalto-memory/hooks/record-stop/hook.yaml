@@ -1,0 +1,5 @@
+name: record-stop
+event: stop
+run: ./run.sh
+timeout: 5
+fallback: skip

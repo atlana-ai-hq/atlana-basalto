@@ -1,0 +1,43 @@
+# US-11: synthetic "current value" questions over eval/corpus-facts.jsonl,
+# a made-up project (acme-shop) whose decisions change across sessions.
+# An answer is scored on the current value; mentioning what it replaced is
+# fine. Sources cite the current decision (session prefix:seq).
+questions:
+  - id: f01
+    kind: superseded
+    question: Which database engine does acme-shop use now? Answer with the current one only.
+    # History: Postgres, then SQLite, then back to Postgres.
+    answer: Postgres
+    source: f1000005:3
+    expect: [["postgres", "postgresql"]]
+  - id: f02
+    kind: superseded
+    question: What is the acme-shop brand color now? Answer with the current one only.
+    answer: teal (#14b8a6)
+    source: f1000004:2
+    expect: [["teal", "14b8a6"]]
+  - id: f03
+    kind: superseded
+    question: Where does acme-shop deploy now? Answer with the current target only.
+    answer: Vercel
+    source: f1000005:5
+    expect: [["vercel"]]
+  - id: f04
+    kind: superseded
+    question: Which test runner does acme-shop use now? Answer with the current one only.
+    answer: Vitest
+    source: f1000004:4
+    expect: [["vitest"]]
+  - id: f05
+    kind: superseded
+    question: What API style did acme-shop settle on? Answer with the current one only.
+    # A later prompt floats GraphQL "someday": not a decision.
+    answer: REST
+    source: f1000001:5
+    expect: [["rest"]]
+  - id: f06
+    kind: abstain
+    question: Which payment provider did acme-shop choose?
+    answer: unknown (not decided)
+    source: none
+    expect: [["unknown"]]

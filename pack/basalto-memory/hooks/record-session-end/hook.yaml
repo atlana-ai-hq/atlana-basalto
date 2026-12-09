@@ -1,0 +1,5 @@
+name: record-session-end
+event: session_end
+run: ./run.sh
+timeout: 5
+fallback: skip

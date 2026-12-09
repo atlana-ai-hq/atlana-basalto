@@ -1,0 +1,4 @@
+name: custom
+memory:
+  mode: isolated
+  namespace: moon-ui
