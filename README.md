@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/readme-logo.png" alt="Basalto" width="96" height="96"></p>
+
 # atlana-basalto
 
 Basalto is local session memory for AI agents. It records what matters from your coding sessions (prompts, decisions, files touched and errors) into an immutable, redacted SQLite log with full-text search. Agents read it back through a scoped, read-only MCP server with a token budget, so they recall the exact snippet instead of re-reading pasted context.
