@@ -1,12 +1,20 @@
 name: CI
 
+# A cheap gate: lint, tests and the hook-latency check on each pull request,
+# through scripts/ci.sh. Run scripts/ci.sh on your machine before you open
+# the PR: it covers macOS and, in Docker, Linux. Nothing runs again on the
+# push after a merge.
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+# A new push to a pull request cancels its older run.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -18,26 +26,5 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: gofmt
-        run: |
-          unformatted=$(gofmt -l .)
-          if [ -n "$unformatted" ]; then
-            echo "Unformatted files:"; echo "$unformatted"; exit 1
-          fi
-
-      - name: go vet
-        run: go vet ./...
-
-      # The pack round trip needs station with raw hook input (ADR 0021).
-      - name: install station
-        env:
-          ATLANA_REF: v0.1.21
-        run: go install github.com/atlana-ai-hq/atlana-station/cmd/station@${ATLANA_REF}
-
-      - name: go test
-        env:
-          BASALTO_REQUIRE_ATLANA: "1"
-        run: go test -race -cover ./...
-
-      - name: hook latency (p95 <= 50 ms)
-        run: scripts/bench-record.sh 200
+      # The latency budget was set on this runner (docs/spike.md).
+      - run: scripts/ci.sh lint test bench

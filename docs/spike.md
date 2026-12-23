@@ -14,7 +14,7 @@ Run on 2026-12-06 · darwin/arm64 · go1.27.4 · modernc.org/sqlite v1.64.0
 
 **Rerun with the real recorder (milestone 1.3, 2026-12-07):** 200 runs of `basalto record` (normalize, redact, migrate check, dedupe, insert) on a growing DB: p50 6.6 ms, p95 8.2 ms, max 12.2 ms. Still a go.
 
-**Linux (GitHub Actions, linux/x86_64, 2026-12-07):** `basalto record`, 200 runs: p50 6.9 ms, p95 7.9 ms, max 101.3 ms (one outlier on a shared runner). **Go.** CI now runs `scripts/bench-record.sh` on every push and fails if p95 goes over 50 ms.
+**Linux (GitHub Actions, linux/x86_64, 2026-12-07):** `basalto record`, 200 runs: p50 6.9 ms, p95 7.9 ms, max 101.3 ms (one outlier on a shared runner). **Go.** CI runs `scripts/bench-record.sh` on each pull request and fails if p95 goes over 50 ms.
 
 ## 2. FTS5 with diacritics folding: **works**
 
