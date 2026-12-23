@@ -114,6 +114,8 @@ Moons starts `basalto mcp --write moon:<name> --read moon:<name>,shared` for tha
 ## Develop
 
 ```sh
+scripts/ci.sh            # every check before a PR: lint, tests here and on Linux in Docker, hook latency
+scripts/ci.sh lint test  # only some steps; GitHub runs lint, test and bench on each PR
 go vet ./...
 go test ./...
 ```
