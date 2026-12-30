@@ -39,7 +39,7 @@ func init() {
 		},
 		{
 			name:        "read",
-			description: "Read a verbatim window of one session's events, from_seq..to_seq. Pass a citation from search as `cite` (session:seq) or `session` plus seqs.",
+			description: "Read a window of one session's events, as recorded, from_seq..to_seq. Pass a citation from search as `cite` (session:seq) or `session` plus seqs.",
 			schema: obj(map[string]any{
 				"cite":       str("A session:seq citation; reads a window around it"),
 				"session":    num("Session id (the part before ':' in a citation)"),
@@ -192,6 +192,7 @@ func runSearch(ctx context.Context, s *Server, raw json.RawMessage) (string, err
 }
 
 func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error) {
+	a.Project = recordedPath(a.Project)
 	match := ftsQuery(a.Query)
 	if a.anyWord {
 		match = anyWordQuery(a.Query)
@@ -207,7 +208,7 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 
 	in, args := s.Scope.SQL()
 	q := `SELECT s.id, e.seq, e.ts, e.kind, s.agent, coalesce(s.project_path, ''),
-	        snippet(events_fts, 0, '«', '»', '…', 24)
+	        snippet(events_fts, 0, '«', '»', '…', 24), e.text
 	      FROM events_fts
 	      JOIN events e ON e.id = events_fts.rowid
 	      JOIN sessions s ON s.id = e.session_id
@@ -251,9 +252,12 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 	var hits []hit
 	for rows.Next() {
 		var h hit
-		if err := rows.Scan(&h.sid, &h.seq, &h.ts, &h.kind, &h.agent, &h.proj, &h.snippet); err != nil {
+		var text string
+		if err := rows.Scan(&h.sid, &h.seq, &h.ts, &h.kind, &h.agent, &h.proj, &h.snippet, &text); err != nil {
 			return "", err
 		}
+		h.snippet = snippet(h.snippet, text)
+		h.agent, h.proj = field(h.agent, maxField), field(h.proj, maxField)
 		hits = append(hits, h)
 	}
 	if err := rows.Err(); err != nil {
@@ -270,15 +274,15 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 			a.anyWord, a.widened = true, true
 			return runSearchArgs(ctx, s, a)
 		}
-		msg := "No results for: " + a.Query
+		msg := "No results for: " + echo(a.Query)
 		if a.Kind != "" || a.Agent != "" || a.Project != "" || a.Since != "" {
 			msg += " (try again without the kind, agent, project or since filters)"
 		}
 		return header(msg), nil
 	}
-	title := fmt.Sprintf("Results for %q (best match first):", a.Query)
+	title := fmt.Sprintf("Results for %q (best match first):", echo(a.Query))
 	if a.widened {
-		title = fmt.Sprintf("No event has every word of %q; results with any of them (best match first):", a.Query)
+		title = fmt.Sprintf("No event has every word of %q; results with any of them (best match first):", echo(a.Query))
 	}
 	b := newBudget(maxTok, header(title))
 	shown := 0
@@ -291,13 +295,17 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 	}
 	switch {
 	case shown < len(hits):
-		b.parts = append(b.parts, fmt.Sprintf("\n(%d more results omitted by the token budget; raise max_tokens up to %d or narrow the query.)", len(hits)-shown, CapMaxTokens))
+		b.note(fmt.Sprintf("\n(%d more results omitted by the token budget; raise max_tokens up to %d or narrow the query.)", len(hits)-shown, CapMaxTokens))
 	case more:
-		b.parts = append(b.parts, fmt.Sprintf("\n(More results exist; raise limit up to %d or narrow the query.)", CapResults))
+		b.note(fmt.Sprintf("\n(More results exist; raise limit up to %d or narrow the query.)", CapResults))
 	}
-	b.parts = append(b.parts, "\nUse read with cite=\"session:seq\" to see the events around a result.")
-	return strings.Join(b.parts, "\n"), nil
+	b.note("\nUse read with cite=\"session:seq\" to see the events around a result.")
+	return b.String(), nil
 }
+
+// echo repeats the caller's own words, kept short: a pasted query must not
+// spend the reply's budget.
+func echo(q string) string { return oneLine(q, 80) }
 
 type readArgs struct {
 	Cite      string `json:"cite"`
@@ -362,8 +370,9 @@ func runRead(ctx context.Context, s *Server, raw json.RawMessage) (string, error
 		return "", err
 	}
 	defer rows.Close()
-	b := newBudget(maxTok, header(fmt.Sprintf("Session %d · %s · %s · started %s · %d events", a.Session, agent, proj, started, last)))
+	b := newBudget(maxTok, header(fmt.Sprintf("Session %d · %s · %s · started %s · %d events", a.Session, field(agent, maxField), field(proj, maxField), started, last)))
 	var lastShown int64
+	var tooBig bool
 	for rows.Next() {
 		var seq int64
 		var ts, kind, toolName, text string
@@ -373,12 +382,21 @@ func runRead(ctx context.Context, s *Server, raw json.RawMessage) (string, error
 		}
 		label := kind
 		if toolName != "" {
-			label += " (" + toolName + ")"
+			label += " (" + field(toolName, maxField) + ")"
 		}
 		if truncated {
 			label += " [truncated at record time]"
 		}
-		if !b.add(fmt.Sprintf("\n[%d:%d] %s · %s\n%s", a.Session, seq, ts, label, text)) {
+		entry := fmt.Sprintf("\n[%d:%d] %s · %s\n%s", a.Session, seq, ts, label, body(text))
+		if !b.add(entry) {
+			if tooBig = lastShown == 0; tooBig {
+				// Not even the first event fits: show its start, so a long
+				// event isn't reported as missing.
+				if room := b.room() - 1; room > 0 {
+					b.note(string([]rune(entry)[:room]) + "…")
+				}
+				lastShown = seq
+			}
 			break
 		}
 		lastShown = seq
@@ -386,13 +404,15 @@ func runRead(ctx context.Context, s *Server, raw json.RawMessage) (string, error
 	if err := rows.Err(); err != nil {
 		return "", err
 	}
-	if lastShown == 0 {
-		b.parts = append(b.parts, fmt.Sprintf("\nNo events in seq %d..%d (session has %d).", a.FromSeq, a.ToSeq, last))
+	if tooBig {
+		b.note(fmt.Sprintf("\nEvent %d was cut to fit max_tokens; raise it up to %d. The next event is from_seq=%d of %d.", lastShown, CapMaxTokens, lastShown+1, last))
+	} else if lastShown == 0 {
+		b.note(fmt.Sprintf("\nNo events in seq %d..%d (session has %d).", a.FromSeq, a.ToSeq, last))
 	} else if lastShown < last {
-		b.parts = append(b.parts, fmt.Sprintf("\nShowing seq %d..%d of %d. For more, call read with session=%d from_seq=%d (or raise max_tokens up to %d).",
+		b.note(fmt.Sprintf("\nShowing seq %d..%d of %d. For more, call read with session=%d from_seq=%d (or raise max_tokens up to %d).",
 			a.FromSeq, lastShown, last, a.Session, lastShown+1, CapMaxTokens))
 	}
-	return strings.Join(b.parts, "\n"), nil
+	return b.String(), nil
 }
 
 func likePrefix(p string) string {

@@ -25,7 +25,7 @@ type cite struct {
 }
 
 func (c cite) String() string {
-	return fmt.Sprintf("[%d:%d] %s %s", c.Session, c.Seq, c.TS[:min(len(c.TS), 10)], oneLine(c.Text, 200))
+	return fmt.Sprintf("[%d:%d] %s %s", c.Session, c.Seq, c.TS[:min(len(c.TS), 10)], field(c.Text, 200))
 }
 
 type fact struct {
@@ -74,7 +74,7 @@ func (s *Server) loadFacts(ctx context.Context, prefix string, limit int) ([]fac
 }
 
 func (f fact) line(withNS bool) string {
-	k := f.Key
+	k := field(f.Key, 100)
 	if withNS {
 		k += " (" + f.Namespace + ")"
 	}
@@ -120,7 +120,7 @@ func runFacts(ctx context.Context, s *Server, raw json.RawMessage) (string, erro
 	if len(facts) == 0 {
 		msg := "No facts in scope. Facts come from decisions recorded with basalto record decision --key."
 		if key != "" {
-			msg = "No facts under key " + key + "."
+			msg = "No facts under key " + echo(key) + "."
 		}
 		return header(msg), nil
 	}
@@ -128,8 +128,9 @@ func runFacts(ctx context.Context, s *Server, raw json.RawMessage) (string, erro
 	history := a.History == nil || *a.History
 	b := newBudget(clamp(a.MaxTokens, DefaultMaxTokens, CapMaxTokens),
 		header(fmt.Sprintf("%d fact(s), most recently changed first. Current value, then what it replaced.", len(facts))))
-	for _, f := range facts {
+	for i, f := range facts {
 		if !b.add(f.line(withNS)) {
+			b.note(fmt.Sprintf("(%d more facts omitted by the token budget; raise max_tokens up to %d or pass key.)", len(facts)-i, CapMaxTokens))
 			break
 		}
 		if history {
@@ -140,7 +141,7 @@ func runFacts(ctx context.Context, s *Server, raw json.RawMessage) (string, erro
 			}
 		}
 	}
-	return strings.Join(b.parts, "\n"), nil
+	return b.String(), nil
 }
 
 func multiNS(fs []fact) bool {

@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/atlana-ai-hq/atlana-basalto/internal/redact"
 	"github.com/atlana-ai-hq/atlana-basalto/internal/store"
 )
 
@@ -33,6 +34,7 @@ type payload struct {
 type toolInput struct {
 	FilePath     string `json:"file_path"`
 	NotebookPath string `json:"notebook_path"`
+	Path         string `json:"path"` // Grep, Glob
 }
 
 var fileOps = map[string]string{
@@ -97,6 +99,11 @@ func Normalize(raw []byte, now time.Time) ([]store.Record, error) {
 	case "PostToolUseFailure":
 		if p.Error == "" {
 			return nil, nil
+		}
+		var in toolInput
+		json.Unmarshal(p.ToolInput, &in)
+		if redact.DeniedPath(in.FilePath) || redact.DeniedPath(in.Path) {
+			p.Error = redact.DeniedMessage
 		}
 		r.Kind, r.ToolName, r.Text = "error", p.ToolName, p.Error
 		r.Error = &store.ErrorInfo{ToolName: p.ToolName, ExitCode: exitCode(p.Error), Message: p.Error}

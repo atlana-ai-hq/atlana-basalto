@@ -1,6 +1,6 @@
 # ADR 5: Redaction at ingest
 
-- Status: accepted
+- Status: accepted; extended by [ADR 19](0019-redact-on-output-too.md), which redacts on output too
 - Date: 2026-12-04
 
 ## Context

@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/atlana-ai-hq/atlana-basalto/internal/redact"
 	"github.com/atlana-ai-hq/atlana-basalto/internal/store"
 )
 
@@ -87,6 +88,9 @@ func Normalize(raw []byte, now time.Time) ([]store.Record, error) {
 	case "post_tool_failure":
 		if e.Error == "" {
 			return nil, nil
+		}
+		if redact.DeniedPath(e.Path) {
+			e.Error = redact.DeniedMessage
 		}
 		r.Kind, r.ToolName, r.Text = "error", toolName(e), e.Error
 		r.Error = &store.ErrorInfo{ToolName: toolName(e), ExitCode: e.ExitCode, Message: e.Error}

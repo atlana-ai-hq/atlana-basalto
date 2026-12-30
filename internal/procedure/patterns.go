@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+
+	"github.com/atlana-ai-hq/atlana-basalto/internal/redact"
 )
 
 // Ref cites one event.
@@ -121,6 +123,9 @@ func Fixes(ctx context.Context, db *sql.DB, scopeIn string, scopeArgs []any) (ma
 			rows.Close()
 			return nil, nil, err
 		}
+		// Drafts are files people share: no secret an older row still holds,
+		// and no path that breaks out of its line.
+		e.msg, e.text, e.project = redact.Display(e.msg), line(e.text), line(e.project)
 		if e.kind == "error" {
 			if e.sig = Signature(e.msg); e.sig == "" {
 				continue
@@ -150,6 +155,10 @@ func Fixes(ctx context.Context, db *sql.DB, scopeIn string, scopeArgs []any) (ma
 		sort.Slice(fs, func(i, j int) bool { return fs[i].Error.TS < fs[j].Error.TS })
 	}
 	return fixes, unfixed, nil
+}
+
+func line(s string) string {
+	return strings.NewReplacer("\n", " ", "\t", " ", "`", "'").Replace(redact.Display(s))
 }
 
 // sessionFixes returns, per signature, the fix after its last occurrence.
