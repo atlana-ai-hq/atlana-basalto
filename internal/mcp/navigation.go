@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/atlana-ai-hq/atlana-basalto/internal/redact"
 	"github.com/atlana-ai-hq/atlana-basalto/internal/store"
 )
 
@@ -50,6 +51,13 @@ func sortTools() {
 	sort.SliceStable(tools, func(i, j int) bool { return toolOrder[tools[i].name] < toolOrder[tools[j].name] })
 }
 
+// titleSQL is a session's title. A digest from an older builder may hold a
+// piece of a secret, cut so that no rule matches it, so the event it came
+// from is used until the digest is rebuilt.
+var titleSQL = fmt.Sprintf(`coalesce(CASE WHEN d.builder_version = %d THEN d.title
+	  ELSE (SELECT text FROM events WHERE session_id = s.id AND kind IN ('prompt', 'decision') ORDER BY kind DESC, seq LIMIT 1) END, '')`,
+	store.DigestBuilderVersion)
+
 type recentArgs struct {
 	Project   string `json:"project"`
 	Agent     string `json:"agent"`
@@ -65,10 +73,11 @@ func runRecentSessions(ctx context.Context, s *Server, raw json.RawMessage) (str
 	if s.Store == nil {
 		return header("No sessions: " + errNoHistory.Error() + "."), nil
 	}
+	a.Project = recordedPath(a.Project)
 	limit := clamp(a.Limit, DefaultSessions, CapSessions)
 	in, args := s.Scope.SQL()
 	q := `SELECT s.id, s.agent, coalesce(s.project_path, ''), s.started_at, coalesce(s.ended_at, ''),
-	        coalesce(d.title, ''), coalesce(d.n_events, 0), coalesce(d.n_files, 0), coalesce(d.n_errors, 0),
+	        ` + titleSQL + `, coalesce(d.n_events, 0), coalesce(d.n_files, 0), coalesce(d.n_errors, 0),
 	        coalesce(d.built_at, s.started_at) AS last_at
 	      FROM sessions s LEFT JOIN session_digests d ON d.session_id = s.id
 	      WHERE s.namespace IN (` + in + `)`
@@ -103,7 +112,7 @@ func runRecentSessions(ctx context.Context, s *Server, raw json.RawMessage) (str
 			title = "(no prompt)"
 		}
 		lines = append(lines, fmt.Sprintf("\n[session %d] %s · last activity %s · %s · %s · %s\n%s\n%d events · %d files · %d errors",
-			id, started, lastAt, state, agent, proj, title, nEv, nFiles, nErr))
+			id, started, lastAt, state, field(agent, maxField), field(proj, maxField), field(title, maxField), nEv, nFiles, nErr))
 	}
 	if err := rows.Err(); err != nil {
 		return "", err
@@ -125,11 +134,11 @@ func runRecentSessions(ctx context.Context, s *Server, raw json.RawMessage) (str
 	}
 	switch {
 	case shown < len(lines):
-		b.parts = append(b.parts, fmt.Sprintf("\n(%d more sessions omitted by the token budget; raise max_tokens up to %d.)", len(lines)-shown, CapMaxTokens))
+		b.note(fmt.Sprintf("\n(%d more sessions omitted by the token budget; raise max_tokens up to %d.)", len(lines)-shown, CapMaxTokens))
 	case more:
-		b.parts = append(b.parts, fmt.Sprintf("\n(More sessions exist; raise limit up to %d or filter by project/agent.)", CapSessions))
+		b.note(fmt.Sprintf("\n(More sessions exist; raise limit up to %d or filter by project/agent.)", CapSessions))
 	}
-	return strings.Join(b.parts, "\n"), nil
+	return b.String(), nil
 }
 
 type summaryArgs struct {
@@ -180,19 +189,18 @@ func runSessionSummary(ctx context.Context, s *Server, raw json.RawMessage) (str
 	if err != nil {
 		return "", err
 	}
-	errs, err := topList(ctx, db, `SELECT signature || ' ×' || count(*) FROM errors WHERE session_id = ?
-		GROUP BY signature ORDER BY count(*) DESC, signature LIMIT 3`, a.Session)
+	errs, err := topErrors(ctx, db, a.Session)
 	if err != nil {
 		return "", err
 	}
 	ended = orDash(ended)
 	lines := []string{
-		fmt.Sprintf("Session %d · %s · %s", a.Session, agent, orDash(proj)),
+		fmt.Sprintf("Session %d · %s · %s", a.Session, field(agent, maxField), orDash(field(proj, maxField))),
 		fmt.Sprintf("Started %s · ended %s · last activity %s", started, ended, orDash(d.BuiltAt)),
-		fmt.Sprintf("Title: %s", orDash(d.Title)),
+		fmt.Sprintf("Title: %s", orDash(field(d.Title, maxField))),
 		fmt.Sprintf("Counts: %d events · %d files · %d errors", d.NEvents, d.NFiles, d.NErrors),
-		fmt.Sprintf("First prompt: %s", orDash(d.FirstPrompt)),
-		fmt.Sprintf("Last decision: %s", orDash(d.LastDecision)),
+		fmt.Sprintf("First prompt: %s", orDash(field(d.FirstPrompt, maxField))),
+		fmt.Sprintf("Last decision: %s", orDash(field(d.LastDecision, maxField))),
 	}
 	if len(files) > 0 {
 		lines = append(lines, "Most touched files: "+strings.Join(files, "; "))
@@ -216,7 +224,32 @@ func topList(ctx context.Context, db *sql.DB, q string, sid int64) ([]string, er
 		if err := rows.Scan(&s); err != nil {
 			return nil, err
 		}
-		out = append(out, s)
+		out = append(out, field(s, maxField))
+	}
+	return out, rows.Err()
+}
+
+// topErrors lists the session's most frequent errors. A signature is
+// lower-cased and cut, which can hide a secret's shape, so when the message
+// it came from isn't clean the redacted message is shown instead.
+func topErrors(ctx context.Context, db *sql.DB, sid int64) ([]string, error) {
+	rows, err := db.QueryContext(ctx, `SELECT signature, max(message), count(*) FROM errors WHERE session_id = ?
+		GROUP BY signature ORDER BY count(*) DESC, signature LIMIT 3`, sid)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []string
+	for rows.Next() {
+		var sig, msg string
+		var n int
+		if err := rows.Scan(&sig, &msg, &n); err != nil {
+			return nil, err
+		}
+		if clean := redact.Display(msg); clean != msg {
+			sig = clean
+		}
+		out = append(out, fmt.Sprintf("%s ×%d", field(sig, 160), n))
 	}
 	return out, rows.Err()
 }

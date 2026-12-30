@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+
+	"github.com/atlana-ai-hq/atlana-basalto/internal/redact"
 )
 
 // exitPrefix is Claude Code's "Exit code N" first line; the brief drops it.
@@ -28,6 +30,7 @@ func (s *Server) Brief(ctx context.Context, project string, maxTokens int) (stri
 	where := `s.namespace IN (` + in + `)`
 	args := append([]any{}, scopeArgs...)
 	order := ""
+	project = recordedPath(project)
 	if project != "" {
 		// Sessions in the project (or under it) first, then everything else.
 		order = `(s.project_path = ? OR s.project_path LIKE ? ESCAPE '\') DESC, `
@@ -46,7 +49,7 @@ func (s *Server) Brief(ctx context.Context, project string, maxTokens int) (stri
 			if err := rows.Scan(&sid, &seq, &ts, &text); err != nil {
 				return nil, err
 			}
-			text = exitPrefix.ReplaceAllString(text, "")
+			text = exitPrefix.ReplaceAllString(redact.Display(text), "")
 			out = append(out, fmt.Sprintf("- [%d:%d] %s %s", sid, seq, ts[:min(len(ts), 10)], oneLine(text, 200)))
 		}
 		if len(out) > 0 {
@@ -86,7 +89,7 @@ func (s *Server) Brief(ctx context.Context, project string, maxTokens int) (stri
 	if err != nil {
 		return "", err
 	}
-	sessionsQ := `SELECT s.id, 1, coalesce(d.built_at, s.started_at), coalesce(nullif(d.title, ''), '(no prompt)')
+	sessionsQ := `SELECT s.id, 1, coalesce(d.built_at, s.started_at), coalesce(nullif(` + titleSQL + `, ''), '(no prompt)')
 	              FROM sessions s LEFT JOIN session_digests d ON d.session_id = s.id
 	              WHERE ` + where + `
 	              ORDER BY ` + order + `coalesce(d.built_at, s.started_at) DESC, s.id DESC LIMIT ?`
@@ -105,7 +108,7 @@ func (s *Server) Brief(ctx context.Context, project string, maxTokens int) (stri
 			}
 		}
 	}
-	return strings.Join(b.parts, "\n"), nil
+	return b.String(), nil
 }
 
 func oneLine(s string, n int) string {

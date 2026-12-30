@@ -17,4 +17,4 @@ A hook that blocks or slows the agent is worse than a missed record.
 
 ## Consequences
 
-Records can wait in the spool, and `doctor` reports the backlog.
+Records can wait in the spool, and `doctor` reports the backlog. A batch whose recorder died is recovered by a later `record` (ADR 18).

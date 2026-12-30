@@ -9,10 +9,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"os"
 	"path/filepath"
 	"regexp"
-	"sort"
 	"strings"
 	"time"
 
@@ -31,6 +29,8 @@ type Recorder struct {
 	SpoolDir  string
 	Namespace string
 	Now       func() time.Time
+
+	fault func(step string) // tests kill the process here; nil otherwise
 }
 
 // New returns a Recorder for dbPath with the spool next to it.
@@ -90,13 +90,18 @@ func (rc *Recorder) RecordDecision(ctx context.Context, agent, session, key, tex
 		agent, session = a, ext
 	}
 	payload := map[string]string{"cmd": "record decision"}
+	key, keyHits := redact.Text(key) // before normalizing, which would hide a token's shape
 	if k := NormalizeKey(key); k != "" {
 		payload["fact"] = k
 	}
 	b, _ := json.Marshal(payload)
 	r := store.Record{Agent: agent, Source: "hook", SessionExt: session, Kind: "decision",
 		Text: text, TS: rc.Now().UTC().Format(time.RFC3339Nano), Payload: string(b)}
-	return rc.write(ctx, rc.prepareAll([]store.Record{r}))
+	r = rc.prepare(r)
+	for _, h := range keyHits {
+		r.Redactions = append(r.Redactions, store.Redaction{Field: "payload", Rule: h.Rule, Count: h.Count})
+	}
+	return rc.write(ctx, []store.Record{r})
 }
 
 // NormalizeKey lowercases a decision key and joins its words with dots, so
@@ -115,7 +120,8 @@ func (rc *Recorder) prepareAll(recs []store.Record) []store.Record {
 	return recs
 }
 
-// prepare redacts, caps and keys a record. Nothing unredacted leaves it.
+// prepare redacts, caps and keys a record. Every field an agent or a path
+// can fill goes through redaction; the namespace is ours.
 func (rc *Recorder) prepare(r store.Record) store.Record {
 	r.Namespace = rc.Namespace
 	var hits []store.Redaction
@@ -124,14 +130,33 @@ func (rc *Recorder) prepare(r store.Record) store.Record {
 			hits = append(hits, store.Redaction{Field: field, Rule: h.Rule, Count: h.Count})
 		}
 	}
-	var hs []redact.Hit
-	if r.Kind != "file_touch" { // file_touch text is a path, kept as is
-		r.Text, hs = redact.Text(r.Text)
-		add("text", hs)
+	field := func(name string, p *string) {
+		var hs []redact.Hit
+		*p, hs = redact.Text(*p)
+		add(name, hs)
+	}
+	field("text", &r.Text)
+	field("project_path", &r.ProjectPath)
+	field("session", &r.SessionExt)
+	field("tool_name", &r.ToolName)
+	for i := range r.Files {
+		field("files.path", &r.Files[i].Path)
+	}
+	var meta map[string]string
+	if json.Unmarshal([]byte(r.Payload), &meta) == nil {
+		before := len(hits)
+		for k, v := range meta {
+			field("payload", &v)
+			meta[k] = v
+		}
+		if len(hits) > before {
+			b, _ := json.Marshal(meta)
+			r.Payload = string(b)
+		}
 	}
 	if e := r.Error; e != nil {
-		e.Message, hs = redact.Text(e.Message)
-		add("error.message", hs)
+		field("error.message", &e.Message)
+		e.ToolName, _ = redact.Text(e.ToolName) // same value as tool_name
 		e.Message, _ = redact.Cap(e.Message)
 		e.Signature = Signature(e.Message)
 	}
@@ -235,59 +260,6 @@ func (rc *Recorder) spoolAndCount(res *Result, recs []store.Record, cause error)
 	}
 	res.Spooled += len(recs)
 	return nil
-}
-
-func (rc *Recorder) spool(recs []store.Record) error {
-	if err := os.MkdirAll(rc.SpoolDir, 0o700); err != nil {
-		return err
-	}
-	b, err := json.Marshal(recs)
-	if err != nil {
-		return err
-	}
-	name := fmt.Sprintf("%019d-%d.json", time.Now().UnixNano(), os.Getpid())
-	tmp := filepath.Join(rc.SpoolDir, "."+name+".tmp")
-	if err := os.WriteFile(tmp, b, 0o600); err != nil {
-		return err
-	}
-	return os.Rename(tmp, filepath.Join(rc.SpoolDir, name))
-}
-
-// drain inserts spooled records oldest first. Each file is claimed by
-// rename so two recorders never drain the same file; on failure the
-// file is put back and draining stops, keeping order.
-func (rc *Recorder) drain(ctx context.Context, s *store.Store) (int, error) {
-	names, err := filepath.Glob(filepath.Join(rc.SpoolDir, "*.json"))
-	if err != nil || len(names) == 0 {
-		return 0, err
-	}
-	sort.Strings(names)
-	n := 0
-	for _, name := range names {
-		claimed := name + ".draining"
-		if err := os.Rename(name, claimed); err != nil {
-			continue // another recorder took it
-		}
-		b, err := os.ReadFile(claimed)
-		var recs []store.Record
-		if err == nil {
-			err = json.Unmarshal(b, &recs)
-		}
-		if err != nil {
-			os.Rename(claimed, name+".bad") // keep for doctor, don't block the queue
-			continue
-		}
-		for _, r := range recs {
-			if _, err := s.Insert(ctx, r); err != nil {
-				// Duplicates are skipped by Insert, so a retry of the whole file is safe.
-				os.Rename(claimed, name)
-				return n, err
-			}
-		}
-		os.Remove(claimed)
-		n += len(recs)
-	}
-	return n, nil
 }
 
 // Import redacts, caps, keys and writes records from an importer (not a
