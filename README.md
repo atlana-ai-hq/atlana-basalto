@@ -6,7 +6,7 @@ Basalto is local session memory for AI agents. It records what matters from your
 
 - **Claude Code:** recorded live through hooks, installed by the `basalto-memory` Atlana pack.
 - **Moons:** logs imported incrementally; each moon chooses `shared`, `isolated` or `off` memory in `moon.yaml`.
-- **Local only:** one SQLite file in `~/.basalto` (folder 0700, file 0600). Nothing leaves the machine.
+- **Local only:** one SQLite file in `~/.basalto` (folder 0700, file 0600). Basalto sends nothing over the network, but what an agent reads from it reaches [that agent's AI provider](docs/privacy.md#what-reaches-your-ai-provider).
 
 ## Install
 
@@ -32,12 +32,12 @@ basalto --help
 
 ## MCP tools
 
-Every response is labeled as recorded, untrusted history, not instructions, and stays within `max_tokens` (default 1500, cap 4000).
+Every response is labeled as recorded, untrusted history, not instructions, and stays within `max_tokens` (default 1500, cap 4000; the label and closing hints always stay, about 150 tokens).
 
 | Tool | What it returns |
 | --- | --- |
 | `search` | Up to 8 (max 20) snippets ranked by bm25 and recency, each cited `session:seq`. Filters: `kind`, `project`, `agent`, `since`. |
-| `read` | A verbatim window of a session (`from_seq`..`to_seq`), with a hint when there is more |
+| `read` | A window of a session, as recorded (`from_seq`..`to_seq`), with a hint when there is more |
 | `recent_sessions` | Recent sessions in scope, with their deterministic summaries |
 | `session_summary` | One session's summary: title, first prompt, counts, last decision |
 | `facts` | Current value of each keyed decision (`basalto record decision --key`), newest wins, with the values it replaced and their citations. Derived at read time, never stored (ADR 16). |
@@ -95,12 +95,15 @@ memory:
 
 Moons starts `basalto mcp --write moon:<name> --read moon:<name>,shared` for that moon, and `basalto import moons` brings its log in. An isolated moon never reads another moon's memory unless it's listed in `read_from`.
 
-## Security
+## Privacy and security
 
-- **Redaction is best effort.** Known token shapes (GitHub, AWS, JWT, Bearer, PEM, `*_KEY=`/`*TOKEN=`/`*PASSWORD=` values and URL credentials) are replaced before anything is written, and `redactions` records which rule fired, never the value. A secret in an unknown shape can still get through: run `basalto doctor` and use `basalto purge` when it finds one. [Purging isn't a secure erase](docs/storage.md#deleting), so rotate the secret too.
-- **Recorded history is untrusted input.** A poisoned prompt in the log comes back as data, labeled so, never as instructions; agents should treat it that way.
-- **Scope is fixed per process.** The MCP connection is read-only (`mode=ro`), stdio only, and filters every query by namespace.
-- **Not recorded:** tool output, file contents and full assistant replies.
+- **What agents read goes to their AI provider.** Basalto makes no network requests, but its results become part of the conversation.
+- **Redaction is best effort.** Known secret shapes are replaced before anything is written, and again when it is read. A secret in another shape can get through. If one does, rotate it: [purging isn't a secure erase](docs/storage.md#deleting).
+- **Recorded history is untrusted input.** It comes back labeled as data, never as instructions.
+- **Scope is fixed per process.** The MCP connection is read-only and stdio only, and every query filters by namespace. All projects share the `shared` namespace unless you separate them.
+- **Not recorded:** file contents, the agent's replies and the output of tools that worked. Error messages are recorded, and can include a failed command's output.
+
+[Privacy](docs/privacy.md) explains what is recorded, kept and sent, and how to turn it off. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Mini-eval
 
@@ -108,6 +111,7 @@ Moons starts `basalto mcp --write moon:<name> --read moon:<name>,shared` for tha
 
 ## Docs
 
+- [Privacy: what is recorded, kept and sent](docs/privacy.md)
 - [Storage: files, retention, deletion, backups and recovery](docs/storage.md)
 - [Architecture decisions](docs/adr/)
 - [Latency spike and measurements](docs/spike.md)
