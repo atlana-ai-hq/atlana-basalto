@@ -1,6 +1,10 @@
 package mcp
 
-import "math"
+import (
+	"math"
+	"strings"
+	"unicode/utf8"
+)
 
 // Budget defaults and caps (tech spec, ADR 6; assumptions to tune).
 const (
@@ -26,25 +30,39 @@ func clamp(v, def, max int) int {
 	return v
 }
 
-// budget accumulates parts until max tokens would be exceeded.
+// noteTokens is kept free for the closing hints of a reply.
+const noteTokens = 60
+
+// budget accumulates parts, joined by newlines, until max tokens would be
+// exceeded. The header and the closing notes are always kept, so a reply is
+// at most max tokens, or about 150 when max is smaller than those.
 type budget struct {
-	max, used int
-	parts     []string
+	max, runes int // runes used, including the newlines between parts
+	parts      []string
 }
 
 func newBudget(maxTokens int, header string) *budget {
-	b := &budget{max: maxTokens}
-	b.add(header)
+	b := &budget{max: maxTokens - noteTokens}
+	b.note(header)
 	return b
 }
 
+// room is how many runes the next part may have.
+func (b *budget) room() int { return b.max*CharsPerToken - b.runes - 1 }
+
 // add appends s if it fits and reports whether it did.
 func (b *budget) add(s string) bool {
-	t := Tokens(s)
-	if b.used+t > b.max && len(b.parts) > 0 {
+	if utf8.RuneCountInString(s) > b.room() {
 		return false
 	}
-	b.used += t
-	b.parts = append(b.parts, s)
+	b.note(s)
 	return true
 }
+
+// note appends s even when the budget is spent. Only for short, fixed text.
+func (b *budget) note(s string) {
+	b.runes += utf8.RuneCountInString(s) + 1
+	b.parts = append(b.parts, s)
+}
+
+func (b *budget) String() string { return strings.Join(b.parts, "\n") }

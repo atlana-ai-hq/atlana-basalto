@@ -6,11 +6,13 @@ import (
 	"errors"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/atlana-ai-hq/atlana-basalto/internal/redact"
 )
 
 // DigestBuilderVersion is bumped whenever Build changes; Open then
 // rebuilds every digest (ADR 7: derived, rebuildable, never the source).
-const DigestBuilderVersion = 1
+const DigestBuilderVersion = 2 // 2: redacts before clipping
 
 // Digest is the deterministic summary of one session (no LLM).
 type Digest struct {
@@ -50,6 +52,9 @@ func BuildDigest(ctx context.Context, q querier, sid int64) (Digest, error) {
 	if err != nil {
 		return d, err
 	}
+	// Clipping can cut a secret so that no rule matches it any more: redact
+	// first. New rows are already redacted; this covers older ones.
+	first.String, last.String = redact.Display(first.String), redact.Display(last.String)
 	d.FirstPrompt = clip(first.String, 300)
 	d.LastDecision = clip(last.String, 300)
 	d.Title = clip(firstLine(first.String), 80)
@@ -84,8 +89,14 @@ func LoadDigest(ctx context.Context, q querier, sid int64) (d Digest, ok bool, e
 	return d, err == nil && d.Version == DigestBuilderVersion, err
 }
 
-// RebuildDigests regenerates the digest of every session whose digest is
-// missing or from another builder version. It returns how many it rebuilt.
+// rebuildBatch bounds what one RebuildDigests call does. Open runs it inside
+// hooks, which stop after 2 seconds: a big log is rebuilt over several opens
+// instead of failing on each one.
+const rebuildBatch = 50
+
+// RebuildDigests regenerates digests that are missing or from another builder
+// version, newest sessions first, at most rebuildBatch per call. It returns
+// how many it rebuilt. Readers don't trust a stale digest meanwhile.
 func (s *Store) RebuildDigests(ctx context.Context) (int, error) {
 	stale, err := s.staleDigests(ctx)
 	if err != nil || !stale {
@@ -97,7 +108,7 @@ func (s *Store) RebuildDigests(ctx context.Context) (int, error) {
 	}
 	defer tx.Rollback()
 	rows, err := tx.QueryContext(ctx, `SELECT s.id FROM sessions s LEFT JOIN session_digests d ON d.session_id = s.id
-		WHERE d.session_id IS NULL OR d.builder_version <> ?`, DigestBuilderVersion)
+		WHERE d.session_id IS NULL OR d.builder_version <> ? ORDER BY s.id DESC LIMIT ?`, DigestBuilderVersion, rebuildBatch)
 	if err != nil {
 		return 0, err
 	}

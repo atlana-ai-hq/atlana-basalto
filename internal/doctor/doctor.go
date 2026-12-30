@@ -134,7 +134,10 @@ func secrets(ctx context.Context, st *store.Store) ([]Finding, error) {
 	rows, err := st.DB.QueryContext(ctx, `
 		SELECT 'event', id, 'text', text FROM events
 		UNION ALL SELECT 'event', id, 'payload', payload FROM events WHERE payload IS NOT NULL
+		UNION ALL SELECT 'event', id, 'tool_name', tool_name FROM events WHERE tool_name IS NOT NULL
 		UNION ALL SELECT 'error', id, 'message', message FROM errors
+		UNION ALL SELECT 'session', id, 'external_id', external_id FROM sessions
+		UNION ALL SELECT 'session', id, 'project_path', project_path FROM sessions WHERE project_path IS NOT NULL
 		UNION ALL SELECT 'session', id, 'title', title FROM sessions WHERE title IS NOT NULL`)
 	if err != nil {
 		return nil, err

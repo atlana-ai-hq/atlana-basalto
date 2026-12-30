@@ -105,3 +105,22 @@ func TestMissingDigestIsBuiltOnOpen(t *testing.T) {
 	s.Close()
 	digestOf(t, open(t, path))
 }
+
+// Open runs inside hooks, so one call rebuilds a bounded batch and later
+// calls finish the job.
+func TestRebuildDigestsInBatches(t *testing.T) {
+	s, err := Open(ctx, filepath.Join(t.TempDir(), "b.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	if _, err := s.DB.Exec(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < ?)
+		INSERT INTO sessions(namespace, agent, source, external_id, started_at) SELECT 'shared', 'a', 'hook', i, '2026' FROM n`, rebuildBatch+5); err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []int{rebuildBatch, 5, 0} {
+		if n, err := s.RebuildDigests(ctx); err != nil || n != want {
+			t.Fatalf("rebuilt %d (%v), want %d", n, err, want)
+		}
+	}
+}

@@ -90,13 +90,18 @@ func (rc *Recorder) RecordDecision(ctx context.Context, agent, session, key, tex
 		agent, session = a, ext
 	}
 	payload := map[string]string{"cmd": "record decision"}
+	key, keyHits := redact.Text(key) // before normalizing, which would hide a token's shape
 	if k := NormalizeKey(key); k != "" {
 		payload["fact"] = k
 	}
 	b, _ := json.Marshal(payload)
 	r := store.Record{Agent: agent, Source: "hook", SessionExt: session, Kind: "decision",
 		Text: text, TS: rc.Now().UTC().Format(time.RFC3339Nano), Payload: string(b)}
-	return rc.write(ctx, rc.prepareAll([]store.Record{r}))
+	r = rc.prepare(r)
+	for _, h := range keyHits {
+		r.Redactions = append(r.Redactions, store.Redaction{Field: "payload", Rule: h.Rule, Count: h.Count})
+	}
+	return rc.write(ctx, []store.Record{r})
 }
 
 // NormalizeKey lowercases a decision key and joins its words with dots, so
@@ -115,7 +120,8 @@ func (rc *Recorder) prepareAll(recs []store.Record) []store.Record {
 	return recs
 }
 
-// prepare redacts, caps and keys a record. Nothing unredacted leaves it.
+// prepare redacts, caps and keys a record. Every field an agent or a path
+// can fill goes through redaction; the namespace is ours.
 func (rc *Recorder) prepare(r store.Record) store.Record {
 	r.Namespace = rc.Namespace
 	var hits []store.Redaction
@@ -124,14 +130,33 @@ func (rc *Recorder) prepare(r store.Record) store.Record {
 			hits = append(hits, store.Redaction{Field: field, Rule: h.Rule, Count: h.Count})
 		}
 	}
-	var hs []redact.Hit
-	if r.Kind != "file_touch" { // file_touch text is a path, kept as is
-		r.Text, hs = redact.Text(r.Text)
-		add("text", hs)
+	field := func(name string, p *string) {
+		var hs []redact.Hit
+		*p, hs = redact.Text(*p)
+		add(name, hs)
+	}
+	field("text", &r.Text)
+	field("project_path", &r.ProjectPath)
+	field("session", &r.SessionExt)
+	field("tool_name", &r.ToolName)
+	for i := range r.Files {
+		field("files.path", &r.Files[i].Path)
+	}
+	var meta map[string]string
+	if json.Unmarshal([]byte(r.Payload), &meta) == nil {
+		before := len(hits)
+		for k, v := range meta {
+			field("payload", &v)
+			meta[k] = v
+		}
+		if len(hits) > before {
+			b, _ := json.Marshal(meta)
+			r.Payload = string(b)
+		}
 	}
 	if e := r.Error; e != nil {
-		e.Message, hs = redact.Text(e.Message)
-		add("error.message", hs)
+		field("error.message", &e.Message)
+		e.ToolName, _ = redact.Text(e.ToolName) // same value as tool_name
 		e.Message, _ = redact.Cap(e.Message)
 		e.Signature = Signature(e.Message)
 	}
