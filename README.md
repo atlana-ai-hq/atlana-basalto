@@ -25,8 +25,8 @@ basalto --help
 | `basalto brief [--write ns] [--read ns,...] [--project dir]` | Prints a brief of recent work for the start of a session: last decisions, latest distinct errors and recent sessions in scope, with sessions in `--project` (default: the current folder) first. Deterministic, cited, labeled untrusted, within 600 tokens by default. Always exits 0. |
 | `basalto mcp … --brief` | Also puts the brief into the MCP server's `instructions`, which clients that read them add at session start. Off by default. |
 | `basalto suggest [--min-sessions 2] [--min-shared 1] [--draft N --out dir]` | Lists repeated error→fix patterns: an error (agent guardrails and plain command output left out) fixed in several sessions by edits to the same files, each cited. `--draft` writes a `SKILL.md` proposal for Station; it never installs anything (ADR 16). No model. |
-| `basalto doctor` | Rescans for secrets and checks permissions, schema, integrity and the spool |
-| `basalto purge [--namespace ns] [--all]` | Removes sessions past retention (90 days by default; `--set-retention` changes it) |
+| `basalto doctor` | Rescans for secrets and checks permissions (of the real files, if any are links), schema, integrity and the spool, including batches a crash left behind |
+| `basalto purge [--namespace ns] [--all]` | Removes sessions past retention (90 days by default; `--set-retention` changes it), and applies the same rules to events waiting in the spool. It isn't a secure erase: see [Storage](docs/storage.md). |
 
 `BASALTO_DB` overrides the database path, and `BASALTO_NAMESPACE` sets the namespace `record` writes to (default `shared`).
 
@@ -97,7 +97,7 @@ Moons starts `basalto mcp --write moon:<name> --read moon:<name>,shared` for tha
 
 ## Security
 
-- **Redaction is best effort.** Known token shapes (GitHub, AWS, JWT, Bearer, PEM, `*_KEY=`/`*TOKEN=`/`*PASSWORD=` values and URL credentials) are replaced before anything is written, and `redactions` records which rule fired, never the value. A secret in an unknown shape can still get through: run `basalto doctor` and use `basalto purge` when it finds one.
+- **Redaction is best effort.** Known token shapes (GitHub, AWS, JWT, Bearer, PEM, `*_KEY=`/`*TOKEN=`/`*PASSWORD=` values and URL credentials) are replaced before anything is written, and `redactions` records which rule fired, never the value. A secret in an unknown shape can still get through: run `basalto doctor` and use `basalto purge` when it finds one. [Purging isn't a secure erase](docs/storage.md#deleting), so rotate the secret too.
 - **Recorded history is untrusted input.** A poisoned prompt in the log comes back as data, labeled so, never as instructions; agents should treat it that way.
 - **Scope is fixed per process.** The MCP connection is read-only (`mode=ro`), stdio only, and filters every query by namespace.
 - **Not recorded:** tool output, file contents and full assistant replies.
@@ -108,7 +108,8 @@ Moons starts `basalto mcp --write moon:<name> --read moon:<name>,shared` for tha
 
 ## Docs
 
-- [Architecture decisions (ADR 1–13)](docs/adr/)
+- [Storage: files, retention, deletion, backups and recovery](docs/storage.md)
+- [Architecture decisions](docs/adr/)
 - [Latency spike and measurements](docs/spike.md)
 
 ## Develop

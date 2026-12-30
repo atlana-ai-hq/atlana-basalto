@@ -9,10 +9,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"os"
 	"path/filepath"
 	"regexp"
-	"sort"
 	"strings"
 	"time"
 
@@ -31,6 +29,8 @@ type Recorder struct {
 	SpoolDir  string
 	Namespace string
 	Now       func() time.Time
+
+	fault func(step string) // tests kill the process here; nil otherwise
 }
 
 // New returns a Recorder for dbPath with the spool next to it.
@@ -235,59 +235,6 @@ func (rc *Recorder) spoolAndCount(res *Result, recs []store.Record, cause error)
 	}
 	res.Spooled += len(recs)
 	return nil
-}
-
-func (rc *Recorder) spool(recs []store.Record) error {
-	if err := os.MkdirAll(rc.SpoolDir, 0o700); err != nil {
-		return err
-	}
-	b, err := json.Marshal(recs)
-	if err != nil {
-		return err
-	}
-	name := fmt.Sprintf("%019d-%d.json", time.Now().UnixNano(), os.Getpid())
-	tmp := filepath.Join(rc.SpoolDir, "."+name+".tmp")
-	if err := os.WriteFile(tmp, b, 0o600); err != nil {
-		return err
-	}
-	return os.Rename(tmp, filepath.Join(rc.SpoolDir, name))
-}
-
-// drain inserts spooled records oldest first. Each file is claimed by
-// rename so two recorders never drain the same file; on failure the
-// file is put back and draining stops, keeping order.
-func (rc *Recorder) drain(ctx context.Context, s *store.Store) (int, error) {
-	names, err := filepath.Glob(filepath.Join(rc.SpoolDir, "*.json"))
-	if err != nil || len(names) == 0 {
-		return 0, err
-	}
-	sort.Strings(names)
-	n := 0
-	for _, name := range names {
-		claimed := name + ".draining"
-		if err := os.Rename(name, claimed); err != nil {
-			continue // another recorder took it
-		}
-		b, err := os.ReadFile(claimed)
-		var recs []store.Record
-		if err == nil {
-			err = json.Unmarshal(b, &recs)
-		}
-		if err != nil {
-			os.Rename(claimed, name+".bad") // keep for doctor, don't block the queue
-			continue
-		}
-		for _, r := range recs {
-			if _, err := s.Insert(ctx, r); err != nil {
-				// Duplicates are skipped by Insert, so a retry of the whole file is safe.
-				os.Rename(claimed, name)
-				return n, err
-			}
-		}
-		os.Remove(claimed)
-		n += len(recs)
-	}
-	return n, nil
 }
 
 // Import redacts, caps, keys and writes records from an importer (not a
