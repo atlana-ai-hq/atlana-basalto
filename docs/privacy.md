@@ -33,7 +33,9 @@ The same rules run again when history is read, so events recorded before a rule 
 
 Each event belongs to a namespace, and each reader starts with a fixed list of them.
 
-**Namespaces aren't projects.** The Atlana pack uses `shared` for every project and agent on the machine, so an agent working in one project can find history from another. `basalto brief` puts the current folder first, and then shows the others.
+**Namespaces aren't projects.** The Atlana pack uses `shared` for every project and agent on the machine, so an agent working in one project can find history from another with `search`, and `basalto brief` lists recent errors and sessions from other folders after the current one's.
+
+**Decisions are the exception** (since v0.4.0): `facts` and `basalto brief` show the current project's and those that apply to every project: recorded with `--global`, or before v0.4.0. This keeps rules apart; it isn't a barrier, because an agent can ask for the other projects.
 
 To keep work apart, record it in its own namespace (lower-case letters, digits, `-` and `_`):
 

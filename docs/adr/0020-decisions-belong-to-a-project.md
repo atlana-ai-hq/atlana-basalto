@@ -1,6 +1,6 @@
 # ADR 20: Decisions belong to a project
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-31
 
 ## Context
@@ -15,10 +15,11 @@ The project isn't reliably known either. A decision has only its session's folde
 
 ## Decision
 
-- **Recording:** `basalto record decision` stores the project in the event's payload. It is the current folder's main Git repository, so all worktrees count as one project, or the folder itself outside Git. `--global` records a decision for every project.
+- **Recording:** `basalto record decision` stores the project in the event's payload. It is the current folder's main Git repository, so all worktrees count as one project, or the folder itself outside Git. `--global` records a decision for every project, and `--project <folder>` one for another project.
 - **Reading:** `brief` and `facts` show the current project's decisions and the global ones. For the same key, the project's value wins, and `facts` says that it overrides a global one.
-- **Other projects** stay reachable on request: `facts` gets an `all_projects` argument, and names the project of each value.
-- **Old decisions** use their session's folder. Those without one count as global, so none disappears. No event is rewritten (ADR 2) and the database layout doesn't change.
+- **Other projects** stay reachable on request: `facts` takes `project` (a folder) or `all_projects`, which names the project of each value. It says how many it left out.
+- **No project:** a server started in the home folder or at the top of the disk can't know the project, so it shows every project's decisions and names each one. That is safer than hiding a rule without saying so.
+- **Old decisions** count as global, as they were, so no rule disappears. Their session's folder isn't used: on a real machine most of them had joined a session of another project. No event is rewritten (ADR 2) and the database layout doesn't change.
 - **The pack's rule** tells agents to use `--global` only when the user says that a decision applies everywhere.
 - **Not a security boundary.** `search`, `read` and the other parts of `brief` still cover the whole namespace. A moon that must not see other projects uses `mode: isolated`.
 
@@ -31,11 +32,12 @@ The project isn't reliably known either. A decision has only its session's folde
 
 ## Consequences
 
+- Old decisions with the same key still replace each other, until one is recorded again in its project.
 - A team with several related repos has to use `--global`, or record a decision in each. A group of repos could be a later step.
 - Decisions made in one repo about another, such as from a planning repo, stop showing in the other. `all_projects` finds them.
 - A repo that is moved or cloned again is a new project; its old decisions need `all_projects`.
 - An older Basalto ignores the project and shows everything, as today. The released pack and Moons keep working, because no command loses an argument.
-- `basalto mcp` has to know its project. It uses the folder it starts in, so every supported client has to be checked for this before release.
+- `basalto mcp` has to know its project. It uses the folder it starts in. Claude Code, Codex and Moons use the project's folder (checked on 2026-12-31). Cursor and Antigravity weren't checked; one that uses the home folder shows every project.
 
 ## How to check it
 

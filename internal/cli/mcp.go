@@ -38,9 +38,12 @@ func runMCP(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	if st != nil {
 		defer st.Close()
 	}
-	srv := &mcp.Server{Store: st, Scope: sc, Version: version(), WithBrief: *brief}
+	// Clients start the server in the project's folder. In one that says
+	// nothing about a project, facts covers all of them.
+	cwd, _ := os.Getwd()
+	srv := &mcp.Server{Store: st, Scope: sc, Version: version(), WithBrief: *brief, Project: cwd}
 	if *brief {
-		srv.BriefProject, _ = os.Getwd()
+		srv.BriefProject = cwd
 	}
 	if err := srv.Serve(ctx, stdin, stdout); err != nil {
 		fmt.Fprintf(stderr, "basalto mcp: %v\n", err)

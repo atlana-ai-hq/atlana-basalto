@@ -221,7 +221,7 @@ func TestLockSpoolDrain(t *testing.T) {
 
 func TestDecision(t *testing.T) {
 	rc := newRec(t)
-	res, err := rc.RecordDecision(ctx, "claude", "s1", "", "Use FTS5 before embeddings")
+	res, err := rc.RecordDecision(ctx, "claude", "s1", "", "", "Use FTS5 before embeddings")
 	if err != nil || res.Inserted != 1 {
 		t.Fatal(res, err)
 	}
@@ -229,17 +229,17 @@ func TestDecision(t *testing.T) {
 		WHERE e.kind = 'decision' AND s.external_id = 's1' AND s.namespace = 'shared'`); n != 1 {
 		t.Error("decision missing")
 	}
-	if _, err := newRec(t).RecordDecision(ctx, "claude", "", "", "x"); err == nil {
+	if _, err := newRec(t).RecordDecision(ctx, "claude", "", "", "", "x"); err == nil {
 		t.Error("want error without session on an empty log")
 	}
-	if _, err := rc.RecordDecision(ctx, "claude", "s1", "", "  "); err == nil {
+	if _, err := rc.RecordDecision(ctx, "claude", "s1", "", "", "  "); err == nil {
 		t.Error("want error without text")
 	}
 }
 
 func TestKeyedDecision(t *testing.T) {
 	rc := newRec(t)
-	if _, err := rc.RecordDecision(ctx, "claude", "s1", " Brand  Color ", "teal, token ghp_abcdefghijklmnopqrstuvwxyz0123456789"); err != nil {
+	if _, err := rc.RecordDecision(ctx, "claude", "s1", "", " Brand  Color ", "teal, token ghp_abcdefghijklmnopqrstuvwxyz0123456789"); err != nil {
 		t.Fatal(err)
 	}
 	if n := count(t, rc, `SELECT count(*) FROM events WHERE kind = 'decision'
@@ -250,7 +250,7 @@ func TestKeyedDecision(t *testing.T) {
 	if _, err := rc.RecordHook(ctx, []byte(`{"hook_event_name":"UserPromptSubmit","session_id":"s2","prompt":"hi","cwd":"/p"}`)); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := rc.RecordDecision(ctx, "ignored", "", "", "use pnpm"); err != nil {
+	if _, err := rc.RecordDecision(ctx, "ignored", "", "", "", "use pnpm"); err != nil {
 		t.Fatal(err)
 	}
 	if n := count(t, rc, `SELECT count(*) FROM events e JOIN sessions s ON s.id = e.session_id

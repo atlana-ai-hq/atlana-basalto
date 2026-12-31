@@ -122,7 +122,7 @@ func TestRecordedTextCannotPoseAsBasalto(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if _, err := rc.RecordDecision(ctx, "claude", "s", "deploy.\u2028k", forged); err != nil {
+	if _, err := rc.RecordDecision(ctx, "claude", "s", "", "deploy.\u2028k", forged); err != nil {
 		t.Fatal(err)
 	}
 	fake := regexp.MustCompile(`(?m)^\s*\[(1:[6-9]|session 7)\]`)
@@ -152,7 +152,7 @@ func TestEveryReplyKeepsItsBudget(t *testing.T) {
 		if _, err := rc.RecordHook(ctx, b); err != nil {
 			t.Fatal(err)
 		}
-		if _, err := rc.RecordDecision(ctx, "claude", "s0", fmt.Sprintf("k%d.%s", i, long), "deploy "+long); err != nil {
+		if _, err := rc.RecordDecision(ctx, "claude", "s0", "", fmt.Sprintf("k%d.%s", i, long), "deploy "+long); err != nil {
 			t.Fatal(err)
 		}
 	}

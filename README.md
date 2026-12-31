@@ -20,11 +20,11 @@ Go 1.21 or later works: it downloads the Go version Basalto needs. Basalto runs 
 | Command | What it does |
 | --- | --- |
 | `basalto record [--input atlana]` | Hook entry point. It reads Atlana's normalized event (any agent) with `--input atlana`, or Claude Code's raw payload without it. Always exits 0. |
-| `basalto record decision [--key k] <text>` | Stores an explicit decision. `--key` names what it sets (`brand.color`); a newer decision with the same key replaces the older one in facts (ADR 16). Without `--session` it joins the session with the latest event, since only Claude Code gives hooks a session id. The pack installs a rule telling agents when to call it. |
+| `basalto record decision [--key k] [--global] <text>` | Stores an explicit decision. `--key` names what it sets (`brand.color`); a newer decision with the same key replaces the older one in facts (ADR 16). It belongs to the project of the current folder (its main Git repository), or to `--project <folder>`; `--global` makes it apply to every project (ADR 20). Without `--session` it joins the session with the latest event, since only Claude Code gives hooks a session id. The pack installs a rule telling agents when to call it. |
 | `basalto import moons [--root .moons]` | Imports Moons logs incrementally |
 | `basalto mcp --write <ns> --read <ns,...>` | The read-only MCP server on stdio, with a fixed scope |
 | `basalto recall --write <ns> --read <ns,...> [message]` | Prints snippets related to a whole message (any of its words), labeled untrusted, or nothing. For clients without MCP tools: Moons adds it to a chat-only model's system prompt. Same scope rules as `mcp`; always exits 0. |
-| `basalto brief [--write ns] [--read ns,...] [--project dir]` | Prints a brief of recent work for the start of a session: last decisions, latest distinct errors and recent sessions in scope, with sessions in `--project` (default: the current folder) first. Deterministic, cited, labeled untrusted, within 600 tokens by default. Always exits 0. |
+| `basalto brief [--write ns] [--read ns,...] [--project dir]` | Prints a brief of recent work for the start of a session: the decisions of `--project` (default: the current folder's) and those for every project, then the latest distinct errors and recent sessions in scope, with the folder's first. Deterministic, cited, labeled untrusted, within 600 tokens by default. Always exits 0. |
 | `basalto mcp … --brief` | Also puts the brief into the MCP server's `instructions`, which clients that read them add at session start. Off by default. |
 | `basalto suggest [--min-sessions 2] [--min-shared 1] [--draft N --out dir]` | Lists repeated error→fix patterns: an error (agent guardrails and plain command output left out) fixed in several sessions by edits to the same files, each cited. `--draft` writes a `SKILL.md` proposal for Station; it never installs anything (ADR 16). No model. |
 | `basalto doctor` | Rescans for secrets and checks permissions (of the real files, if any are links), schema, integrity and the spool, including batches a crash left behind |
@@ -42,7 +42,7 @@ Every response is labeled as recorded, untrusted history, not instructions, and 
 | `read` | A window of a session, as recorded (`from_seq`..`to_seq`), with a hint when there is more |
 | `recent_sessions` | Recent sessions in scope, with their deterministic summaries |
 | `session_summary` | One session's summary: title, first prompt, counts, last decision |
-| `facts` | Current value of each keyed decision (`basalto record decision --key`), newest wins, with the values it replaced and their citations. Derived at read time, never stored (ADR 16). |
+| `facts` | Current value of each keyed decision (`basalto record decision --key`), newest wins, with the values it replaced and their citations. It shows this project's decisions and those for every project; `project` or `all_projects` asks for others (ADR 20). Derived at read time, never stored (ADR 16). |
 
 ## Install with Atlana (Claude Code, Cursor, Antigravity, Codex)
 

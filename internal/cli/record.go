@@ -12,7 +12,9 @@ import (
 
 	"github.com/atlana-ai-hq/atlana-basalto/internal/atlana"
 	"github.com/atlana-ai-hq/atlana-basalto/internal/claude"
+	"github.com/atlana-ai-hq/atlana-basalto/internal/project"
 	"github.com/atlana-ai-hq/atlana-basalto/internal/recorder"
+	"github.com/atlana-ai-hq/atlana-basalto/internal/redact"
 )
 
 // RecordTimeout bounds one hook invocation; past it the hook gives up silently.
@@ -28,6 +30,14 @@ func DBPath() string {
 		home = "."
 	}
 	return filepath.Join(home, ".basalto", "basalto.db")
+}
+
+// abs makes a folder given as a flag absolute.
+func abs(dir string) string {
+	if a, err := filepath.Abs(dir); err == nil && dir != "" {
+		return a
+	}
+	return dir
 }
 
 func newRecorder() *recorder.Recorder {
@@ -80,6 +90,7 @@ func runRecord(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 }
 
 // runDecision: basalto record decision --session <id> [--agent claude] <text...>
+// [--key k] [--project dir | --global]
 // (text from stdin when no args). Called by people or agents, not hooks.
 func runDecision(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("record decision", flag.ContinueOnError)
@@ -87,6 +98,9 @@ func runDecision(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	session := fs.String("session", os.Getenv("CLAUDE_SESSION_ID"), "session id (default $CLAUDE_SESSION_ID)")
 	agent := fs.String("agent", claude.Agent, "agent that owns the session (ignored without --session)")
 	key := fs.String("key", "", "what the decision sets, e.g. brand.color; a newer decision with the same key replaces it")
+	cwd, _ := os.Getwd()
+	folder := fs.String("project", cwd, "a folder of the project the decision belongs to")
+	global := fs.Bool("global", false, "the decision applies to every project")
 	if err := fs.Parse(args); err != nil {
 		return ExitUsage
 	}
@@ -97,14 +111,20 @@ func runDecision(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), RecordTimeout)
 	defer cancel()
-	res, err := newRecorder().RecordDecision(ctx, *agent, *session, *key, text)
+	place, where := project.Root(abs(*folder)), " for every project (this folder has no project)"
+	if *global {
+		place, where = recorder.Global, " for every project"
+	} else if place != "" {
+		where = " for " + redact.Display(filepath.Base(place))
+	}
+	res, err := newRecorder().RecordDecision(ctx, *agent, *session, place, *key, text)
 	if err != nil {
 		fmt.Fprintf(stderr, "basalto record decision: %v\n", err)
 		return 1
 	}
 	switch {
 	case res.Inserted > 0:
-		fmt.Fprintln(stdout, "decision recorded")
+		fmt.Fprintln(stdout, "decision recorded"+where)
 	case res.Spooled > 0:
 		fmt.Fprintln(stdout, "decision spooled (database busy)")
 	default:
