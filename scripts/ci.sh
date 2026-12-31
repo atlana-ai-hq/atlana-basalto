@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# The project's checks, in one place. GitHub Actions runs lint, test, compat
-# and bench on each pull request; run them all on your machine before you open
+# The project's checks, in one place. GitHub Actions runs lint, test, compat,
+# release and bench on each pull request; run them all on your machine before you open
 # one: macOS is your Mac, Linux runs in Docker.
 #
-#   scripts/ci.sh            everything: lint test compat bench linux
+#   scripts/ci.sh            everything: lint test compat release bench linux
 #   scripts/ci.sh lint test  only those steps
 #
 # The bench step times this machine against the 50 ms p95 budget, which was
@@ -20,7 +20,7 @@ STATION_REF=v0.1.29
 STATION_MIN_REF=v0.1.21
 # Station's check that the released products work together, at a fixed commit.
 # https://github.com/atlana-ai-hq/atlana-station/blob/develop/docs/compatibility.md
-COMPAT_REF=402672adcfa743edcc25920b2c679357da51d38d
+COMPAT_REF=5511296c3f7986a20f62df112caf7f1ee53ae428
 GO_IMAGE=golang:1.27
 
 step() { printf '\n== %s\n' "$*"; }
@@ -59,6 +59,37 @@ run_compat() {
 	rm -rf "$bin"
 }
 
+# Builds the release files without publishing, and checks what is in them.
+run_release() {
+	step "release files"
+	local dir files f name got
+	dir=$(mktemp -d)
+	scripts/release.sh 9.8.7 "$dir/dist"
+	files=$(cd "$dir/dist" && ls)
+	if [ "$(wc -l <<<"$files" | tr -d ' ')" != 9 ]; then
+		echo "want 8 archives and checksums.txt, got:"; echo "$files"; return 1
+	fi
+	(cd "$dir/dist" && if command -v sha256sum >/dev/null; then sha256sum -c checksums.txt; else shasum -a 256 -c checksums.txt; fi) >/dev/null
+	# Nothing but these three files: no logs, databases or test corpora.
+	for f in "$dir"/dist/basalto_{darwin,linux}_{amd64,arm64}.tar.gz; do
+		name=$(basename "$f" .tar.gz)
+		got=$(tar tzf "$f" | grep -v '/$' | LC_ALL=C sort | tr '\n' ' ')
+		if [ "$got" != "$name/LICENSE $name/README.md $name/basalto " ]; then
+			echo "$name.tar.gz has: $got"; return 1
+		fi
+	done
+	step "this system's program records and recalls"
+	name=basalto_$(go env GOOS)_$(go env GOARCH)
+	tar xzf "$dir/dist/$name.tar.gz" -C "$dir"
+	[ "$("$dir/$name/basalto" version)" = "basalto 9.8.7" ]
+	export BASALTO_DB="$dir/basalto.db"
+	"$dir/$name/basalto" record decision --session s "Paint the widget teal"
+	"$dir/$name/basalto" recall "widget" | grep -q "teal"
+	"$dir/$name/basalto" doctor
+	unset BASALTO_DB
+	rm -rf "$dir"
+}
+
 run_bench() {
 	step "hook latency (p95 <= 50 ms)"
 	scripts/bench-record.sh 200
@@ -80,15 +111,15 @@ run_linux() {
 			set -e
 			cp -a /src /w && cd /w
 			if [ -f .git ]; then rm .git && git init -q; fi
-			scripts/ci.sh test compat'
+			scripts/ci.sh test compat release'
 }
 
 steps=("$@")
-[ ${#steps[@]} -gt 0 ] || steps=(lint test compat bench linux)
+[ ${#steps[@]} -gt 0 ] || steps=(lint test compat release bench linux)
 for s in "${steps[@]}"; do
 	case $s in
-	lint | test | compat | bench | linux) "run_$s" ;;
-	*) echo "unknown step $s: use lint, test, compat, bench or linux" >&2; exit 2 ;;
+	lint | test | compat | release | bench | linux) "run_$s" ;;
+	*) echo "unknown step $s: use lint, test, compat, release, bench or linux" >&2; exit 2 ;;
 	esac
 done
 printf '\nci: passed: %s\n' "${steps[*]}"
