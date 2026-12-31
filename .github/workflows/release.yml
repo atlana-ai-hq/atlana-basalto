@@ -1,0 +1,40 @@
+name: Release
+
+# A pushed tag vX.Y.Z builds the archives and publishes the GitHub release,
+# with the notes of that version's section in CHANGELOG.md.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write # publish the release
+  id-token: write # sign where the files were built
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - run: scripts/ci.sh lint test release
+
+      - name: notes from CHANGELOG.md
+        run: scripts/release-notes.sh "${GITHUB_REF_NAME#v}" > notes.md
+
+      - name: build
+        run: scripts/release.sh "${GITHUB_REF_NAME#v}" dist
+
+      - name: attest where the files were built
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag dist/*

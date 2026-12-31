@@ -27,4 +27,4 @@ jobs:
           go-version-file: go.mod
 
       # The latency budget was set on this runner (docs/spike.md).
-      - run: scripts/ci.sh lint test compat bench
+      - run: scripts/ci.sh lint test compat release bench
