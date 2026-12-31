@@ -4,6 +4,10 @@ What changed in each Basalto release. The release workflow publishes the section
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-31
+
+The first release with programs to download. The program itself is the same as v0.3.0.
+
 ### New
 
 - Releases have programs to download for macOS and Linux (Intel and ARM), so Basalto no longer needs Go on Linux. `checksums.txt` lists their checksums, and GitHub records where they were built: `gh attestation verify <file> --repo atlana-ai-hq/atlana-basalto`.
