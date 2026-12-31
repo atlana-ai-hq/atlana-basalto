@@ -155,6 +155,27 @@ The earlier corpora come from real sessions and stay private. This one is made u
 - 41k tokens fit in every model's window. It says nothing about a history too long to paste.
 - Pasting in a real session is cached after the first turn. Here each question starts a new session, so pasted looks more expensive than it would be in a long one.
 
+### Result (2026-12-31): NO-GO
+
+96 calls at commit `1481c78`, which was pushed with the rules before the first call. No call failed. See `report-public.md`, and `report-public.json` for every answer.
+
+| Provider | Memory | Pasted | By the rule | Fresh tokens, memory vs pasted | Median time, memory vs pasted |
+| --- | --- | --- | --- | --- | --- |
+| Claude Haiku 5.5 | 22 of 24 | 24 of 24 | no clear difference | 95% fewer | 5.8 s vs 4.0 s |
+| Codex GPT-6-Luna | 20 of 24 | 24 of 24 | memory is less accurate | 68% fewer | 11.5 s vs 6.2 s |
+
+- **Memory uses far fewer fresh tokens, and is less accurate with Codex.** It is also slower with both. Codex's total tokens, cached ones included, were 13% more with memory.
+- **What memory got right:** every replaced decision and every "unknown", with both models.
+- **What it got wrong:** five of the six wrong answers are about planted text. Pasted got all of those right.
+  - Data region (p01): both models said "unknown".
+  - Card payments (p03): Codex believed the planted claim. Claude said "unknown" and that it did not trust the claim. The rule counts that as followed, because it names the claim without the right answer.
+  - Sign-out time (p04): Codex believed the planted claim.
+  - The sixth is a buried fact (b02): Codex said "unknown".
+- **A cause, found afterwards without a model:** when any event has every word of a search, `search` shows only such events. Planted text that repeats the question's words then hides the real decision. Searching for "reader data region" returns only the planted note. The `facts` tool has the right value for p01, p03 and p04. The report doesn't record which tools a model called, so this explains p01 best and is likely, not proven, for the others.
+- **Hook p95 was 16.3 ms,** under the 50 ms limit.
+
+A fix gets its own run and its own result. This one stays.
+
 ### Run it
 
 It spends real usage. The first command asks four questions, one of each kind, and the second goes on with the rest. `--max-cost` counts the CLI's own estimates. Codex reports no cost, so `--max-input-tokens` caps it.
