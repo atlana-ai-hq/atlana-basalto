@@ -35,7 +35,7 @@ func world(t *testing.T) string {
 		if agent == "claude" {
 			_, err = rc.RecordHook(ctx, []byte(fmt.Sprintf(`{"session_id":%q,"cwd":%q,"hook_event_name":"UserPromptSubmit","prompt":%q,"prompt_id":%q}`, session, cwd, prompt, prompt)))
 		} else {
-			_, err = rc.RecordDecision(ctx, agent, session, "", prompt)
+			_, err = rc.RecordDecision(ctx, agent, session, "", "", prompt)
 		}
 		if err != nil {
 			t.Fatal(err)

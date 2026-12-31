@@ -18,7 +18,7 @@ func factsWorld(t *testing.T) string {
 	dec := func(ns, session, key, text string) {
 		rc := recorder.New(path, ns)
 		rc.Now = func() time.Time { tick = tick.Add(time.Minute); return tick }
-		if _, err := rc.RecordDecision(ctx, "claude", session, key, text); err != nil {
+		if _, err := rc.RecordDecision(ctx, "claude", session, "", key, text); err != nil {
 			t.Fatal(err)
 		}
 	}

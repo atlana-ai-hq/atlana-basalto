@@ -41,6 +41,9 @@ func New(dbPath, namespace string) *Recorder {
 	return &Recorder{DBPath: dbPath, SpoolDir: filepath.Join(filepath.Dir(dbPath), "spool"), Namespace: namespace, Now: time.Now}
 }
 
+// Global is the project of a decision that applies to every project.
+const Global = "*"
+
 // Result says what happened to one call.
 type Result struct {
 	Inserted, Duplicates, Spooled, Drained int
@@ -70,7 +73,11 @@ func (rc *Recorder) RecordAtlana(ctx context.Context, raw []byte) (Result, error
 // decision sets: a newer decision with the same key replaces the older one in
 // the facts view (ADR 16). With no session, the decision joins the session
 // with the latest event, since only Claude Code exposes its session id.
-func (rc *Recorder) RecordDecision(ctx context.Context, agent, session, key, text string) (Result, error) {
+//
+// project is the folder of the project it belongs to (project.Root), and
+// Global means every project (ADR 20). With "", the folder said nothing
+// about a project, and it applies to every project too.
+func (rc *Recorder) RecordDecision(ctx context.Context, agent, session, project, key, text string) (Result, error) {
 	if strings.TrimSpace(text) == "" {
 		return Result{}, errors.New("decision needs text")
 	}
@@ -93,6 +100,13 @@ func (rc *Recorder) RecordDecision(ctx context.Context, agent, session, key, tex
 	key, keyHits := redact.Text(key) // before normalizing, which would hide a token's shape
 	if k := NormalizeKey(key); k != "" {
 		payload["fact"] = k
+	}
+	switch project {
+	case "":
+	case Global:
+		payload["global"] = "true"
+	default:
+		payload["project"] = project
 	}
 	b, _ := json.Marshal(payload)
 	r := store.Record{Agent: agent, Source: "hook", SessionExt: session, Kind: "decision",
@@ -175,6 +189,8 @@ func dedupeKey(r store.Record) string {
 		ToolUseID string `json:"tool_use_id"`
 		PromptID  string `json:"prompt_id"`
 		Ordinal   string `json:"ordinal"` // atlana input: the event's time
+		Project   string `json:"project"` // decisions (ADR 20): the same words
+		Global    string `json:"global"`  // can be decided in two projects
 	}
 	json.Unmarshal([]byte(r.Payload), &meta)
 	ordinal := meta.ToolUseID
@@ -183,6 +199,9 @@ func dedupeKey(r store.Record) string {
 	}
 	if ordinal == "" {
 		ordinal = meta.Ordinal
+	}
+	if ordinal == "" && r.Kind == "decision" && meta.Project+meta.Global != "" {
+		ordinal = "project:" + meta.Project + meta.Global
 	}
 	h := sha256.New()
 	for _, s := range []string{r.Namespace, r.Agent, r.SessionExt, r.Kind, r.Text, ordinal} {

@@ -38,7 +38,7 @@ func TestSecretsInMetadataNeverReachDisk(t *testing.T) {
 		if _, err := rc.RecordAtlana(ctx, []byte(`{"event":"post_tool","agent":"cursor","tool":"edit","path":"b.go","cwd":"`+dir+`","ts":"`+ghToken+`"}`)); err != nil {
 			t.Fatal(err)
 		}
-		if _, err := rc.RecordDecision(ctx, "claude", "s1", "x/"+ghToken, "a decision"); err != nil {
+		if _, err := rc.RecordDecision(ctx, "claude", "s1", "", "x/"+ghToken, "a decision"); err != nil {
 			t.Fatal(err)
 		}
 	}

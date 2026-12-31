@@ -22,7 +22,7 @@ func runBrief(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	write := fs.String("write", scope.Shared, "the caller's namespace (also readable)")
 	read := fs.String("read", "", "extra namespaces to read, comma-separated")
 	cwd, _ := os.Getwd()
-	project := fs.String("project", cwd, "prefer sessions in this folder")
+	project := fs.String("project", cwd, "show this folder's project: its decisions, and its sessions first")
 	maxTok := fs.Int("max-tokens", mcp.DefaultBriefTokens, "token budget (max 4000)")
 	if err := fs.Parse(args); err != nil {
 		return ExitUsage
@@ -42,7 +42,7 @@ func runBrief(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		return ExitOK
 	}
 	defer st.Close()
-	out, err := (&mcp.Server{Store: st, Scope: sc}).Brief(ctx, *project, *maxTok)
+	out, err := (&mcp.Server{Store: st, Scope: sc}).Brief(ctx, abs(*project), *maxTok)
 	if err != nil {
 		fmt.Fprintf(stderr, "basalto brief: %v\n", err)
 		return ExitOK

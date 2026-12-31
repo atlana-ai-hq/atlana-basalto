@@ -1,7 +1,7 @@
 apiVersion: atlana/v1
 kind: Pack
 name: basalto-memory
-version: 0.5.0
+version: 0.6.0
 description: Records agent sessions from Claude Code, Cursor, Antigravity and Codex (prompts, decisions, files touched, errors) into a local redacted Basalto log and serves it back through a read-only, scoped MCP server.
 license: MIT
 visibility: public

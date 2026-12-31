@@ -1,4 +1,4 @@
-Plan: install basalto-memory@0.5.0 (scope user)
+Plan: install basalto-memory@0.6.0 (scope user)
   create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-session-start/hook.yaml
   create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-session-start/run.sh
   create    [claude/hooks] $HOME/.config/atlana/hooks/claude/basalto-memory/record-prompt/hook.yaml
