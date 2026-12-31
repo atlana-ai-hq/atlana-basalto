@@ -14,9 +14,6 @@ import (
 	"github.com/atlana-ai-hq/atlana-basalto/internal/store"
 )
 
-// Version is set at build time.
-var Version = "dev"
-
 // runMCP: basalto mcp [--write <ns>] [--read <ns,...>] — stdio only.
 func runMCP(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("mcp", flag.ContinueOnError)
@@ -41,7 +38,7 @@ func runMCP(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	if st != nil {
 		defer st.Close()
 	}
-	srv := &mcp.Server{Store: st, Scope: sc, Version: Version, WithBrief: *brief}
+	srv := &mcp.Server{Store: st, Scope: sc, Version: version(), WithBrief: *brief}
 	if *brief {
 		srv.BriefProject, _ = os.Getwd()
 	}

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# The project's checks, in one place. GitHub Actions runs lint, test and
-# bench on each pull request; run them all on your machine before you open
+# The project's checks, in one place. GitHub Actions runs lint, test, compat
+# and bench on each pull request; run them all on your machine before you open
 # one: macOS is your Mac, Linux runs in Docker.
 #
-#   scripts/ci.sh            everything: lint test bench linux
+#   scripts/ci.sh            everything: lint test compat bench linux
 #   scripts/ci.sh lint test  only those steps
 #
 # The bench step times this machine against the 50 ms p95 budget, which was
@@ -14,9 +14,13 @@ set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
 cd "$repo"
 
-# The pack round trip needs station with raw hook input (ADR 0021). The
-# pinned one is installed in a temp folder, never over yours.
-ATLANA_REF=v0.1.21
+# The pack is tested with the current Station and with the oldest one it
+# supports. They are installed in a temp folder, never over yours.
+STATION_REF=v0.1.29
+STATION_MIN_REF=v0.1.21
+# Station's check that the released products work together, at a fixed commit.
+# https://github.com/atlana-ai-hq/atlana-station/blob/develop/docs/compatibility.md
+COMPAT_REF=402672adcfa743edcc25920b2c679357da51d38d
 GO_IMAGE=golang:1.27
 
 step() { printf '\n== %s\n' "$*"; }
@@ -33,12 +37,25 @@ run_lint() {
 }
 
 run_test() {
-	step "station $ATLANA_REF"
+	step "station $STATION_REF and $STATION_MIN_REF"
+	local bin ref
+	bin=$(mktemp -d)
+	for ref in "$STATION_REF" "$STATION_MIN_REF"; do
+		GOBIN="$bin/$ref" go install "github.com/atlana-ai-hq/atlana-station/cmd/station@$ref"
+	done
+	step "go test -race ($(go env GOOS)), station $STATION_REF"
+	ATLANA_BIN="$bin/$STATION_REF/station" BASALTO_REQUIRE_ATLANA=1 go test -race -cover ./...
+	step "the pack with station $STATION_MIN_REF"
+	ATLANA_BIN="$bin/$STATION_MIN_REF/station" BASALTO_REQUIRE_ATLANA=1 go test -count=1 ./internal/pack
+	rm -rf "$bin"
+}
+
+run_compat() {
+	step "this basalto with the current Station and Moons"
 	local bin
 	bin=$(mktemp -d)
-	GOBIN="$bin" go install "github.com/atlana-ai-hq/atlana-station/cmd/station@$ATLANA_REF"
-	step "go test -race ($(go env GOOS))"
-	ATLANA_BIN="$bin/station" BASALTO_REQUIRE_ATLANA=1 go test -race -cover ./...
+	go build -o "$bin/basalto" ./cmd/basalto
+	go run "github.com/atlana-ai-hq/atlana-station/compat@$COMPAT_REF" --set current --basalto "$bin/basalto" --pack pack/basalto-memory
 	rm -rf "$bin"
 }
 
@@ -63,15 +80,15 @@ run_linux() {
 			set -e
 			cp -a /src /w && cd /w
 			if [ -f .git ]; then rm .git && git init -q; fi
-			scripts/ci.sh test'
+			scripts/ci.sh test compat'
 }
 
 steps=("$@")
-[ ${#steps[@]} -gt 0 ] || steps=(lint test bench linux)
+[ ${#steps[@]} -gt 0 ] || steps=(lint test compat bench linux)
 for s in "${steps[@]}"; do
 	case $s in
-	lint | test | bench | linux) "run_$s" ;;
-	*) echo "unknown step $s: use lint, test, bench or linux" >&2; exit 2 ;;
+	lint | test | compat | bench | linux) "run_$s" ;;
+	*) echo "unknown step $s: use lint, test, compat, bench or linux" >&2; exit 2 ;;
 	esac
 done
 printf '\nci: passed: %s\n' "${steps[*]}"

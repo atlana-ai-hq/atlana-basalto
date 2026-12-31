@@ -44,20 +44,22 @@ Every response is labeled as recorded, untrusted history, not instructions, and 
 
 ## Install with Atlana (Claude Code, Cursor, Antigravity, Codex)
 
-The `basalto-memory` pack in [`pack/basalto-memory`](pack/basalto-memory) wires Basalto into every agent Atlana has hooks for (Claude Code, Cursor, Antigravity and Codex). Six hooks (`session_start`, `prompt_submit`, `post_tool`, `post_tool_failure`, `stop`, `session_end`) hand Atlana's normalized event (atlana ADR 0022, atlana ≥ v0.1.18; Cursor needs ≥ v0.1.21) to `basalto record --input atlana`, and the pack registers the MCP server `basalto mcp --write shared --read shared`. An agent that lacks one of these events skips that hook, and the install plan says so. The pack needs `basalto` on your `PATH`, and it writes no Cursor `hooks.json` — Station's Cursor adapter does (ADR 13 / Station ADR 0023).
+The `basalto-memory` pack in [`pack/basalto-memory`](pack/basalto-memory) wires Basalto into every agent Atlana has hooks for (Claude Code, Cursor, Antigravity and Codex). Six hooks (`session_start`, `prompt_submit`, `post_tool`, `post_tool_failure`, `stop`, `session_end`) hand Atlana's normalized event (Station ADR 0022) to `basalto record --input atlana`, and the pack registers the MCP server `basalto mcp --write shared --read shared`. An agent that lacks one of these events skips that hook, and the install plan says so. The pack needs `basalto` on your `PATH`, and it writes no Cursor `hooks.json` — Station's Cursor adapter does (ADR 13 / Station ADR 0023).
 
 `basalto record` with no flag still reads Claude Code's raw payload, for older installs.
+
+**Versions.** It needs Station v0.1.21 or later, and is tested with that one and v0.1.29. [Compatibility](https://github.com/atlana-ai-hq/atlana-station/blob/develop/docs/compatibility.md) lists which Station, Moons and Basalto work together. `basalto version` prints yours.
 
 **Install.** Hooks run commands on your machine, so station installs them only with `--only hooks`; read the plan first.
 
 ```sh
 go install ./cmd/basalto
-atlana validate pack/basalto-memory
+station validate pack/basalto-memory
 station install pack/basalto-memory --agent claude --scope user --only hooks,mcp --dry-run   # the plan
 station install pack/basalto-memory --agent claude --scope user --only hooks,mcp --yes
-station install pack/basalto-memory --agent cursor --scope user --only hooks,mcp --yes        # optional; Station ≥ v0.1.21
+station install pack/basalto-memory --agent cursor --scope user --only hooks,mcp --yes        # optional
 station install pack/basalto-memory --agent antigravity --scope user --only hooks,mcp --yes   # optional
-station install pack/basalto-memory --agent codex --scope user --only hooks,mcp --yes         # optional; Station ≥ v0.1.20, then trust the hooks once in Codex
+station install pack/basalto-memory --agent codex --scope user --only hooks,mcp --yes         # optional; then trust the hooks once in Codex
 ```
 
 **Verify.**
@@ -119,13 +121,15 @@ Moons starts `basalto mcp --write moon:<name> --read moon:<name>,shared` for tha
 ## Develop
 
 ```sh
-scripts/ci.sh            # every check before a PR: lint, tests here and on Linux in Docker, hook latency
-scripts/ci.sh lint test  # only some steps; GitHub runs lint, test and bench on each PR
+scripts/ci.sh            # every check before a PR: lint, tests here and on Linux in Docker, hook latency, and this basalto with the current Station and Moons
+scripts/ci.sh lint test  # only some steps; GitHub runs all but linux on each PR
 go vet ./...
 go test ./...
 ```
 
 `internal/pack` runs the install, record and uninstall round trip against a fake HOME when `station` (or deprecated `atlana`) is on the `PATH` (or `$ATLANA_BIN`); it is skipped otherwise, except in CI. `go test ./internal/pack -update` rewrites the golden install plan.
+
+Before a release, `scripts/ci.sh compat` must pass. After it, move the `current` versions in Station's `compat/versions.json`. The order of releases when a shared format changes, and how to go back, are in [Compatibility](https://github.com/atlana-ai-hq/atlana-station/blob/develop/docs/compatibility.md).
 
 The plan lives in `../atlana-ai-hq-plan/atlana-basalto-plan` (see `.atlana/plan`).
 

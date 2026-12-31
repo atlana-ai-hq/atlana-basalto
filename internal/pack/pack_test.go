@@ -253,7 +253,14 @@ func TestInstallRecordUninstallRoundTrip(t *testing.T) {
 
 	e.atl("uninstall", "basalto-memory", "--scope", "user", "--yes")
 	after := e.snapshot()
-	delete(after, filepath.Join(".config", "atlana", "atlana.lock")) // the lock file stays, empty of this pack
+	// Station's own state stays: the lock, empty of this pack, and since
+	// v0.1.29 its backup and the file processes lock (Station ADR 0025).
+	for _, f := range []string{"atlana.lock", ".atlana.lock.bak", ".atlana.lock.lck"} {
+		delete(after, filepath.Join(".config", "atlana", f))
+	}
+	if out := e.atl("status"); strings.Contains(out, "basalto-memory") {
+		t.Errorf("station still lists the pack:\n%s", out)
+	}
 	lock, _ = os.ReadFile(filepath.Join(e.home, ".config", "atlana", "atlana.lock"))
 	if bytes.Contains(lock, []byte("basalto-memory")) {
 		t.Fatalf("lock still lists the pack:\n%s", lock)

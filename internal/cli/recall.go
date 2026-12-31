@@ -49,7 +49,7 @@ func runRecall(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		return ExitOK
 	}
 	defer st.Close()
-	srv := &mcp.Server{Store: st, Scope: sc, Version: Version}
+	srv := &mcp.Server{Store: st, Scope: sc, Version: version()}
 	out, err := srv.Recall(ctx, msg, *limit, *maxTok, *terms)
 	if err != nil {
 		fmt.Fprintf(stderr, "basalto recall: %v\n", err)
