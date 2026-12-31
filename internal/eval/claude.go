@@ -67,8 +67,9 @@ func (c ClaudeCLI) mcpConfig() (string, error) {
 }
 
 type claudeJSON struct {
-	Result  string `json:"result"`
-	IsError bool   `json:"is_error"`
+	Result  string  `json:"result"`
+	IsError bool    `json:"is_error"`
+	Cost    float64 `json:"total_cost_usd"`
 	Usage   struct {
 		InputTokens              int `json:"input_tokens"`
 		CacheCreationInputTokens int `json:"cache_creation_input_tokens"`
@@ -110,6 +111,7 @@ func (c ClaudeCLI) Ask(ctx context.Context, cond Condition, prompt string) (stri
 	u.InputTokens = r.Usage.InputTokens + r.Usage.CacheCreationInputTokens + r.Usage.CacheReadInputTokens
 	u.CachedTokens = r.Usage.CacheReadInputTokens
 	u.OutputTokens = r.Usage.OutputTokens
+	u.CostUSD = r.Cost
 	if r.IsError {
 		return r.Result, u, fmt.Errorf("claude reported an error: %s", r.Result)
 	}

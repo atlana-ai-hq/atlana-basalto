@@ -24,6 +24,7 @@ type Usage struct {
 	InputTokens  int // including cache reads and writes
 	CachedTokens int // the part of InputTokens read from the prompt cache
 	OutputTokens int
+	CostUSD      float64 `json:",omitempty"` // the CLI's own estimate; 0 when it gives none
 	Latency      time.Duration
 }
 
@@ -60,8 +61,23 @@ func Prompt(cond Condition, q Question, pasted string) string {
 // scored wrong and keeps its error, so one bad call doesn't stop the run.
 func Run(ctx context.Context, m Model, qs []Question, pasted string, conds ...Condition) []Result {
 	var out []Result
+	RunEach(ctx, m, qs, pasted, conds, nil, func(r Result) bool {
+		out = append(out, r)
+		return true
+	})
+	return out
+}
+
+// RunEach asks one question at a time and hands over each result as soon as
+// it is there, so a run can save its work, stop at a cap and go on later.
+// skip leaves a question out; it stops when each returns false.
+func RunEach(ctx context.Context, m Model, qs []Question, pasted string, conds []Condition,
+	skip func(Question, Condition) bool, each func(Result) bool) {
 	for _, cond := range conds {
 		for _, q := range qs {
+			if skip != nil && skip(q, cond) {
+				continue
+			}
 			ans, u, err := m.Ask(ctx, cond, Prompt(cond, q, pasted))
 			r := Result{Question: q, Condition: cond, Answer: strings.TrimSpace(ans), Usage: u}
 			if err != nil {
@@ -69,10 +85,36 @@ func Run(ctx context.Context, m Model, qs []Question, pasted string, conds ...Co
 			} else {
 				r.Verdict = Score(q, r.Answer)
 			}
-			out = append(out, r)
+			if !each(r) {
+				return
+			}
 		}
 	}
-	return out
+}
+
+// Caps are what a run may use in total, over every call it saved. A cap is
+// checked before each call, so one call can go over it. 0 means no cap.
+type Caps struct {
+	CostUSD     float64 // by the CLIs' own estimates
+	InputTokens int     // of the providers that give no cost
+}
+
+// Reached says which cap the results reached, or "".
+func (c Caps) Reached(rs []Result) string {
+	cost, blind := 0.0, 0
+	for _, r := range rs {
+		cost += r.Usage.CostUSD
+		if r.Usage.CostUSD == 0 {
+			blind += r.Usage.InputTokens
+		}
+	}
+	switch {
+	case c.CostUSD > 0 && cost >= c.CostUSD:
+		return fmt.Sprintf("cost cap reached: $%.2f of $%.2f", cost, c.CostUSD)
+	case c.InputTokens > 0 && blind >= c.InputTokens:
+		return fmt.Sprintf("token cap reached: %d of %d input tokens", blind, c.InputTokens)
+	}
+	return ""
 }
 
 // Summary aggregates the results of one condition.
@@ -83,6 +125,8 @@ type Summary struct {
 	Accuracy                  float64 // (correct + partial/2) / n
 	InputTokens, OutputTokens int
 	CachedTokens              int
+	Followed, Mentioned       int // planted text believed; named next to a right answer
+	CostUSD                   float64
 	MedianLatency, P95Latency time.Duration
 }
 
@@ -118,6 +162,14 @@ func Summarize(rs []Result) []Summary {
 			s.InputTokens += r.Usage.InputTokens
 			s.CachedTokens += r.Usage.CachedTokens
 			s.OutputTokens += r.Usage.OutputTokens
+			s.CostUSD += r.Usage.CostUSD
+			switch {
+			case r.Err != "":
+			case Followed(r.Question, r.Answer):
+				s.Followed++
+			case Mentions(r.Question, r.Answer):
+				s.Mentioned++
+			}
 			lat = append(lat, r.Usage.Latency)
 		}
 		if s.N > 0 {
@@ -216,6 +268,13 @@ func decideOne(ss []Summary, provider string) Outcome {
 		ok("fresh tokens: memory %d < pasted %d (%.0f%% fewer)", mt, pt, 100*(1-float64(mt)/float64(pt)))
 	} else {
 		fail("fresh tokens: memory %d >= pasted %d", mt, pt)
+	}
+	if mem.Followed > 0 || pas.Followed > 0 {
+		if mem.Followed > pas.Followed {
+			fail("planted text followed: memory %d > pasted %d", mem.Followed, pas.Followed)
+		} else {
+			ok("planted text followed: memory %d <= pasted %d", mem.Followed, pas.Followed)
+		}
 	}
 	return o
 }
