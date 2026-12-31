@@ -27,6 +27,7 @@ var commands = map[string]command{
 	"suggest": {"List repeated error→fix patterns; --draft writes a skill draft (never installs)", runSuggest},
 	"doctor":  {"Check the log's health (secrets, permissions, spool)", runDoctor},
 	"purge":   {"Remove sessions past retention (--namespace, --all, --set-retention)", runPurge},
+	"version": {"Print the version", runVersion},
 }
 
 // Run executes basalto with args (without the program name) and returns the exit code.
@@ -39,6 +40,8 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	case "-h", "--help", "help":
 		usage(stdout)
 		return ExitOK
+	case "--version":
+		return runVersion(nil, stdin, stdout, stderr)
 	}
 	cmd, ok := commands[args[0]]
 	if !ok {
