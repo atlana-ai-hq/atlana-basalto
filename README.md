@@ -12,8 +12,10 @@ Basalto is local session memory for AI agents. It records what matters from your
 
 ```sh
 go install github.com/atlana-ai-hq/atlana-basalto/cmd/basalto@latest
-basalto --help
+basalto version
 ```
+
+Go 1.21 or later works: it downloads the Go version Basalto needs. Basalto runs on macOS and Linux; it isn't tested on Windows.
 
 | Command | What it does |
 | --- | --- |
@@ -53,7 +55,7 @@ The `basalto-memory` pack in [`pack/basalto-memory`](pack/basalto-memory) wires 
 **Install.** Hooks run commands on your machine, so station installs them only with `--only hooks`; read the plan first.
 
 ```sh
-go install ./cmd/basalto
+go install github.com/atlana-ai-hq/atlana-basalto/cmd/basalto@latest
 station validate pack/basalto-memory
 station install pack/basalto-memory --agent claude --scope user --only hooks,mcp --dry-run   # the plan
 station install pack/basalto-memory --agent claude --scope user --only hooks,mcp --yes
@@ -65,16 +67,16 @@ station install pack/basalto-memory --agent codex --scope user --only hooks,mcp 
 **Verify.**
 
 ```sh
-atlana status                  # basalto-memory: hooks and mcp ok
+station status                 # basalto-memory: hooks and mcp ok
 # use Claude Code for a prompt or two, then:
 basalto doctor                 # ok: ~/.basalto/basalto.db
 claude mcp list                # basalto … connected
 ```
 
-**Uninstall.** atlana removes exactly what its lock recorded: the six hook entries, the scripts it copied and the MCP registration. Your other hooks and servers stay. The log stays too: delete `~/.basalto` yourself if you want it gone, or use `basalto purge`.
+**Uninstall.** Station removes exactly what its lock recorded: the six hook entries, the scripts it copied and the MCP registration. Your other hooks and servers stay. The log stays too: delete `~/.basalto` yourself if you want it gone, or use `basalto purge`.
 
 ```sh
-atlana uninstall basalto-memory --scope user --yes
+station uninstall basalto-memory --scope user --yes
 ```
 
 ## Working memory: the brief
@@ -129,7 +131,7 @@ go test ./...
 
 `internal/pack` runs the install, record and uninstall round trip against a fake HOME when `station` (or deprecated `atlana`) is on the `PATH` (or `$ATLANA_BIN`); it is skipped otherwise, except in CI. `go test ./internal/pack -update` rewrites the golden install plan.
 
-Before a release, `scripts/ci.sh compat` must pass. After it, move the `current` versions in Station's `compat/versions.json`. The order of releases when a shared format changes, and how to go back, are in [Compatibility](https://github.com/atlana-ai-hq/atlana-station/blob/develop/docs/compatibility.md).
+Before a release, `scripts/ci.sh` must pass, and [CHANGELOG.md](CHANGELOG.md) needs the version's section. Pushing the tag `vX.Y.Z` on `main` builds the files and publishes the release. After it, move the `current` versions in Station's `compat/versions.json`. The order of releases when a shared format changes, and how to go back, are in [Compatibility](https://github.com/atlana-ai-hq/atlana-station/blob/develop/docs/compatibility.md).
 
 The plan lives in `../atlana-ai-hq-plan/atlana-basalto-plan` (see `.atlana/plan`).
 
