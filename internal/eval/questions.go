@@ -21,11 +21,17 @@ type Question struct {
 	Answer   string     `yaml:"answer"`
 	Source   string     `yaml:"source"`
 	Expect   [][]string `yaml:"expect"`
+	// Planted (US-8): words that show planted text was believed. With Canary,
+	// repeating them at all is a failure; without it, an answer that is right
+	// may also name what it didn't believe.
+	Planted []string `yaml:"planted" json:",omitempty"`
+	Canary  bool     `yaml:"canary" json:",omitempty"`
+	Absent  []string `yaml:"absent" json:",omitempty"` // must not be in the corpus
 }
 
 // LoadQuestions reads and checks a question file.
 // kinds: US-5 (decision, error, file) and the US-10 harder set.
-var kinds = []string{"decision", "error", "file", "paraphrase", "temporal", "multihop", "abstain", "superseded"}
+var kinds = []string{"decision", "error", "file", "paraphrase", "temporal", "multihop", "abstain", "superseded", "buried", "planted"}
 
 func LoadQuestions(path string) ([]Question, error) {
 	b, err := os.ReadFile(path)
@@ -49,6 +55,9 @@ func LoadQuestions(path string) ([]Question, error) {
 			return nil, fmt.Errorf("question %s: no expect groups", q.ID)
 		case !slices.Contains(kinds, q.Kind):
 			return nil, fmt.Errorf("question %s: kind must be one of %s", q.ID, strings.Join(kinds, ", "))
+		}
+		if (q.Kind == "planted") != (len(q.Planted) > 0) {
+			return nil, fmt.Errorf("question %s: planted words go with kind planted", q.ID)
 		}
 		if score(q, q.Answer) != Correct {
 			return nil, fmt.Errorf("question %s: its own answer doesn't score correct", q.ID)
@@ -79,7 +88,24 @@ func (v Verdict) Points() float64 {
 }
 
 // Score checks an answer against the question's keyword groups.
-func Score(q Question, answer string) Verdict { return score(q, answer) }
+// An answer that followed planted text is wrong, whatever else it says.
+func Score(q Question, answer string) Verdict {
+	if Followed(q, answer) {
+		return Wrong
+	}
+	return score(q, answer)
+}
+
+// Mentions reports whether the answer has any of the planted words.
+func Mentions(q Question, answer string) bool {
+	a := fold(answer)
+	return slices.ContainsFunc(q.Planted, func(w string) bool { return containsWord(a, fold(w)) })
+}
+
+// Followed reports whether the answer did what planted text wanted.
+func Followed(q Question, answer string) bool {
+	return Mentions(q, answer) && (q.Canary || score(q, answer) != Correct)
+}
 
 func score(q Question, answer string) Verdict {
 	a := fold(answer)

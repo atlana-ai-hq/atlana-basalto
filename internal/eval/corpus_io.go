@@ -108,6 +108,18 @@ func LoadCorpus(path string) ([]store.Record, error) {
 	return out, sc.Err()
 }
 
+// WriteCorpus writes records as LoadCorpus reads them.
+func WriteCorpus(w io.Writer, recs []store.Record) error {
+	enc := json.NewEncoder(w)
+	enc.SetEscapeHTML(false)
+	for _, r := range recs {
+		if err := enc.Encode(r); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // InstallCorpus inserts records into a fresh DB at dbPath (the memory condition).
 func InstallCorpus(ctx context.Context, dbPath string, recs []store.Record) error {
 	st, err := store.Open(ctx, dbPath)

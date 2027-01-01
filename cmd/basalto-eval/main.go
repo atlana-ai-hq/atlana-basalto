@@ -2,6 +2,7 @@
 //
 //	basalto-eval corpus --db <path> <transcripts>...   build a DB from Claude Code transcripts
 //	basalto-eval export --db <path> --out eval/corpus.jsonl
+//	basalto-eval synth --out eval/corpus-public.jsonl    rebuild the public corpus (no model)
 //	basalto-eval run [--model m] [--hook-p95 7.3ms] [--out eval/report.md]
 package main
 
@@ -12,6 +13,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -45,6 +47,16 @@ func main() {
 		check(err)
 		check(f.Close())
 		fmt.Printf("exported %d events to %s\n", n, *out)
+	case "synth":
+		fs := flag.NewFlagSet("synth", flag.ExitOnError)
+		out := fs.String("out", "eval/corpus-public.jsonl", "corpus file")
+		fs.Parse(os.Args[2:])
+		f, err := os.Create(*out)
+		check(err)
+		recs := eval.Synth()
+		check(eval.WriteCorpus(f, recs))
+		check(f.Close())
+		fmt.Printf("wrote %d events to %s; pasted history is about %d tokens\n", len(recs), *out, len(eval.RenderContext(recs))/4)
 	case "run":
 		fs := flag.NewFlagSet("run", flag.ExitOnError)
 		model := fs.String("model", "claude-sonnet-5-5", "model for claude -p (single-provider run)")
@@ -58,10 +70,30 @@ func main() {
 		out := fs.String("out", "eval/report.md", "report file")
 		results := fs.String("results", "", "also write the raw results as JSON (default: the report path with .json)")
 		hookP95 := fs.Duration("hook-p95", 0, "hook p95 from scripts/bench-record.sh")
+		ids := fs.String("ids", "", "comma-separated question ids: ask only these")
+		resume := fs.Bool("resume", false, "keep the answers already in the results file and ask only what is missing")
+		maxCost := fs.Float64("max-cost", 0, "stop once the CLIs' own cost estimates reach this many dollars (0: no cap)")
+		maxInput := fs.Int("max-input-tokens", 0, "stop once the providers that report no cost used this many input tokens (0: no cap)")
 		basalto := fs.String("basalto", "basalto", "basalto binary for the MCP server")
 		fs.Parse(os.Args[2:])
 		qs, err := eval.LoadQuestions(*questions)
 		check(err)
+		if *ids != "" {
+			want := strings.Split(*ids, ",")
+			all := qs
+			qs = nil
+			for _, q := range all {
+				if slices.Contains(want, q.ID) {
+					qs = append(qs, q)
+				}
+			}
+			if len(qs) != len(want) {
+				check(fmt.Errorf("--ids: found %d of %d questions", len(qs), len(want)))
+			}
+		}
+		if *results == "" {
+			*results = strings.TrimSuffix(*out, filepath.Ext(*out)) + ".json"
+		}
 		recs, err := eval.LoadCorpus(*corpus)
 		check(err)
 		work, err := os.MkdirTemp("", "basalto-eval")
@@ -84,7 +116,28 @@ func main() {
 			defer closeTools()
 			toolSrv = ts
 		}
-		var rs []eval.Result
+		sv := eval.Saved{Info: eval.ReportInfo{Model: list, Date: time.Now().Format("2006-01-02"),
+			CorpusEvents: len(recs), PastedTokens: len(pasted) / 4, HookP95: *hookP95}}
+		if *resume {
+			raw, err := os.ReadFile(*results)
+			check(err)
+			info := sv.Info
+			check(json.Unmarshal(raw, &sv))
+			if sv.Info.CorpusEvents != info.CorpusEvents || sv.Info.Model != info.Model {
+				check(fmt.Errorf("%s is from another corpus or other models", *results))
+			}
+			if info.HookP95 > 0 {
+				sv.Info.HookP95 = info.HookP95
+			}
+		}
+		caps := eval.Caps{CostUSD: *maxCost, InputTokens: *maxInput}
+		save := func() {
+			raw, err := json.MarshalIndent(sv, "", " ")
+			check(err)
+			check(os.WriteFile(*results, raw, 0o644))
+			check(os.WriteFile(*out, []byte(eval.Report(sv.Info, sv.Results)), 0o644))
+		}
+		stopped := ""
 		for _, spec := range strings.Split(list, ",") {
 			name, mdl, _ := strings.Cut(strings.TrimSpace(spec), ":")
 			var m eval.Model
@@ -103,23 +156,40 @@ func main() {
 			if *memOnly {
 				conds = conds[:1]
 			}
-			for _, r := range eval.Run(ctx, m, qs, pasted, conds...) {
-				if *providers != "" {
-					r.Provider = spec
+			label := ""
+			if *providers != "" {
+				label = strings.TrimSpace(spec)
+			}
+			if stopped = caps.Reached(sv.Results); stopped != "" {
+				break
+			}
+			eval.RunEach(ctx, m, qs, pasted, conds, func(q eval.Question, c eval.Condition) bool {
+				return slices.ContainsFunc(sv.Results, func(r eval.Result) bool {
+					return r.Provider == label && r.Question.ID == q.ID && r.Condition == c
+				})
+			}, func(r eval.Result) bool {
+				r.Provider = label
+				if r.Err != "" {
+					// A call with no answer says nothing about memory: stop, and
+					// let --resume ask it again.
+					sv.Failed = append(sv.Failed, r)
+					stopped = "a call failed: " + r.Err
+				} else {
+					sv.Results = append(sv.Results, r)
+					stopped = caps.Reached(sv.Results)
 				}
-				rs = append(rs, r)
+				save()
+				return stopped == ""
+			})
+			if stopped != "" {
+				break
 			}
 		}
-		info := eval.ReportInfo{Model: list, Date: time.Now().Format("2006-01-02"),
-			CorpusEvents: len(recs), PastedTokens: len(pasted) / 4, HookP95: *hookP95}
-		if *results == "" {
-			*results = strings.TrimSuffix(*out, filepath.Ext(*out)) + ".json"
+		save()
+		fmt.Printf("%d answers; report written to %s (raw results in %s)\n", len(sv.Results), *out, *results)
+		if stopped != "" {
+			check(fmt.Errorf("stopped early: %s", stopped))
 		}
-		raw, err := json.MarshalIndent(eval.Saved{Info: info, Results: rs}, "", " ")
-		check(err)
-		check(os.WriteFile(*results, raw, 0o644))
-		check(os.WriteFile(*out, []byte(eval.Report(info, rs)), 0o644))
-		fmt.Printf("report written to %s (raw results in %s)\n", *out, *results)
 	case "report":
 		// Re-renders a report from saved results, without calling any model.
 		fs := flag.NewFlagSet("report", flag.ExitOnError)
@@ -150,7 +220,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: basalto-eval corpus --db <path> <transcripts>... | export --db <path> [--out f] | run [--model m] [--hook-p95 d] [--out f]")
+	fmt.Fprintln(os.Stderr, "usage: basalto-eval corpus --db <path> <transcripts>... | export --db <path> [--out f] | synth [--out f] | run [--model m] [--hook-p95 d] [--out f]")
 	os.Exit(64)
 }
 
