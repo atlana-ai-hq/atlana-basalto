@@ -176,6 +176,22 @@ The earlier corpora come from real sessions and stay private. This one is made u
 
 A fix gets its own run and its own result. This one stays.
 
+### Memory again, after a fix to search (2026-12-31)
+
+The same 24 questions and scoring, memory only: 48 calls with the build at commit `8922094`, where `search` shows the current decisions first (ADR 21). Same models and versions of Claude Code and Codex. The pasted answers are the ones from the first result, since pasting doesn't use Basalto. See `report-public-fix.md` and `report-public-fix.json`.
+
+| Provider | Memory before | Memory after | Pasted | By the rule | Fresh tokens, memory after vs pasted |
+| --- | --- | --- | --- | --- | --- |
+| Claude Haiku 5.5 | 22 of 24 | 23 of 24 | 24 of 24 | no clear difference | 95% fewer |
+| Codex GPT-6-Luna | 20 of 24 | 23 of 24 | 24 of 24 | no clear difference | 75% fewer |
+
+- **These questions were known when the fix was written.** This shows that the fix does what it was made for. It doesn't show that memory is as accurate on questions nobody has seen.
+- **The strict outcome is still NO-GO:** it wants memory to be at least as accurate as pasted, and to follow planted text no more often.
+- **Planted text:** wrong answers went from five to one. Codex still said staff are signed out after 24 hours (p04).
+- **The other wrong answer is Claude's on the hosting price (a02).** It said the history has no price, but not the word "unknown", which the scoring needs. It counts as wrong, as the rules say.
+- Each question ran once, so a single answer can change by chance. b02 is right this time, and isn't about a decision.
+- Memory is still slower than pasting: 5.5 s against 4.0 s with Claude, and 10.8 s against 6.2 s with Codex. Hook p95 was 13.2 ms.
+
 ### Run it
 
 It spends real usage. The first command asks four questions, one of each kind, and the second goes on with the rest. `--max-cost` counts the CLI's own estimates. Codex reports no cost, so `--max-input-tokens` caps it.
