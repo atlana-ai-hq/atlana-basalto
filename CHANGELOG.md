@@ -4,9 +4,26 @@ What changed in each Basalto release. The release workflow publishes the section
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-31
+
+`search` shows what was decided first. Before, a command's output or a pasted text that repeated your words could hide the decision itself.
+
 ### Changed
 
-- `search` shows the current decisions about your words first, above the events it finds. Before, a command output or a pasted text that repeated your words could hide the decision itself ([ADR 21](https://github.com/atlana-ai-hq/atlana-basalto/blob/main/docs/adr/0021-search-shows-current-decisions.md)). It covers decisions recorded with `--key`.
+- `search` lists up to three current decisions about your words above the events it finds ([ADR 21](https://github.com/atlana-ai-hq/atlana-basalto/blob/main/docs/adr/0021-search-shows-current-decisions.md)). With the `agent` or `since` filter, or a `kind` other than `decision`, it works as before.
+
+### Measured
+
+- On a [public set of 24 questions](https://github.com/atlana-ai-hq/atlana-basalto/blob/main/eval/README.md), right answers with memory went from 22 to 23 with Claude Haiku 5.5, and from 20 to 23 with GPT-6-Luna. Pasting the whole history got 24 with both, and used many more fresh tokens. The questions were known when this was written, so expect less on your own history.
+
+### What to do
+
+- Update the program and restart open agents. The pack (0.6.0) and your history don't change.
+
+### Limits
+
+- Only decisions recorded with `--key` are listed: without one, nothing says which is current.
+- Text that contradicts a decision still appears below it, and a model can still believe it.
 
 ## [0.4.0] - 2026-12-31
 
