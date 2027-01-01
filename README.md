@@ -38,7 +38,7 @@ Every response is labeled as recorded, untrusted history, not instructions, and 
 
 | Tool | What it returns |
 | --- | --- |
-| `search` | Up to 8 (max 20) snippets ranked by bm25 and recency, each cited `session:seq`. Filters: `kind`, `project`, `agent`, `since`. |
+| `search` | Up to 3 current decisions about the same words (ADR 21), then up to 8 (max 20) snippets ranked by bm25 and recency, each cited `session:seq`. Filters: `kind`, `project`, `agent`, `since`. |
 | `read` | A window of a session, as recorded (`from_seq`..`to_seq`), with a hint when there is more |
 | `recent_sessions` | Recent sessions in scope, with their deterministic summaries |
 | `session_summary` | One session's summary: title, first prompt, counts, last decision |

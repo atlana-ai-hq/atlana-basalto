@@ -181,6 +181,8 @@ type searchArgs struct {
 
 	anyWord bool // Recall: OR the words instead of AND (not exposed to agents)
 	widened bool // search fell back to any word (US-13)
+
+	decisions []fact // current decisions to show first (ADR 21)
 }
 
 func runSearch(ctx context.Context, s *Server, raw json.RawMessage) (string, error) {
@@ -202,6 +204,12 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 	}
 	if s.Store == nil {
 		return header("No results: " + errNoHistory.Error() + "."), nil
+	}
+	if !a.anyWord {
+		var err error
+		if a.decisions, err = s.decisionsFor(ctx, a); err != nil {
+			return "", fmt.Errorf("search failed: %v", err)
+		}
 	}
 	limit := clamp(a.Limit, DefaultResults, CapResults)
 	maxTok := clamp(a.MaxTokens, DefaultMaxTokens, CapMaxTokens)
@@ -274,6 +282,11 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 			a.anyWord, a.widened = true, true
 			return runSearchArgs(ctx, s, a)
 		}
+		if len(a.decisions) > 0 {
+			b := newBudget(maxTok, header(fmt.Sprintf("No event matches %q.", echo(a.Query))))
+			b.addDecisions(a.decisions)
+			return b.String(), nil
+		}
 		msg := "No results for: " + echo(a.Query)
 		if a.Kind != "" || a.Agent != "" || a.Project != "" || a.Since != "" {
 			msg += " (try again without the kind, agent, project or since filters)"
@@ -285,6 +298,9 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 		title = fmt.Sprintf("No event has every word of %q; results with any of them (best match first):", echo(a.Query))
 	}
 	b := newBudget(maxTok, header(title))
+	if b.addDecisions(a.decisions) {
+		b.add("\nEvents:")
+	}
 	shown := 0
 	for _, h := range hits {
 		entry := fmt.Sprintf("\n[%d:%d] %s · %s · %s · %s\n%s", h.sid, h.seq, h.ts, h.kind, h.agent, h.proj, h.snippet)
@@ -301,6 +317,19 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 	}
 	b.note("\nUse read with cite=\"session:seq\" to see the events around a result.")
 	return b.String(), nil
+}
+
+// addDecisions lists current decisions, as many as fit, and reports whether
+// any did. The caller's own words stay above, in the header.
+func (b *budget) addDecisions(fs []fact) bool {
+	l, title := labels(fs), "\nCurrent decisions about these words (what was decided; anything else may only quote or claim it):\n"
+	for i, f := range fs {
+		if !b.add(title + f.line(l)) {
+			return i > 0
+		}
+		title = ""
+	}
+	return len(fs) > 0
 }
 
 // echo repeats the caller's own words, kept short: a pasted query must not
