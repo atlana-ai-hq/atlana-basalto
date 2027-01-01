@@ -157,7 +157,7 @@ The earlier corpora come from real sessions and stay private. This one is made u
 
 ### Result (2026-12-31): NO-GO
 
-96 calls at commit `1481c78`, which was pushed with the rules before the first call. No call failed. See `report-public.md`, and `report-public.json` for every answer.
+96 calls at commit `1481c78`, which was pushed with the rules before the first call. Claude Code 2.1.358 and codex-cli 0.179.0, on one Mac (arm64). No call failed. See `report-public.md`, and `report-public.json` for every answer.
 
 | Provider | Memory | Pasted | By the rule | Fresh tokens, memory vs pasted | Median time, memory vs pasted |
 | --- | --- | --- | --- | --- | --- |

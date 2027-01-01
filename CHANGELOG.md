@@ -4,6 +4,10 @@ What changed in each Basalto release. The release workflow publishes the section
 
 ## [Unreleased]
 
+### Changed
+
+- `search` shows the current decisions about your words first, above the events it finds. Before, a command output or a pasted text that repeated your words could hide the decision itself ([ADR 21](https://github.com/atlana-ai-hq/atlana-basalto/blob/main/docs/adr/0021-search-shows-current-decisions.md)). It covers decisions recorded with `--key`.
+
 ## [0.4.0] - 2026-12-31
 
 A decision now belongs to the project where you record it. Before, a rule for one project reached all of them, and two projects that used the same key replaced each other's value.
