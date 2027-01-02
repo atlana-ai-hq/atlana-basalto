@@ -26,7 +26,7 @@ var commands = map[string]command{
 	"recall":  {"Print snippets related to a message, for clients without MCP tools", runRecall},
 	"suggest": {"List repeated error→fix patterns; --draft writes a skill draft (never installs)", runSuggest},
 	"doctor":  {"Check the log's health (secrets, permissions, spool)", runDoctor},
-	"purge":   {"Remove sessions past retention (--namespace, --all, --set-retention)", runPurge},
+	"purge":   {"Remove old sessions, or what --session, --event or --namespace --all names (--dry-run, --set-retention)", runPurge},
 	"version": {"Print the version", runVersion},
 }
 

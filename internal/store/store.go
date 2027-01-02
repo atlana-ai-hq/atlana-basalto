@@ -180,7 +180,7 @@ func (s *Store) AppendEvent(ctx context.Context, e Event) (id, seq int64, err er
 		return 0, 0, err
 	}
 	defer tx.Rollback()
-	if err := tx.QueryRowContext(ctx, `SELECT coalesce(max(seq), 0) + 1 FROM events WHERE session_id = ?`, e.SessionID).Scan(&seq); err != nil {
+	if seq, err = nextSeq(ctx, tx, e.SessionID); err != nil {
 		return 0, 0, err
 	}
 	res, err := tx.ExecContext(ctx, `INSERT INTO events(session_id, seq, ts, kind, tool_name, text, payload, truncated, dedupe_key)

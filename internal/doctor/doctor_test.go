@@ -63,7 +63,7 @@ func TestPlantedSecretReportedWithoutValue(t *testing.T) {
 		t.Fatal(err)
 	}
 	sec := checks(fs)["secret"]
-	if len(sec) != 1 || !strings.Contains(sec[0], "event 1 text") || !strings.Contains(sec[0], "github_token") {
+	if len(sec) != 1 || !strings.Contains(sec[0], "event 1:1 text") || !strings.Contains(sec[0], "basalto purge --event 1:1") || !strings.Contains(sec[0], "github_token") {
 		t.Fatalf("secret findings: %v", sec)
 	}
 	for _, f := range fs {

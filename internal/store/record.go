@@ -59,8 +59,11 @@ func (s *Store) Insert(ctx context.Context, r Record) (inserted bool, err error)
 	defer tx.Rollback()
 
 	var sid int64
-	err = tx.QueryRowContext(ctx, `INSERT INTO sessions(namespace, agent, source, external_id, project_path, started_at)
-		VALUES (?, ?, ?, ?, nullif(?, ''), ?)
+	// The id skips the numbers of purged sessions (ADR 23).
+	err = tx.QueryRowContext(ctx, `INSERT INTO sessions(id, namespace, agent, source, external_id, project_path, started_at)
+		VALUES (1 + max(coalesce((SELECT max(id) FROM sessions), 0),
+		                coalesce((SELECT CAST(value AS INTEGER) FROM meta WHERE key = '`+lastSessionKey+`'), 0)),
+		        ?, ?, ?, ?, nullif(?, ''), ?)
 		ON CONFLICT(namespace, agent, external_id) DO UPDATE SET
 		  project_path = coalesce(sessions.project_path, excluded.project_path)
 		RETURNING id`,
@@ -74,8 +77,8 @@ func (s *Store) Insert(ctx context.Context, r Record) (inserted bool, err error)
 		}
 	}
 
-	var seq int64
-	if err := tx.QueryRowContext(ctx, `SELECT coalesce(max(seq), 0) + 1 FROM events WHERE session_id = ?`, sid).Scan(&seq); err != nil {
+	seq, err := nextSeq(ctx, tx, sid)
+	if err != nil {
 		return false, err
 	}
 	var eid int64

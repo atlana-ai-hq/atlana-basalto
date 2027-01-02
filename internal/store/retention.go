@@ -58,6 +58,11 @@ type PurgeOptions struct {
 	Namespace string
 	// All removes every session of Namespace regardless of age (e.g. a removed moon).
 	All bool
+	// Targets removes exactly these sessions and events, whatever their age.
+	// It can't be combined with Namespace or All.
+	Targets []Target
+	// DryRun reports what would be removed and changes nothing.
+	DryRun bool
 	// Now is the reference time; zero means time.Now().
 	Now time.Time
 }
@@ -66,7 +71,12 @@ type PurgeOptions struct {
 type PurgeResult struct {
 	Sessions int
 	Events   int
+	// Removed describes each target, in the order given.
+	Removed []Removed
 }
+
+// errDryRun rolls the purge back once it has been counted.
+var errDryRun = errors.New("dry run")
 
 // Purge deletes expired sessions and all their child rows (files, errors,
 // redactions, digests, events and so FTS rows) in one maintenance transaction.
@@ -74,6 +84,9 @@ type PurgeResult struct {
 func (s *Store) Purge(ctx context.Context, o PurgeOptions) (PurgeResult, error) {
 	if o.All && o.Namespace == "" {
 		return PurgeResult{}, errors.New("purge --all needs --namespace")
+	}
+	if len(o.Targets) > 0 && o.Namespace != "" {
+		return PurgeResult{}, errors.New("a session or an event can't be combined with a namespace")
 	}
 	now := o.Now
 	if now.IsZero() {
@@ -92,7 +105,11 @@ func (s *Store) Purge(ctx context.Context, o PurgeOptions) (PurgeResult, error) 
 		if _, err := tx.ExecContext(ctx, `DELETE FROM temp.purge_ids`); err != nil {
 			return err
 		}
-		if _, err := tx.ExecContext(ctx, `
+		if len(o.Targets) > 0 {
+			if err := purgeTargets(ctx, tx, o.Targets, &res); err != nil {
+				return err
+			}
+		} else if _, err := tx.ExecContext(ctx, `
 			INSERT INTO temp.purge_ids(id)
 			SELECT s.id FROM sessions s
 			LEFT JOIN retention r ON r.namespace = s.namespace
@@ -103,6 +120,9 @@ func (s *Store) Purge(ctx context.Context, o PurgeOptions) (PurgeResult, error) 
 			      < julianday(?3) - coalesce(r.days, ?4))`,
 			o.Namespace, o.All, now.UTC().Format(time.RFC3339Nano), global); err != nil {
 			return fmt.Errorf("select expired: %w", err)
+		}
+		if err := keepNumbers(ctx, tx); err != nil {
+			return err
 		}
 		steps := []string{
 			`DELETE FROM redactions WHERE event_id IN (SELECT id FROM events WHERE session_id IN (SELECT id FROM temp.purge_ids))`,
@@ -120,15 +140,26 @@ func (s *Store) Purge(ctx context.Context, o PurgeOptions) (PurgeResult, error) 
 			n, _ := r.RowsAffected()
 			switch i {
 			case 4:
-				res.Events = int(n)
+				res.Events += int(n)
 			case 5:
 				res.Sessions = int(n)
 			}
 		}
-		_, err := tx.ExecContext(ctx, `DELETE FROM temp.purge_ids`)
-		return err
+		if _, err := tx.ExecContext(ctx, `DELETE FROM temp.purge_ids`); err != nil {
+			return err
+		}
+		if o.DryRun {
+			return errDryRun
+		}
+		return nil
 	})
-	return res, err
+	if errors.Is(err, errDryRun) {
+		err = nil
+	}
+	if err != nil {
+		return PurgeResult{}, err
+	}
+	return res, nil
 }
 
 // CheckIntegrity looks for FTS rows without an event (and events without

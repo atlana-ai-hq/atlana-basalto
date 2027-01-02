@@ -4,6 +4,23 @@ What changed in each Basalto release. The release workflow publishes the section
 
 ## [Unreleased]
 
+You can remove one session or one event, for example when a password was recorded, and keep the rest of your history.
+
+### Added
+
+- `basalto purge --session 12` and `basalto purge --event 12:5` remove what you name, by the numbers in a citation ([ADR 23](https://github.com/atlana-ai-hq/atlana-basalto/blob/main/docs/adr/0023-purge-one-session-or-event.md)). Both can be repeated. If one doesn't exist, nothing is removed.
+- `basalto purge --dry-run` shows what any purge would remove.
+
+### Changed
+
+- `basalto doctor` names a secret by its citation, and gives the command that removes it. Before, it showed a row number that no command took.
+- `purge` leaves no removed text in Basalto's own files. Before, it could still be read in unused parts of `basalto.db`. Run `basalto purge` once to clean up after earlier purges; it also removes sessions past retention, as always.
+- The numbers of removed sessions and events aren't used again, so an old citation never points to something else.
+
+### Limits
+
+- There is no undo, and it isn't a secure erase: backups, snapshots, your agent's own transcripts and Moons' logs can still have the text. Rotate a secret first.
+
 ## [0.6.0] - 2027-01-01
 
 `search` finds what was recorded in other words. Before, it only found records that share a word with your search, so "terrain heights" didn't find "Elevation comes from Copernicus".

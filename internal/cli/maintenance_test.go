@@ -108,3 +108,74 @@ func TestPurgeSaysWhatItLeft(t *testing.T) {
 		}
 	}
 }
+
+// The way from doctor to purge: what doctor cites is what purge takes.
+func TestDoctorCitationWorksInPurge(t *testing.T) {
+	db := filepath.Join(t.TempDir(), "b", "basalto.db")
+	t.Setenv("BASALTO_DB", db)
+	token := "ghp_" + "abcdefghijklmnopqrstuvwxyz0123456789AB"
+	st, err := store.Open(t.Context(), db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, text := range []string{"first", "token " + token, "third"} {
+		if _, err := st.Insert(t.Context(), store.Record{Namespace: "shared", Agent: "claude", Source: "hook", SessionExt: "s",
+			TS: "2027-01-01T00:00:00Z", Kind: "decision", Text: text, DedupeKey: string(rune('a' + i))}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	st.Close()
+	code, out, _ := run("doctor")
+	_, cmd, ok := strings.Cut(strings.TrimSpace(out), "run: basalto ")
+	if code != ExitFindings || !ok || cmd != "purge --event 1:2" {
+		t.Fatalf("doctor: %d %q", code, out)
+	}
+	args := strings.Fields(cmd)
+	code, out, errOut := run(append(args, "--dry-run")...)
+	if code != ExitOK || !strings.Contains(out, "would purge 0 session(s), 1 event(s); nothing was removed") || eventsIn(t, "shared") != 3 {
+		t.Fatalf("dry run: %d %q %q", code, out, errOut)
+	}
+	code, out, errOut = run(args...)
+	if code != ExitOK || !strings.Contains(out, "event 1:2 · 2027-01-01T00:00:00Z · claude · decision") || !strings.Contains(errOut, "older one") {
+		t.Fatalf("purge: %d %q %q", code, out, errOut)
+	}
+	if strings.Contains(out+errOut, "ghp_") || strings.Contains(out+errOut, "token ") {
+		t.Errorf("purge shows recorded text: %q %q", out, errOut)
+	}
+	if code, out, _ := run("doctor"); code != ExitOK {
+		t.Errorf("doctor after the purge: %q", out)
+	}
+	if code, _, errOut := run(args...); code != 1 || !strings.Contains(errOut, "event 1:2 doesn't exist; nothing was removed") {
+		t.Errorf("again: %d %q", code, errOut)
+	}
+}
+
+func TestPurgeTargetFlags(t *testing.T) {
+	t.Setenv("BASALTO_DB", filepath.Join(t.TempDir(), "b", "basalto.db"))
+	for _, args := range [][]string{
+		{"--session", "x"}, {"--event", "12"}, {"--session", "1:2"},
+		{"--session", "1", "--namespace", "shared"}, {"--event", "1:1", "--set-retention", "5"},
+		{"--set-retention", "5", "--dry-run"}, {"--session", "1", "--all"},
+	} {
+		if code, out, errOut := run(append([]string{"purge"}, args...)...); code != ExitUsage || errOut == "" || out != "" {
+			t.Errorf("%v: %d %q %q", args, code, out, errOut)
+		}
+	}
+}
+
+// Events that wait in the spool belong to the session too.
+func TestPurgeSessionCoversItsSpool(t *testing.T) {
+	t.Setenv("BASALTO_DB", filepath.Join(t.TempDir(), "b", "basalto.db"))
+	spooled(t, "1-1.json", "shared", "one")
+	if code, _, _ := run("purge", "--dry-run"); code != ExitOK || eventsIn(t, "shared") != 1 {
+		t.Fatal("the spool wasn't read")
+	}
+	spooled(t, "2-1.json", "shared", "two")
+	code, out, errOut := run("purge", "--session", "1")
+	if code != ExitOK || !strings.Contains(out, "purged 1 session(s), 2 event(s)") || errOut != "" {
+		t.Fatalf("%d %q %q", code, out, errOut)
+	}
+	if n := eventsIn(t, "shared"); n != 0 {
+		t.Errorf("%d event(s) left", n)
+	}
+}

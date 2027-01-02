@@ -171,14 +171,18 @@ func lastRune(s string) rune {
 	return r
 }
 
-var stripMarks = transform.Chain(norm.NFD, runes.Remove(runes.In(unicode.Mn)), norm.NFC)
+// stripMarks returns a new chain each time: one holds state, so sharing it
+// between goroutines panics.
+func stripMarks() transform.Transformer {
+	return transform.Chain(norm.NFD, runes.Remove(runes.In(unicode.Mn)), norm.NFC)
+}
 
 // fold lowercases, drops accents and collapses whitespace and markdown
 // backticks, so "`Bubble  Tea`" and "bubble tea" compare equal.
 func fold(s string) string {
 	s = strings.ToLower(s)
 	if strings.IndexFunc(s, func(r rune) bool { return r > unicode.MaxASCII }) >= 0 { // the rest has no accents to drop
-		s, _, _ = transform.String(stripMarks, s)
+		s, _, _ = transform.String(stripMarks(), s)
 	}
 	s = strings.NewReplacer("`", "", "*", "", "’", "'").Replace(s)
 	return strings.Join(strings.Fields(s), " ")

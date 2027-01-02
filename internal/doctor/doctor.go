@@ -132,27 +132,28 @@ func spool(dir string) []Finding {
 // added after recording still flags old rows.
 func secrets(ctx context.Context, st *store.Store) ([]Finding, error) {
 	rows, err := st.DB.QueryContext(ctx, `
-		SELECT 'event', id, 'text', text FROM events
-		UNION ALL SELECT 'event', id, 'payload', payload FROM events WHERE payload IS NOT NULL
-		UNION ALL SELECT 'event', id, 'tool_name', tool_name FROM events WHERE tool_name IS NOT NULL
-		UNION ALL SELECT 'error', id, 'message', message FROM errors
-		UNION ALL SELECT 'session', id, 'external_id', external_id FROM sessions
-		UNION ALL SELECT 'session', id, 'project_path', project_path FROM sessions WHERE project_path IS NOT NULL
-		UNION ALL SELECT 'session', id, 'title', title FROM sessions WHERE title IS NOT NULL`)
+		SELECT session_id, seq, 'text', text FROM events
+		UNION ALL SELECT session_id, seq, 'payload', payload FROM events WHERE payload IS NOT NULL
+		UNION ALL SELECT session_id, seq, 'tool_name', tool_name FROM events WHERE tool_name IS NOT NULL
+		UNION ALL SELECT e.session_id, e.seq, 'error message', r.message FROM errors r JOIN events e ON e.id = r.event_id
+		UNION ALL SELECT id, 0, 'external_id', external_id FROM sessions
+		UNION ALL SELECT id, 0, 'project_path', project_path FROM sessions WHERE project_path IS NOT NULL
+		UNION ALL SELECT id, 0, 'title', title FROM sessions WHERE title IS NOT NULL`)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 	var out []Finding
 	for rows.Next() {
-		var table, field, text string
-		var id int64
-		if err := rows.Scan(&table, &id, &field, &text); err != nil {
+		var at store.Target
+		var field, text string
+		if err := rows.Scan(&at.Session, &at.Seq, &field, &text); err != nil {
 			return nil, err
 		}
 		_, hits := redact.Text(text)
 		for _, h := range hits {
-			out = append(out, Finding{"secret", fmt.Sprintf("%s %d %s matches rule %s (%d)", table, id, field, h.Rule, h.Count)})
+			out = append(out, Finding{"secret", fmt.Sprintf("%s %s matches rule %s (%d); rotate it, then run: basalto purge %s",
+				at, field, h.Rule, h.Count, at.Flag())})
 		}
 	}
 	return out, rows.Err()
