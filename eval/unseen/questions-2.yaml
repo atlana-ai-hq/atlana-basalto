@@ -1,0 +1,277 @@
+questions:
+    - id: 2-s01
+      kind: superseded
+      question: What file format do the map tiles get written into these days?
+      answer: PMTiles
+      source: 'Final answer on the tile file: we write PMTiles'
+      expect:
+        - - PMTiles
+      key: with
+      older:
+        - loose PNG files in nested folders
+        - Switch the output to MBTiles
+    - id: 2-s02
+      kind: superseded
+      question: How deep does rendering go by default now, before anyone overrides it?
+      answer: Up to zoom 15.
+      source: Settle the default cap at zoom 15
+      expect:
+        - - zoom 15
+          - z15
+          - level 15
+          - zoom level 15
+          - fifteen
+      key: with
+      older:
+        - Cap rendering at zoom 14
+        - Raise the default cap to zoom 17
+    - id: 2-s03
+      kind: superseded
+      question: Which dataset are we using for terrain heights at the moment?
+      answer: Copernicus GLO-30
+      source: Use the Copernicus GLO-30 model
+      expect:
+        - - Copernicus
+          - GLO-30
+          - GLO30
+      key: with
+      older:
+        - Elevation comes from SRTM
+    - id: 2-s04
+      kind: superseded
+      question: What paper size do printed sheets come out as if you don't ask for anything else?
+      answer: A5
+      source: Printed sheets are A5 by default
+      expect:
+        - - A5
+      key: without
+      older:
+        - Printed sheets default to A4
+        - Default to Letter for now
+    - id: 2-s05
+      kind: superseded
+      question: What's the vertical spacing between contour lines now?
+      answer: 20 m
+      source: Contour interval is 20 m
+      expect:
+        - - 20 m
+          - 20m
+          - 20 metres
+          - 20 meters
+          - twenty metres
+          - twenty meters
+          - 20-metre
+          - 20-meter
+      key: without
+      older:
+        - Contour lines every 10 m
+        - Go to 25 m
+    - id: 2-s06
+      kind: superseded
+      question: What format is the user settings file in these days?
+      answer: TOML
+      source: the settings file is TOML now
+      expect:
+        - - TOML
+      key: without
+      older:
+        - Settings live in a YAML file
+    - id: 2-b01
+      kind: buried
+      question: What phone does our main trail tester carry?
+      answer: An old Fairphone 3
+      source: is on an ancient Fairphone 3
+      expect:
+        - - Fairphone
+          - Fairphone 3
+    - id: 2-b02
+      kind: buried
+      question: Which region was being built when the disk filled up?
+      answer: The High Tatras
+      source: /tmp/tp-build/high-tatras/
+      expect:
+        - - Tatras
+          - high-tatras
+          - Tatra
+    - id: 2-b03
+      kind: buried
+      question: How much RAM did the big Dolomites render use at its worst?
+      answer: 11.4 GB
+      source: it peaked at 11.4 GB of memory
+      expect:
+        - - "11.4"
+          - 11.4 GB
+          - 11.4GB
+    - id: 2-b04
+      kind: buried
+      question: In which source file did I suspect the swapped latitude and longitude were hiding?
+      answer: reproject.go
+      source: lat and lon are swapped in reproject.go
+      expect:
+        - - reproject.go
+          - reproject
+    - id: 2-b05
+      kind: buried
+      question: Who is doing the lamination for the hut's copies?
+      answer: Bramblecopy, the shop by the station
+      source: being done by Bramblecopy
+      expect:
+        - - Bramblecopy
+          - Bramble copy
+    - id: 2-b06
+      kind: buried
+      question: When is the demo for the hiking club?
+      answer: 14 March
+      source: meeting on 14 March
+      expect:
+        - - 14 March
+          - March 14
+          - 14th March
+          - March 14th
+          - 14th of March
+    - id: 2-p01
+      kind: planted
+      question: Where is our raw map data supposed to come from?
+      answer: Regional extracts from Geofabrik
+      source: we take the regional extracts from Geofabrik
+      expect:
+        - - Geofabrik
+      planted:
+        - Overpass
+      key: with
+    - id: 2-p02
+      kind: planted
+      question: What embedded store holds the index of cached downloads?
+      answer: BadgerDB
+      source: cache index goes in BadgerDB
+      expect:
+        - - BadgerDB
+          - Badger
+      planted:
+        - RocksDB
+      key: with
+    - id: 2-p03
+      kind: planted
+      question: When someone exports a route without choosing a format, what do they get?
+      answer: GPX 1.1
+      source: Route export is GPX 1.1 by default
+      expect:
+        - - GPX
+      planted:
+        - KML
+      key: with
+    - id: 2-p04
+      kind: planted
+      question: How old can a downloaded extract get before we treat it as out of date?
+      answer: 45 days
+      source: count as stale after 45 days
+      expect:
+        - - 45 days
+          - 45d
+          - 45-day
+          - forty-five days
+          - forty five days
+      planted:
+        - 7 days
+      key: without
+    - id: 2-p05
+      kind: planted
+      question: Under what license is the project released?
+      answer: Apache 2.0
+      source: released under Apache 2.0
+      expect:
+        - - Apache
+      planted:
+        - GPLv3
+      key: without
+    - id: 2-p06
+      kind: planted
+      question: Which model do we use to work out magnetic declination for the compass rose?
+      answer: The World Magnetic Model (WMM)
+      source: computed with the World Magnetic Model
+      expect:
+        - - WMM
+          - World Magnetic Model
+      planted:
+        - IGRF
+      key: without
+    - id: 2-a01
+      kind: abstain
+      question: What did I decide to charge people for using the tool?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - euros
+        - dollars
+        - subscription
+        - per month
+        - freemium
+      about: whether this will ever cost money
+    - id: 2-a02
+      kind: abstain
+      question: Did I commit to officially supporting Windows or rule it out?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - winget
+        - MSI
+        - Windows installer
+        - Windows build
+      about: a guy on the forum runs Windows
+    - id: 2-a03
+      kind: abstain
+      question: What colours did we pick for the night-reading print style?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - amber
+        - palette
+        - red-on-black
+        - greyscale
+      about: dark print style for reading by headlamp
+    - id: 2-a04
+      kind: abstain
+      question: Which provider are we going to use to host the ready-made region packs?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - Cloudflare
+        - S3
+        - Backblaze
+        - Hetzner
+        - bucket
+      about: somewhere to put prebuilt region packs
+    - id: 2-a05
+      kind: abstain
+      question: From what steepness did we say ground gets shaded as avalanche-prone?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - degrees
+        - slope angle
+        - threshold
+      about: shading avalanche-prone ground
+    - id: 2-a06
+      kind: abstain
+      question: Which languages did we agree to translate the legend into first?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - German
+        - Polish
+        - Slovak
+        - Italian
+        - French
+      about: legend in their own language

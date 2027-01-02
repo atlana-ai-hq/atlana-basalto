@@ -2,6 +2,7 @@ package eval
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 )
@@ -12,6 +13,7 @@ type ReportInfo struct {
 	Date         string
 	CorpusEvents int
 	PastedTokens int // estimate of the pasted history alone
+	Histories    int `json:",omitempty"` // in a merged report: how many, and PastedTokens is their average
 	HookP95      time.Duration
 }
 
@@ -22,7 +24,11 @@ func Report(info ReportInfo, rs []Result) string {
 	o := Decide(ss, info.HookP95)
 	var b strings.Builder
 	fmt.Fprintf(&b, "# Basalto mini-eval report\n\n")
-	fmt.Fprintf(&b, "- Model: %s\n- Date: %s\n- Corpus: %d events (redacted); pasted history ≈ %d tokens\n", info.Model, info.Date, info.CorpusEvents, info.PastedTokens)
+	in, each := "", ""
+	if info.Histories > 1 {
+		in, each = fmt.Sprintf(" in %d histories", info.Histories), " each"
+	}
+	fmt.Fprintf(&b, "- Model: %s\n- Date: %s\n- Corpus: %d events%s (redacted); pasted history ≈ %d tokens%s\n", info.Model, info.Date, info.CorpusEvents, in, info.PastedTokens, each)
 	fmt.Fprintf(&b, "- Hook latency p95: %s\n\n", ms(info.HookP95))
 	verdict := "GO"
 	if !o.Pass {
@@ -38,6 +44,7 @@ func Report(info ReportInfo, rs []Result) string {
 			s.Correct, s.Partial, s.N-s.Correct-s.Partial, s.InputTokens, s.CachedTokens, s.InputTokens-s.CachedTokens, s.OutputTokens, sec(s.MedianLatency), sec(s.P95Latency))
 	}
 	byKind(&b, rs)
+	byKey(&b, rs)
 	b.WriteString("\n## Answers\n\n| Question | Kind | Provider | Condition | Verdict | Tokens | Answer |\n| --- | --- | --- | --- | --- | --- | --- |\n")
 	for _, r := range rs {
 		ans := r.Answer
@@ -90,9 +97,75 @@ func byKind(b *strings.Builder, rs []Result) {
 	}
 }
 
+// byKey compares decisions recorded with --key and without it (US-14).
+func byKey(b *strings.Builder, rs []Result) {
+	type group struct {
+		key, provider string
+		cond          Condition
+	}
+	var order []group
+	right, n := map[group]float64{}, map[group]int{}
+	for _, r := range rs {
+		if r.Question.Key == "" {
+			continue
+		}
+		g := group{r.Question.Key, r.Provider, r.Condition}
+		if n[g] == 0 {
+			order = append(order, g)
+		}
+		n[g]++
+		right[g] += r.Verdict.Points()
+	}
+	if len(order) == 0 {
+		return
+	}
+	b.WriteString("\n## Decisions with and without a key\n\n| Key | Provider | Condition | Points |\n| --- | --- | --- | --- |\n")
+	for _, g := range order {
+		fmt.Fprintf(b, "| %s | %s | %s | %g of %d |\n", g.key, dash(g.provider), g.cond, right[g], n[g])
+	}
+}
+
+// Merge joins the results of runs over different histories into one. Each
+// question may be there once per provider and condition.
+func Merge(runs []Saved) (Saved, error) {
+	var out Saved
+	seen := map[string]bool{}
+	histories := map[string]bool{}
+	var models []string
+	for _, r := range runs {
+		for _, m := range strings.Split(r.Info.Model, ",") {
+			if !slices.Contains(models, m) {
+				models = append(models, m)
+			}
+		}
+		out.Info.Date = max(out.Info.Date, r.Info.Date)
+		out.Info.HookP95 = max(out.Info.HookP95, r.Info.HookP95)
+		if h := fmt.Sprint(r.Info.CorpusEvents, r.Info.PastedTokens); !histories[h] {
+			histories[h] = true
+			out.Info.CorpusEvents += r.Info.CorpusEvents
+			out.Info.PastedTokens += r.Info.PastedTokens
+		}
+		for _, x := range r.Results {
+			k := fmt.Sprint(x.Provider, "\x00", x.Condition, "\x00", x.Question.ID)
+			if seen[k] {
+				return out, fmt.Errorf("question %s is there twice for %s, %s", x.Question.ID, x.Provider, x.Condition)
+			}
+			seen[k] = true
+			out.Results = append(out.Results, x)
+		}
+		out.Failed = append(out.Failed, r.Failed...)
+	}
+	out.Info.Model = strings.Join(models, ",")
+	if len(histories) > 1 {
+		out.Info.Histories = len(histories)
+		out.Info.PastedTokens /= len(histories)
+	}
+	return out, nil
+}
+
 // NoClearDifference is the most points two conditions may differ by, out of
 // 24 questions asked once each, and still count as equal. It was set before
-// the first run of the public set.
+// the first run of the public set. Larger sets use the same rate: 4 of 48.
 const NoClearDifference = 2.0
 
 func clearDifferences(rs []Result) []string {
@@ -105,15 +178,16 @@ func clearDifferences(rs []Result) []string {
 			}
 			mem, pas := float64(m.Correct)+float64(m.Partial)/2, float64(p.Correct)+float64(p.Partial)/2
 			line := fmt.Sprintf("%s: %g points with memory, %g pasted: ", dash(m.Provider), mem, pas)
+			allowed := NoClearDifference * float64(m.N) / 24
 			switch d := mem - pas; {
 			case m.N != p.N:
 				line += "not compared, the conditions answered different numbers of questions"
-			case d > NoClearDifference:
+			case d > allowed:
 				line += "memory is more accurate"
-			case -d > NoClearDifference:
+			case -d > allowed:
 				line += "memory is less accurate"
 			default:
-				line += fmt.Sprintf("no clear difference (%g points or fewer)", NoClearDifference)
+				line += fmt.Sprintf("no clear difference (%g points or fewer)", allowed)
 			}
 			out = append(out, line)
 		}

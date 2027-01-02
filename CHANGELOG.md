@@ -4,6 +4,10 @@ What changed in each Basalto release. The release workflow publishes the section
 
 ## [Unreleased]
 
+### Measured
+
+- Version 0.5.0 on [48 questions nobody had seen](https://github.com/atlana-ai-hq/atlana-basalto/blob/main/eval/README.md#us-14-questions-nobody-has-seen): Claude Haiku 5.5 got 45 right with memory and 44 with the whole history pasted. GPT-6-Luna got 41 with memory and 48 pasted, so the 23 of 24 reported for 0.5.0 was too good for it. Search matches words, not meanings, which likely explains most of what it missed.
+
 ## [0.5.0] - 2026-12-31
 
 `search` shows what was decided first. Before, a command's output or a pasted text that repeated your words could hide the decision itself.

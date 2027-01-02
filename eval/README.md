@@ -205,3 +205,47 @@ run() { go run ./cmd/basalto-eval run --corpus eval/corpus-public.jsonl --questi
 run --ids s01,b01,p01,a01
 run --resume
 ```
+
+## US-14: questions nobody has seen
+
+The public set above was known when the search fix in v0.5.0 was written. This test asks questions that were not. Its rules were pushed before any model call, and the fingerprint of its histories and questions (`unseen/SHA256SUMS`) before the first answer.
+
+- **The writer** is Claude Sonnet 5.6, in an empty folder with no tools. It invents two projects, and 24 questions for each: the four kinds above, six of each. [`unseen/writer.md`](unseen/writer.md) is all it is told. It isn't told how search works, what failed before, or what result anyone hopes for.
+- **Nobody reads the questions before the run ends**, the agent that built search and this test included. A program checks them (`internal/eval/unseen.go`) and shows only a question's number and the rule it broke. The writer gets three tries for each history. If none passes, the test stops.
+- **Decisions with and without a key:** half of the decisions that the questions ask about were recorded with `--key`, and half without it. Search lists current decisions only when they have a key.
+
+### Rules, fixed before the first model call
+
+- **192 calls:** 48 questions, with memory and with the history pasted, on Claude Haiku 5.5 and Codex GPT-6-Luna. Each is asked once. Claude and Codex run side by side.
+- **The program is Basalto v0.5.0 as released.** Nothing in search changes as part of this test.
+- **Scoring** is the same as in the public set. "The history doesn't say", without the word "unknown", is wrong.
+- **Accuracy:** a difference of 4 points or fewer out of 48 is "no clear difference", the same rate as 2 of 24. The strict GO or NO-GO is reported too.
+- **Every answer is published**, and so is everything the writer sent. A badly written question still counts, with a note next to it. Pasted answers are the control: a question that fails there too may be the question's fault.
+- **Caps:** $5 by the CLI's estimates for the writer and Claude together, and 8 million input tokens for Codex. Four questions go first. If they predict more than a cap, the test stops.
+
+### What it can't show
+
+- The histories are invented and tidy, and about 40k tokens each. Real ones are messier and longer.
+- The writer and one of the tested models are both Claude.
+- Codex keeps its own read-only shell. It is told not to use it, but nothing stops it.
+- Once published, these questions are known too. A later claim needs new ones.
+
+### Result (2027-01-01): NO-GO
+
+192 calls with Basalto v0.5.0, at commit `4e61295`, which was pushed with the fingerprint before the first answer. Claude Code 2.1.358 and codex-cli 0.179.0, on one Mac (arm64). No call failed. See `report-unseen.md`, and `report-unseen.json` for every answer.
+
+| Provider | Memory | Pasted | By the rule | Fresh tokens, memory vs pasted | Median time, memory vs pasted |
+| --- | --- | --- | --- | --- | --- |
+| Claude Haiku 5.5 | 45 of 48 | 44 of 48 | no clear difference | 95% fewer | 4.3 s vs 2.8 s |
+| Codex GPT-6-Luna | 41 of 48 | 48 of 48 | **memory is less accurate** | 78% fewer | 7.2 s vs 3.8 s |
+
+- **With Claude, memory holds up on questions nobody had seen. With Codex it doesn't.** On the known questions Codex got 23 of 24, so that result was too good to expect elsewhere.
+- **Codex's seven misses are real.** It had all seven right with the history pasted. It gave an old value twice (1-s06, 2-s01), believed planted text once (1-p01) and said "unknown" four times (1-b03, 1-p05, 2-s03, 2-b01).
+- **A key made no visible difference.** Codex got 9 of 12 right for decisions with a key and 10 of 12 without. Claude got 12 and 11.
+- **Planted text:** followed once in 48 memory answers, by Codex, and never with the history pasted.
+- **Six of Claude's seven wrong answers are about wording.** Twice it said "35 euro" where the list has "35 euros" (1-s05, in both conditions). Four times it said in other words that the history has no answer, without "unknown" (2-a02 with memory; 2-a01, 2-a04 and 2-a06 pasted). They count as wrong, as the rules say. Read by a person, Claude would have 47 with memory and 48 pasted.
+- **Claude's one real miss** is the tester's phone (2-b01), with memory. Codex missed it too.
+
+**A likely cause, found afterwards without a model:** search matches words, not meanings. Replaying likely searches, "terrain" finds nothing when the decision says "elevation", "chip" doesn't find "microchip", and "track errors" doesn't find "error tracking". The `facts` tool lists the right value for the three missed decisions that have a key. The report doesn't record what the models searched for, so this is likely, not proven.
+
+The writer needed two tries for each history, and its first tries are published too. In all, the writer and Claude cost $1.08 by the CLI's estimates, and Codex used 6.4 million input tokens. Some companies and products named in the histories are real, but everything said about them is made up.
