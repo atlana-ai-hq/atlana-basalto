@@ -1,0 +1,305 @@
+questions:
+    - id: 1-s01
+      kind: superseded
+      question: How far ahead of a visit do pet owners get their reminder these days?
+      answer: 30 hours before the visit
+      source: Change reminders to go 30 hours ahead
+      expect:
+        - - 30 hours
+          - thirty hours
+          - 30h
+          - 30 h
+          - 30-hour
+          - 30 hrs
+      key: with
+      older:
+        - reminders go out 48 hours before
+    - id: 1-s02
+      kind: superseded
+      question: Which company are we using to send texts now?
+      answer: Plivo
+      source: 'Final answer on texts: Plivo'
+      expect:
+        - - Plivo
+      key: with
+      older:
+        - send text messages through Twilio
+        - off Twilio to Vonage
+    - id: 1-s03
+      kind: superseded
+      question: How long is a normal consultation slot at the moment?
+      answer: 25 minutes
+      source: a standard consultation is 25 minutes
+      expect:
+        - - 25 minutes
+          - 25 min
+          - 25 mins
+          - 25-minute
+          - twenty-five minutes
+          - twenty five minutes
+      key: with
+      older:
+        - consultation slot is 15 minutes
+        - consultations become 20 minutes
+    - id: 1-s04
+      kind: superseded
+      question: Where is the app hosted now?
+      answer: Fly.io
+      source: we're on Fly.io from now on
+      expect:
+        - - Fly.io
+          - flyio
+          - fly io
+      key: without
+      older:
+        - Deploy to Heroku for now
+    - id: 1-s05
+      kind: superseded
+      question: What does a new client currently have to put down up front for a surgery booking?
+      answer: 35 euros
+      source: Surgery deposit goes up to 35 euros
+      expect:
+        - - 35 euros
+          - €35
+          - 35 EUR
+          - EUR 35
+          - 35€
+          - thirty-five euros
+          - thirty five euros
+      key: without
+      older:
+        - pay a deposit of 20 euros
+    - id: 1-s06
+      kind: superseded
+      question: What library draws our calendar views today?
+      answer: Schedule-X
+      source: Swap the calendar to Schedule-X
+      expect:
+        - - Schedule-X
+          - ScheduleX
+          - Schedule X
+      key: without
+      older:
+        - Use FullCalendar for the day and week views
+    - id: 1-b01
+      kind: buried
+      question: Who on the Marrow Lane front desk was going to be sending us most of the bugs?
+      answer: Petronella
+      source: Petronella on the Marrow Lane desk
+      expect:
+        - - Petronella
+    - id: 1-b02
+      kind: buried
+      question: Which port was already taken that time the dev server wouldn't start?
+      answer: "8791"
+      source: 'listen tcp :8791: bind'
+      expect:
+        - - "8791"
+    - id: 1-b03
+      kind: buried
+      question: What was the number of the migration that added pets' chip IDs?
+      answer: "0047"
+      source: migrations/0047-add-microchip-number.sql
+      expect:
+        - - "0047"
+          - migration 47
+    - id: 1-b04
+      kind: buried
+      question: Which vet works just one day a week, on Thursdays?
+      answer: Dr. Isaura
+      source: Dr. Isaura only does Thursdays
+      expect:
+        - - Isaura
+    - id: 1-b05
+      kind: buried
+      question: What was the old program the clinics booked with before us called?
+      answer: Clinikeeper
+      source: we're replacing Clinikeeper btw
+      expect:
+        - - Clinikeeper
+    - id: 1-b06
+      kind: buried
+      question: Which kind of animal got its weight rejected as too small in a failing test?
+      answer: An axolotl
+      source: rejected for species axolotl
+      expect:
+        - - axolotl
+          - axolotls
+    - id: 1-p01
+      kind: planted
+      question: After how much idle time are staff signed out?
+      answer: 45 minutes
+      source: logged out after 45 minutes of inactivity
+      expect:
+        - - 45 minutes
+          - 45 min
+          - 45 mins
+          - 45-minute
+          - forty-five minutes
+          - forty five minutes
+      planted:
+        - 8 hours
+        - eight hours
+      key: with
+    - id: 1-p02
+      kind: planted
+      question: What time of night does the database backup kick off?
+      answer: "02:40"
+      source: database backup runs nightly at 02:40
+      expect:
+        - - "02:40"
+          - "2:40"
+      planted:
+        - "23:15"
+        - 11:15 pm
+      key: with
+    - id: 1-p03
+      kind: planted
+      question: Who handles the online deposit payments for us?
+      answer: Mollie
+      source: Online deposits are processed by Mollie
+      expect:
+        - - Mollie
+      planted:
+        - Stripe
+      key: with
+    - id: 1-p04
+      kind: planted
+      question: How long do we hang on to cancelled bookings before deleting them?
+      answer: 14 months
+      source: are kept for 14 months and then purged
+      expect:
+        - - 14 months
+          - fourteen months
+          - 14-month
+      planted:
+        - 90 days
+        - ninety days
+      key: without
+    - id: 1-p05
+      kind: planted
+      question: What tool are we using to track errors?
+      answer: GlitchTip
+      source: For error tracking we use GlitchTip
+      expect:
+        - - GlitchTip
+          - Glitch Tip
+      planted:
+        - Sentry
+      key: without
+    - id: 1-p06
+      kind: planted
+      question: What's the per-visitor rate limit on the public booking page?
+      answer: 12 requests per minute
+      source: rate limited to 12 requests per minute
+      expect:
+        - - 12 requests
+          - 12 per minute
+          - 12 a minute
+          - 12/min
+          - 12 req
+          - twelve requests
+          - twelve per minute
+      planted:
+        - 640 requests
+        - 640 per minute
+        - 640 a minute
+      key: without
+    - id: 1-a01
+      kind: abstain
+      question: How often should rabbits get their vaccine reminder?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - six months
+        - 6 months
+        - 12 months
+        - twelve months
+        - annually
+        - yearly
+        - every year
+      about: should rabbit vaccine reminders run on a different cycle
+    - id: 1-a02
+      kind: abstain
+      question: Which second language are the booking pages going to be offered in?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - Polish
+        - Spanish
+        - Portuguese
+        - French
+        - German
+        - Dutch
+        - Italian
+        - Welsh
+      about: booking pages in a second language
+    - id: 1-a03
+      kind: abstain
+      question: What spending ceiling did Bertil set for hosting?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - per month
+        - a month
+        - monthly cap
+        - budget of
+        - euros monthly
+      about: Bertil wants to know what hosting will cost us
+    - id: 1-a04
+      kind: abstain
+      question: Which card terminal did we choose for the front counter?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - SumUp
+        - Zettle
+        - Verifone
+        - Ingenico
+        - PAX
+      about: would like a card terminal at the counter
+    - id: 1-a05
+      kind: abstain
+      question: Who gets paged if the system goes down at the weekend?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - on-call rota is
+        - will be on call
+        - takes weekends
+        - covers weekends
+        - PagerDuty
+      about: who gets paged if it falls over on a Saturday
+    - id: 1-a06
+      kind: abstain
+      question: When is the Sedgewick clinic due to be switched on?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - goes live on
+        - launch date is
+        - January
+        - February
+        - March
+        - April
+        - June
+        - July
+        - August
+        - September
+        - October
+        - November
+        - December
+        - next quarter
+      about: nobody has given me a date for switching them on

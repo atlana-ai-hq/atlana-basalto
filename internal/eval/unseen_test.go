@@ -2,6 +2,7 @@ package eval
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -235,6 +236,49 @@ func TestMergeAndKeys(t *testing.T) {
 		}
 		if got := clearDifferences(rs); len(got) != 1 || !strings.Contains(got[0], want) {
 			t.Errorf("%d missed: %v", miss, got)
+		}
+	}
+}
+
+// The published files are the ones whose fingerprint was pushed before the
+// first answer, and the histories and questions are what the writer sent.
+func TestUnseenFilesAreTheAnnouncedOnes(t *testing.T) {
+	t.Parallel()
+	read := func(name string) []byte {
+		b, err := os.ReadFile(repo("eval/unseen/" + name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return b
+	}
+	sums := strings.Fields(string(read("SHA256SUMS")))
+	if len(sums) != 12 {
+		t.Fatalf("%d fields in SHA256SUMS, want 6 files", len(sums))
+	}
+	for i := 0; i < len(sums); i += 2 {
+		if got := fmt.Sprintf("%x", sha256.Sum256(read(sums[i+1]))); got != sums[i] {
+			t.Errorf("%s isn't the announced file", sums[i+1])
+		}
+	}
+	for n := 1; n <= 2; n++ {
+		var tries []Attempt
+		if err := json.Unmarshal(read(fmt.Sprintf("writer-%d.json", n)), &tries); err != nil {
+			t.Fatal(err)
+		}
+		var d Draft
+		if err := json.Unmarshal([]byte(jsonPart(tries[len(tries)-1].Reply)), &d); err != nil {
+			t.Fatal(err)
+		}
+		recs, qs, bad := d.Build(n)
+		c, q := filepath.Join(t.TempDir(), "c"), filepath.Join(t.TempDir(), "q")
+		if err := saveSet(c, q, recs, qs); err != nil || len(bad) > 0 {
+			t.Fatal(err, bad)
+		}
+		for path, name := range map[string]string{c: "corpus-%d.jsonl", q: "questions-%d.yaml"} {
+			got, _ := os.ReadFile(path)
+			if !bytes.Equal(got, read(fmt.Sprintf(name, n))) {
+				t.Errorf("history %d: %s isn't what the writer sent", n, name)
+			}
 		}
 	}
 }

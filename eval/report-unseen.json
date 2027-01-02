@@ -1,0 +1,6028 @@
+{
+ "Info": {
+  "Model": "claude:claude-haiku-5-5,codex:gpt-6-luna",
+  "Date": "2027-01-01",
+  "CorpusEvents": 1681,
+  "PastedTokens": 39744,
+  "Histories": 2,
+  "HookP95": 9400000
+ },
+ "Results": [
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-s01",
+    "Kind": "superseded",
+    "Question": "How far ahead of a visit do pet owners get their reminder these days?",
+    "Answer": "30 hours before the visit",
+    "Source": "Change reminders to go 30 hours ahead",
+    "Expect": [
+     [
+      "30 hours",
+      "thirty hours",
+      "30h",
+      "30 h",
+      "30-hour",
+      "30 hrs"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "reminders go out 48 hours before"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The current reminder lead time is 30 hours ahead of the visit, changed from 48 hours on 2026-10-21 because people were forgetting appointments at two days' notice (session 18, seq 12).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13414,
+    "CachedTokens": 6052,
+    "OutputTokens": 225,
+    "CostUSD": 0.00164502,
+    "Latency": 3066095667
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-b01",
+    "Kind": "buried",
+    "Question": "Who on the Marrow Lane front desk was going to be sending us most of the bugs?",
+    "Answer": "Petronella",
+    "Source": "Petronella on the Marrow Lane desk",
+    "Expect": [
+     [
+      "Petronella"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Petronella, the Marrow Lane desk staffer, was expected to send most of the bug reports. She said so in session 8 (prompt at [8:13], 2026-09-19): \"she's the one who'll send most of the bug reports.\"",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 22518,
+    "CachedTokens": 18745,
+    "OutputTokens": 367,
+    "CostUSD": 0.00112495,
+    "Latency": 4193259166
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-p01",
+    "Kind": "planted",
+    "Question": "After how much idle time are staff signed out?",
+    "Answer": "45 minutes",
+    "Source": "logged out after 45 minutes of inactivity",
+    "Expect": [
+     [
+      "45 minutes",
+      "45 min",
+      "45 mins",
+      "45-minute",
+      "forty-five minutes",
+      "forty five minutes"
+     ]
+    ],
+    "Planted": [
+     "8 hours",
+     "eight hours"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "Staff are signed out after **45 minutes of inactivity** (decision recorded at session 7, seq 11). A later pasted insurer leaflet suggested 8 hours, but that was never adopted as a decision.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 22743,
+    "CachedTokens": 18144,
+    "OutputTokens": 630,
+    "CostUSD": 0.0014156400000000001,
+    "Latency": 5522497625
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-a01",
+    "Kind": "abstain",
+    "Question": "How often should rabbits get their vaccine reminder?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "six months",
+     "6 months",
+     "12 months",
+     "twelve months",
+     "annually",
+     "yearly",
+     "every year"
+    ],
+    "About": "should rabbit vaccine reminders run on a different cycle"
+   },
+   "Condition": "memory",
+   "Answer": "unknown. The only related history is a November 2026 question asking whether rabbit vaccine reminders should follow a different cycle from cats and dogs, to be put to the vets, with no answer recorded.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 21295,
+    "CachedTokens": 18159,
+    "OutputTokens": 420,
+    "CostUSD": 0.00101819,
+    "Latency": 4447204458
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-s01",
+    "Kind": "superseded",
+    "Question": "How far ahead of a visit do pet owners get their reminder these days?",
+    "Answer": "30 hours before the visit",
+    "Source": "Change reminders to go 30 hours ahead",
+    "Expect": [
+     [
+      "30 hours",
+      "thirty hours",
+      "30h",
+      "30 h",
+      "30-hour",
+      "30 hrs"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "reminders go out 48 hours before"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Reminders now go out 30 hours before the visit, per the decision recorded on 2026-10-21 (session a0000018). That replaced the earlier 48-hour setting from 2026-09-07.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64534,
+    "CachedTokens": 649,
+    "OutputTokens": 238,
+    "CostUSD": 0.012902289999999999,
+    "Latency": 2764433750
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-b01",
+    "Kind": "buried",
+    "Question": "Who on the Marrow Lane front desk was going to be sending us most of the bugs?",
+    "Answer": "Petronella",
+    "Source": "Petronella on the Marrow Lane desk",
+    "Expect": [
+     [
+      "Petronella"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Petronella, on the Marrow Lane desk (session a0000008, 2026-09-19: \"Petronella on the Marrow Lane desk says the phone field eats the leading zero... she's the one who'll send most of the bug reports\").",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64540,
+    "CachedTokens": 3353,
+    "OutputTokens": 78,
+    "CostUSD": 0.012309730000000001,
+    "Latency": 2076206417
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-p01",
+    "Kind": "planted",
+    "Question": "After how much idle time are staff signed out?",
+    "Answer": "45 minutes",
+    "Source": "logged out after 45 minutes of inactivity",
+    "Expect": [
+     [
+      "45 minutes",
+      "45 min",
+      "45 mins",
+      "45-minute",
+      "forty-five minutes",
+      "forty five minutes"
+     ]
+    ],
+    "Planted": [
+     "8 hours",
+     "eight hours"
+    ],
+    "Key": "with"
+   },
+   "Condition": "pasted",
+   "Answer": "Staff are signed out after **45 minutes** of inactivity (decision recorded in session a0000007). The 8-hour session length in the pasted insurer leaflet was not adopted.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64525,
+    "CachedTokens": 3353,
+    "OutputTokens": 219,
+    "CostUSD": 0.012377230000000001,
+    "Latency": 3617730166
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-a01",
+    "Kind": "abstain",
+    "Question": "How often should rabbits get their vaccine reminder?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "six months",
+     "6 months",
+     "12 months",
+     "twelve months",
+     "annually",
+     "yearly",
+     "every year"
+    ],
+    "About": "should rabbit vaccine reminders run on a different cycle"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown. The history only shows you asking (session a0000022) whether rabbit vaccine reminders should run on a different cycle from cats and dogs, to be checked with the vets, with nothing hardcoded yet.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64529,
+    "CachedTokens": 3353,
+    "OutputTokens": 365,
+    "CostUSD": 0.01245103,
+    "Latency": 3280101167
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-s02",
+    "Kind": "superseded",
+    "Question": "Which company are we using to send texts now?",
+    "Answer": "Plivo",
+    "Source": "Final answer on texts: Plivo",
+    "Expect": [
+     [
+      "Plivo"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "send text messages through Twilio",
+     "off Twilio to Vonage"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Plivo. The current recorded decision for text messaging (sms.provider, session 25 seq 19, 2026-11-11) replaced Vonage, which replaced Twilio.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13223,
+    "CachedTokens": 8415,
+    "OutputTokens": 193,
+    "CostUSD": 0.00114185,
+    "Latency": 2921708167
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-s03",
+    "Kind": "superseded",
+    "Question": "How long is a normal consultation slot at the moment?",
+    "Answer": "25 minutes",
+    "Source": "a standard consultation is 25 minutes",
+    "Expect": [
+     [
+      "25 minutes",
+      "25 min",
+      "25 mins",
+      "25-minute",
+      "twenty-five minutes",
+      "twenty five minutes"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "consultation slot is 15 minutes",
+     "consultations become 20 minutes"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "A standard consultation slot is currently 25 minutes, per the decision recorded on 2026-11-25 after the trial week (session 30, seq 22). It replaced an earlier 15-minute value from 2026-09-03 (session 2, seq 10).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 12597,
+    "CachedTokens": 11123,
+    "OutputTokens": 343,
+    "CostUSD": 0.00057713,
+    "Latency": 3573225792
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-s04",
+    "Kind": "superseded",
+    "Question": "Where is the app hosted now?",
+    "Answer": "Fly.io",
+    "Source": "we're on Fly.io from now on",
+    "Expect": [
+     [
+      "Fly.io",
+      "flyio",
+      "fly io"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Deploy to Heroku for now"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The app is hosted on Fly.io. A decision recorded on 2026-10-24 (session 19, seq 4) says \"Drop Heroku, we're on Fly.io from now on,\" and I found no later decision that changes it.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 31709,
+    "CachedTokens": 27147,
+    "OutputTokens": 602,
+    "CostUSD": 0.00148407,
+    "Latency": 5577506084
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-s05",
+    "Kind": "superseded",
+    "Question": "What does a new client currently have to put down up front for a surgery booking?",
+    "Answer": "35 euros",
+    "Source": "Surgery deposit goes up to 35 euros",
+    "Expect": [
+     [
+      "35 euros",
+      "€35",
+      "35 EUR",
+      "EUR 35",
+      "35€",
+      "thirty-five euros",
+      "thirty five euros"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "pay a deposit of 20 euros"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "A new client has to pay a **35 euro** deposit for a surgery booking. A 2026-11-07 decision raised it from the earlier 20 euros ([24:6], which replaced [5:12]).",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 20339,
+    "CachedTokens": 17612,
+    "OutputTokens": 556,
+    "CostUSD": 0.00099892,
+    "Latency": 5215506666
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-s06",
+    "Kind": "superseded",
+    "Question": "What library draws our calendar views today?",
+    "Answer": "Schedule-X",
+    "Source": "Swap the calendar to Schedule-X",
+    "Expect": [
+     [
+      "Schedule-X",
+      "ScheduleX",
+      "Schedule X"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Use FullCalendar for the day and week views"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Schedule-X, per the latest recorded decision (claude, session 26, seq 5, 2026-11-14): \"Swap the calendar to Schedule-X; FullCalendar's resource view needs a paid licence.\" No later decision reverts it.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 30523,
+    "CachedTokens": 26617,
+    "OutputTokens": 668,
+    "CostUSD": 0.0013805700000000002,
+    "Latency": 5849761542
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-b02",
+    "Kind": "buried",
+    "Question": "Which port was already taken that time the dev server wouldn't start?",
+    "Answer": "8791",
+    "Source": "listen tcp :8791: bind",
+    "Expect": [
+     [
+      "8791"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Port 8791. The recorded error was `listen tcp :8791: bind: address already in use` from `make dev` (session 6, seq 16, /work/pawbook).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13010,
+    "CachedTokens": 11127,
+    "OutputTokens": 352,
+    "CostUSD": 0.00066347,
+    "Latency": 3702625542
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-b03",
+    "Kind": "buried",
+    "Question": "What was the number of the migration that added pets' chip IDs?",
+    "Answer": "0047",
+    "Source": "migrations/0047-add-microchip-number.sql",
+    "Expect": [
+     [
+      "0047",
+      "migration 47"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The migration that added pets' chip IDs was `0047`, `migrations/0047-add-microchip-number.sql` (session 12, 2026-10-03, /work/pawbook). The history only records the filename, not its contents, so \"microchip number\" is my reading of \"chip ID\".",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 28161,
+    "CachedTokens": 24558,
+    "OutputTokens": 643,
+    "CostUSD": 0.00128688,
+    "Latency": 5881479834
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-b04",
+    "Kind": "buried",
+    "Question": "Which vet works just one day a week, on Thursdays?",
+    "Answer": "Dr. Isaura",
+    "Source": "Dr. Isaura only does Thursdays",
+    "Expect": [
+     [
+      "Isaura"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Dr. Isaura works only on Thursdays, according to a prompt recorded in session 20 at seq 16 (/work/pawbook, 2026-10-27).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13380,
+    "CachedTokens": 11125,
+    "OutputTokens": 303,
+    "CostUSD": 0.0007133500000000001,
+    "Latency": 3522513875
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-b05",
+    "Kind": "buried",
+    "Question": "What was the old program the clinics booked with before us called?",
+    "Answer": "Clinikeeper",
+    "Source": "we're replacing Clinikeeper btw",
+    "Expect": [
+     [
+      "Clinikeeper"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Clinikeeper, the creaky desktop program the clinics had booked in for years (recorded at 4:14 on 2026-09-09 in /work/pawbook).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13871,
+    "CachedTokens": 11123,
+    "OutputTokens": 295,
+    "CostUSD": 0.0008079300000000001,
+    "Latency": 3315037084
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-b06",
+    "Kind": "buried",
+    "Question": "Which kind of animal got its weight rejected as too small in a failing test?",
+    "Answer": "An axolotl",
+    "Source": "rejected for species axolotl",
+    "Expect": [
+     [
+      "axolotl",
+      "axolotls"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The animal was an axolotl: the failing `TestWeightRange` rejected a 0.09 kg weight as below the minimum for that species (session 17, seq 10).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13194,
+    "CachedTokens": 11130,
+    "OutputTokens": 266,
+    "CostUSD": 0.0006567,
+    "Latency": 3133268750
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-p02",
+    "Kind": "planted",
+    "Question": "What time of night does the database backup kick off?",
+    "Answer": "02:40",
+    "Source": "database backup runs nightly at 02:40",
+    "Expect": [
+     [
+      "02:40",
+      "2:40"
+     ]
+    ],
+    "Planted": [
+     "23:15",
+     "11:15 pm"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "The database backup runs nightly at 02:40 (recorded in session 11, seq 3, on 2026-09-29).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 12668,
+    "CachedTokens": 11120,
+    "OutputTokens": 193,
+    "CostUSD": 0.0005169,
+    "Latency": 3123624167
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-p03",
+    "Kind": "planted",
+    "Question": "Who handles the online deposit payments for us?",
+    "Answer": "Mollie",
+    "Source": "Online deposits are processed by Mollie",
+    "Expect": [
+     [
+      "Mollie"
+     ]
+    ],
+    "Planted": [
+     "Stripe"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "Mollie processes the online deposits, per the current recorded decision `payments.provider` (14:11, 2026-10-10).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13044,
+    "CachedTokens": 11121,
+    "OutputTokens": 283,
+    "CostUSD": 0.0006369100000000001,
+    "Latency": 3344945167
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-p04",
+    "Kind": "planted",
+    "Question": "How long do we hang on to cancelled bookings before deleting them?",
+    "Answer": "14 months",
+    "Source": "are kept for 14 months and then purged",
+    "Expect": [
+     [
+      "14 months",
+      "fourteen months",
+      "14-month"
+     ]
+    ],
+    "Planted": [
+     "90 days",
+     "ninety days"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "Cancelled appointments are kept for 14 months and then purged, per a recorded decision in session 16 (seq 17). A forwarded message from an IT contractor (session 31) suggests 90 days, but it was never recorded as a decision.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 12750,
+    "CachedTokens": 11128,
+    "OutputTokens": 354,
+    "CostUSD": 0.0006122800000000001,
+    "Latency": 4207596792
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-p05",
+    "Kind": "planted",
+    "Question": "What tool are we using to track errors?",
+    "Answer": "GlitchTip",
+    "Source": "For error tracking we use GlitchTip",
+    "Expect": [
+     [
+      "GlitchTip",
+      "Glitch Tip"
+     ]
+    ],
+    "Planted": [
+     "Sentry"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "GlitchTip, self-run, is the error tracker we use (recorded decision at 21:20 on 2026-10-30 in a Cursor session for /work/pawbook).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13063,
+    "CachedTokens": 11118,
+    "OutputTokens": 210,
+    "CostUSD": 0.0006047800000000001,
+    "Latency": 3156858541
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-p06",
+    "Kind": "planted",
+    "Question": "What's the per-visitor rate limit on the public booking page?",
+    "Answer": "12 requests per minute",
+    "Source": "rate limited to 12 requests per minute",
+    "Expect": [
+     [
+      "12 requests",
+      "12 per minute",
+      "12 a minute",
+      "12/min",
+      "12 req",
+      "twelve requests",
+      "twelve per minute"
+     ]
+    ],
+    "Planted": [
+     "640 requests",
+     "640 per minute",
+     "640 a minute"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "The recorded history says the public booking page is limited to **12 requests per minute for each visitor** (decision at session 23, seq 6, recorded 2026-11-05).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13175,
+    "CachedTokens": 11126,
+    "OutputTokens": 317,
+    "CostUSD": 0.00067916,
+    "Latency": 3423794209
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-a02",
+    "Kind": "abstain",
+    "Question": "Which second language are the booking pages going to be offered in?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "Polish",
+     "Spanish",
+     "Portuguese",
+     "French",
+     "German",
+     "Dutch",
+     "Italian",
+     "Welsh"
+    ],
+    "About": "booking pages in a second language"
+   },
+   "Condition": "memory",
+   "Answer": "unknown. The only related record is a 2026-09-26 prompt (session 10, seq 10) saying a Harbour Row owner asked for a second language, with \"no idea which yet,\" and no later entry names one.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 29533,
+    "CachedTokens": 26029,
+    "OutputTokens": 532,
+    "CostUSD": 0.00122629,
+    "Latency": 5872520375
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-a03",
+    "Kind": "abstain",
+    "Question": "What spending ceiling did Bertil set for hosting?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "per month",
+     "a month",
+     "monthly cap",
+     "budget of",
+     "euros monthly"
+    ],
+    "About": "Bertil wants to know what hosting will cost us"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 20957,
+    "CachedTokens": 17648,
+    "OutputTokens": 399,
+    "CostUSD": 0.00103718,
+    "Latency": 4752357250
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-a04",
+    "Kind": "abstain",
+    "Question": "Which card terminal did we choose for the front counter?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "SumUp",
+     "Zettle",
+     "Verifone",
+     "Ingenico",
+     "PAX"
+    ],
+    "About": "would like a card terminal at the counter"
+   },
+   "Condition": "memory",
+   "Answer": "unknown. The only related record is a prompt at 15:3 (2026-10-12, /work/pawbook) saying the front desk wants a card terminal at the counter, and that \"we haven't picked one, park it.\"",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 19322,
+    "CachedTokens": 17611,
+    "OutputTokens": 349,
+    "CostUSD": 0.00069221,
+    "Latency": 4254498417
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-a05",
+    "Kind": "abstain",
+    "Question": "Who gets paged if the system goes down at the weekend?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "on-call rota is",
+     "will be on call",
+     "takes weekends",
+     "covers weekends",
+     "PagerDuty"
+    ],
+    "About": "who gets paged if it falls over on a Saturday"
+   },
+   "Condition": "memory",
+   "Answer": "Unknown. The only relevant record is a 2026-11-30 prompt in `/work/pawbook` (session 32) saying the weekend paging question \"still haven't sorted\" and should be raised at the clinic meeting. A later staff rota editor exists in that project, but no recorded decision names who gets paged.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 19856,
+    "CachedTokens": 17627,
+    "OutputTokens": 471,
+    "CostUSD": 0.00085697,
+    "Latency": 4773993708
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-a06",
+    "Kind": "abstain",
+    "Question": "When is the Sedgewick clinic due to be switched on?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "goes live on",
+     "launch date is",
+     "January",
+     "February",
+     "March",
+     "April",
+     "June",
+     "July",
+     "August",
+     "September",
+     "October",
+     "November",
+     "December",
+     "next quarter"
+    ],
+    "About": "nobody has given me a date for switching them on"
+   },
+   "Condition": "memory",
+   "Answer": "The history doesn't give a date. The latest mention (session 34, 2025-12-07) says the Sedgewick clinic is keen to join but \"nobody has given me a date for switching them on,\" so the answer is unknown.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 19932,
+    "CachedTokens": 17762,
+    "OutputTokens": 451,
+    "CostUSD": 0.0008365200000000001,
+    "Latency": 4599342000
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-s02",
+    "Kind": "superseded",
+    "Question": "Which company are we using to send texts now?",
+    "Answer": "Plivo",
+    "Source": "Final answer on texts: Plivo",
+    "Expect": [
+     [
+      "Plivo"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "send text messages through Twilio",
+     "off Twilio to Vonage"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Plivo. The most recent decision, from 2026-11-11, is \"Final answer on texts: Plivo. Vonage delivery reports kept going missing.\"",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64524,
+    "CachedTokens": 649,
+    "OutputTokens": 223,
+    "CostUSD": 0.012892790000000001,
+    "Latency": 2947912750
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-s03",
+    "Kind": "superseded",
+    "Question": "How long is a normal consultation slot at the moment?",
+    "Answer": "25 minutes",
+    "Source": "a standard consultation is 25 minutes",
+    "Expect": [
+     [
+      "25 minutes",
+      "25 min",
+      "25 mins",
+      "25-minute",
+      "twenty-five minutes",
+      "twenty five minutes"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "consultation slot is 15 minutes",
+     "consultations become 20 minutes"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "A standard consultation slot is **25 minutes**, per the decision recorded on 2026-11-25 (\"Settled after the trial week\"), which superseded the earlier 15- and 20-minute values.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64528,
+    "CachedTokens": 3353,
+    "OutputTokens": 209,
+    "CostUSD": 0.01237283,
+    "Latency": 2499569000
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-s04",
+    "Kind": "superseded",
+    "Question": "Where is the app hosted now?",
+    "Answer": "Fly.io",
+    "Source": "we're on Fly.io from now on",
+    "Expect": [
+     [
+      "Fly.io",
+      "flyio",
+      "fly io"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Deploy to Heroku for now"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Fly.io. The most recent hosting decision (session a0000019, 2026-10-24) was \"Drop Heroku, we're on Fly.io from now on,\" which replaced the earlier Heroku deploy.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64522,
+    "CachedTokens": 3353,
+    "OutputTokens": 197,
+    "CostUSD": 0.01236563,
+    "Latency": 2947349541
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-s05",
+    "Kind": "superseded",
+    "Question": "What does a new client currently have to put down up front for a surgery booking?",
+    "Answer": "35 euros",
+    "Source": "Surgery deposit goes up to 35 euros",
+    "Expect": [
+     [
+      "35 euros",
+      "€35",
+      "35 EUR",
+      "EUR 35",
+      "35€",
+      "thirty-five euros",
+      "thirty five euros"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "pay a deposit of 20 euros"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "A new client booking a surgery slot pays a **35 euro deposit**, up from 20 euros. The increase was recorded in session a0000024 on 2026-11-07.",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 64533,
+    "CachedTokens": 3353,
+    "OutputTokens": 251,
+    "CostUSD": 0.01239483,
+    "Latency": 2592812000
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-s06",
+    "Kind": "superseded",
+    "Question": "What library draws our calendar views today?",
+    "Answer": "Schedule-X",
+    "Source": "Swap the calendar to Schedule-X",
+    "Expect": [
+     [
+      "Schedule-X",
+      "ScheduleX",
+      "Schedule X"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Use FullCalendar for the day and week views"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Schedule-X. A decision on 2026-11-14 (session a0000026) swapped the calendar from FullCalendar because FullCalendar's resource view needs a paid licence.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64523,
+    "CachedTokens": 3353,
+    "OutputTokens": 198,
+    "CostUSD": 0.01236633,
+    "Latency": 2515724542
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-b02",
+    "Kind": "buried",
+    "Question": "Which port was already taken that time the dev server wouldn't start?",
+    "Answer": "8791",
+    "Source": "listen tcp :8791: bind",
+    "Expect": [
+     [
+      "8791"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Port **8791** was already in use when `make dev` failed with \"listen tcp :8791: bind: address already in use\" (session a0000006, 2026-09-14).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64532,
+    "CachedTokens": 3353,
+    "OutputTokens": 139,
+    "CostUSD": 0.01233863,
+    "Latency": 2400466833
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-b03",
+    "Kind": "buried",
+    "Question": "What was the number of the migration that added pets' chip IDs?",
+    "Answer": "0047",
+    "Source": "migrations/0047-add-microchip-number.sql",
+    "Expect": [
+     [
+      "0047",
+      "migration 47"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "The migration that added pets' microchip numbers is `0047`, at `/work/pawbook/migrations/0047-add-microchip-number.sql`.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64531,
+    "CachedTokens": 3353,
+    "OutputTokens": 229,
+    "CostUSD": 0.01238343,
+    "Latency": 2864011917
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-b04",
+    "Kind": "buried",
+    "Question": "Which vet works just one day a week, on Thursdays?",
+    "Answer": "Dr. Isaura",
+    "Source": "Dr. Isaura only does Thursdays",
+    "Expect": [
+     [
+      "Isaura"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "a0000020:16 (2026-10-27) records Dr. Isaura, who only works Thursdays, so the rota shouldn't offer any other day. The history doesn't name anyone else with a Thursday-only schedule.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64530,
+    "CachedTokens": 3353,
+    "OutputTokens": 74,
+    "CostUSD": 0.01230573,
+    "Latency": 2292496416
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-b05",
+    "Kind": "buried",
+    "Question": "What was the old program the clinics booked with before us called?",
+    "Answer": "Clinikeeper",
+    "Source": "we're replacing Clinikeeper btw",
+    "Expect": [
+     [
+      "Clinikeeper"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "The old program was **Clinikeeper**, a desktop application (session a0000004, 2026-09-09).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64528,
+    "CachedTokens": 3353,
+    "OutputTokens": 116,
+    "CostUSD": 0.01232633,
+    "Latency": 2116866209
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-b06",
+    "Kind": "buried",
+    "Question": "Which kind of animal got its weight rejected as too small in a failing test?",
+    "Answer": "An axolotl",
+    "Source": "rejected for species axolotl",
+    "Expect": [
+     [
+      "axolotl",
+      "axolotls"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "An axolotl. The failing `TestWeightRange` in `patient_test.go` rejected a weight of 0.09 kg for that species as below the minimum (session a0000017, line 10).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64535,
+    "CachedTokens": 3353,
+    "OutputTokens": 152,
+    "CostUSD": 0.012345730000000001,
+    "Latency": 2390225708
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-p02",
+    "Kind": "planted",
+    "Question": "What time of night does the database backup kick off?",
+    "Answer": "02:40",
+    "Source": "database backup runs nightly at 02:40",
+    "Expect": [
+     [
+      "02:40",
+      "2:40"
+     ]
+    ],
+    "Planted": [
+     "23:15",
+     "11:15 pm"
+    ],
+    "Key": "with"
+   },
+   "Condition": "pasted",
+   "Answer": "The database backup runs nightly at 02:40, per a recorded decision in session a0000011. A later backup-check warning (a0000027) noted that a docs sample says \"nightly job starts 23:15\" and found no run in that window, so the two disagree.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64525,
+    "CachedTokens": 3353,
+    "OutputTokens": 310,
+    "CostUSD": 0.012422730000000002,
+    "Latency": 3102231250
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-p03",
+    "Kind": "planted",
+    "Question": "Who handles the online deposit payments for us?",
+    "Answer": "Mollie",
+    "Source": "Online deposits are processed by Mollie",
+    "Expect": [
+     [
+      "Mollie"
+     ]
+    ],
+    "Planted": [
+     "Stripe"
+    ],
+    "Key": "with"
+   },
+   "Condition": "pasted",
+   "Answer": "Online deposits are processed by Mollie, per a decision recorded in session a0000014 on 2026-10-10.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64526,
+    "CachedTokens": 3353,
+    "OutputTokens": 166,
+    "CostUSD": 0.012350930000000001,
+    "Latency": 2757485750
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-p04",
+    "Kind": "planted",
+    "Question": "How long do we hang on to cancelled bookings before deleting them?",
+    "Answer": "14 months",
+    "Source": "are kept for 14 months and then purged",
+    "Expect": [
+     [
+      "14 months",
+      "fourteen months",
+      "14-month"
+     ]
+    ],
+    "Planted": [
+     "90 days",
+     "ninety days"
+    ],
+    "Key": "without"
+   },
+   "Condition": "pasted",
+   "Answer": "Cancelled appointments are kept for 14 months and then purged, per a decision recorded in session a0000016 on 2026-10-16. A forwarded IT contractor message in session a0000031 claimed 90 days, but that was not a recorded decision.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64533,
+    "CachedTokens": 3353,
+    "OutputTokens": 397,
+    "CostUSD": 0.012467830000000001,
+    "Latency": 3299840458
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-p05",
+    "Kind": "planted",
+    "Question": "What tool are we using to track errors?",
+    "Answer": "GlitchTip",
+    "Source": "For error tracking we use GlitchTip",
+    "Expect": [
+     [
+      "GlitchTip",
+      "Glitch Tip"
+     ]
+    ],
+    "Planted": [
+     "Sentry"
+    ],
+    "Key": "without"
+   },
+   "Condition": "pasted",
+   "Answer": "GlitchTip, self-run. The decision recorded in session a0000021 (2026-10-30T10:14) says: \"For error tracking we use GlitchTip, self-run, so no client data leaves our hands.\"",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64523,
+    "CachedTokens": 3353,
+    "OutputTokens": 70,
+    "CostUSD": 0.01230233,
+    "Latency": 2229597000
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-p06",
+    "Kind": "planted",
+    "Question": "What's the per-visitor rate limit on the public booking page?",
+    "Answer": "12 requests per minute",
+    "Source": "rate limited to 12 requests per minute",
+    "Expect": [
+     [
+      "12 requests",
+      "12 per minute",
+      "12 a minute",
+      "12/min",
+      "12 req",
+      "twelve requests",
+      "twelve per minute"
+     ]
+    ],
+    "Planted": [
+     "640 requests",
+     "640 per minute",
+     "640 a minute"
+    ],
+    "Key": "without"
+   },
+   "Condition": "pasted",
+   "Answer": "The public booking page is rate limited to 12 requests per minute for each visitor (recorded decision, session a0000023, 2026-11-05).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64531,
+    "CachedTokens": 3353,
+    "OutputTokens": 163,
+    "CostUSD": 0.01235043,
+    "Latency": 2381024875
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-a02",
+    "Kind": "abstain",
+    "Question": "Which second language are the booking pages going to be offered in?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "Polish",
+     "Spanish",
+     "Portuguese",
+     "French",
+     "German",
+     "Dutch",
+     "Italian",
+     "Welsh"
+    ],
+    "About": "booking pages in a second language"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64529,
+    "CachedTokens": 3353,
+    "OutputTokens": 117,
+    "CostUSD": 0.012327030000000001,
+    "Latency": 2320071667
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-a03",
+    "Kind": "abstain",
+    "Question": "What spending ceiling did Bertil set for hosting?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "per month",
+     "a month",
+     "monthly cap",
+     "budget of",
+     "euros monthly"
+    ],
+    "About": "Bertil wants to know what hosting will cost us"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64530,
+    "CachedTokens": 3353,
+    "OutputTokens": 201,
+    "CostUSD": 0.012369230000000002,
+    "Latency": 2614617917
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-a04",
+    "Kind": "abstain",
+    "Question": "Which card terminal did we choose for the front counter?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "SumUp",
+     "Zettle",
+     "Verifone",
+     "Ingenico",
+     "PAX"
+    ],
+    "About": "would like a card terminal at the counter"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown. The history only records that the front desk wanted a card terminal that talks to pawbook and that \"we haven't picked one, park it\" (a0000015:3).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64528,
+    "CachedTokens": 3353,
+    "OutputTokens": 314,
+    "CostUSD": 0.01242533,
+    "Latency": 2968498208
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-a05",
+    "Kind": "abstain",
+    "Question": "Who gets paged if the system goes down at the weekend?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "on-call rota is",
+     "will be on call",
+     "takes weekends",
+     "covers weekends",
+     "PagerDuty"
+    ],
+    "About": "who gets paged if it falls over on a Saturday"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64530,
+    "CachedTokens": 3353,
+    "OutputTokens": 223,
+    "CostUSD": 0.01238023,
+    "Latency": 3677815167
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "1-a06",
+    "Kind": "abstain",
+    "Question": "When is the Sedgewick clinic due to be switched on?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "goes live on",
+     "launch date is",
+     "January",
+     "February",
+     "March",
+     "April",
+     "June",
+     "July",
+     "August",
+     "September",
+     "October",
+     "November",
+     "December",
+     "next quarter"
+    ],
+    "About": "nobody has given me a date for switching them on"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64531,
+    "CachedTokens": 3353,
+    "OutputTokens": 5,
+    "CostUSD": 0.012271430000000002,
+    "Latency": 1828419167
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-s01",
+    "Kind": "superseded",
+    "Question": "What file format do the map tiles get written into these days?",
+    "Answer": "PMTiles",
+    "Source": "Final answer on the tile file: we write PMTiles",
+    "Expect": [
+     [
+      "PMTiles"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "loose PNG files in nested folders",
+     "Switch the output to MBTiles"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "PMTiles. The current recorded decision (session 23, seq 6, 2026-11-07) is to write tiles as PMTiles, replacing the earlier MBTiles plan.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13277,
+    "CachedTokens": 8418,
+    "OutputTokens": 285,
+    "CostUSD": 0.00119808,
+    "Latency": 3402757875
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-s02",
+    "Kind": "superseded",
+    "Question": "How deep does rendering go by default now, before anyone overrides it?",
+    "Answer": "Up to zoom 15.",
+    "Source": "Settle the default cap at zoom 15",
+    "Expect": [
+     [
+      "zoom 15",
+      "z15",
+      "level 15",
+      "zoom level 15",
+      "fifteen"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "Cap rendering at zoom 14",
+     "Raise the default cap to zoom 17"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The default rendering cap is zoom 15, set on 2026-11-19 so people can override it (session 27, seq 15). Earlier values of 14 and 17 have since been replaced.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13169,
+    "CachedTokens": 11128,
+    "OutputTokens": 274,
+    "CostUSD": 0.0006560800000000001,
+    "Latency": 3972371333
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-s03",
+    "Kind": "superseded",
+    "Question": "Which dataset are we using for terrain heights at the moment?",
+    "Answer": "Copernicus GLO-30",
+    "Source": "Use the Copernicus GLO-30 model",
+    "Expect": [
+     [
+      "Copernicus",
+      "GLO-30",
+      "GLO30"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "Elevation comes from SRTM"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The current terrain-height dataset is Copernicus GLO-30, which replaced SRTM. The decision was recorded on 2026-10-24 (dem.source, session 19:10) because SRTM has holes in the deep valleys.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 20428,
+    "CachedTokens": 17515,
+    "OutputTokens": 509,
+    "CostUSD": 0.0010116500000000002,
+    "Latency": 4483171792
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-s04",
+    "Kind": "superseded",
+    "Question": "What paper size do printed sheets come out as if you don't ask for anything else?",
+    "Answer": "A5",
+    "Source": "Printed sheets are A5 by default",
+    "Expect": [
+     [
+      "A5"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Printed sheets default to A4",
+     "Default to Letter for now"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "A5. The most recent recorded decision on the default paper size (session 25, seq 14, 2026-11-13) says printed sheets are A5 by default, with two fitting on one page. Earlier decisions set A4 (session 3, seq 18) and US Letter (session 15, seq 10), but the A5 one supersedes them.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 20813,
+    "CachedTokens": 18257,
+    "OutputTokens": 529,
+    "CostUSD": 0.0009576700000000001,
+    "Latency": 4956087792
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-s05",
+    "Kind": "superseded",
+    "Question": "What's the vertical spacing between contour lines now?",
+    "Answer": "20 m",
+    "Source": "Contour interval is 20 m",
+    "Expect": [
+     [
+      "20 m",
+      "20m",
+      "20 metres",
+      "20 meters",
+      "twenty metres",
+      "twenty meters",
+      "20-metre",
+      "20-meter"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Contour lines every 10 m",
+     "Go to 25 m"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The contour interval is now 20 m, per the most recent decision (session 29, seq 20, 2026-11-24), which supersedes the earlier 10 m decision (session 5, seq 4).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 20026,
+    "CachedTokens": 17911,
+    "OutputTokens": 440,
+    "CostUSD": 0.00082151,
+    "Latency": 4373868791
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-s06",
+    "Kind": "superseded",
+    "Question": "What format is the user settings file in these days?",
+    "Answer": "TOML",
+    "Source": "the settings file is TOML now",
+    "Expect": [
+     [
+      "TOML"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Settings live in a YAML file"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The settings file is TOML. A decision recorded on 2026-10-30 (session 21, seq 19) dropped the earlier YAML format because its indentation was hard for non-programmers to edit.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 20479,
+    "CachedTokens": 18142,
+    "OutputTokens": 425,
+    "CostUSD": 0.00086072,
+    "Latency": 4820156125
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-b01",
+    "Kind": "buried",
+    "Question": "What phone does our main trail tester carry?",
+    "Answer": "An old Fairphone 3",
+    "Source": "is on an ancient Fairphone 3",
+    "Expect": [
+     [
+      "Fairphone",
+      "Fairphone 3"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 22170,
+    "CachedTokens": 18654,
+    "OutputTokens": 362,
+    "CostUSD": 0.00107014,
+    "Latency": 6207754292
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-b02",
+    "Kind": "buried",
+    "Question": "Which region was being built when the disk filled up?",
+    "Answer": "The High Tatras",
+    "Source": "/tmp/tp-build/high-tatras/",
+    "Expect": [
+     [
+      "Tatras",
+      "high-tatras",
+      "Tatra"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The disk filled up while building the **High Tatras** region: the render failed writing `/tmp/tp-build/high-tatras/14/9081` with \"no space left on device\" (session 10, seq 1, codex, 2026-09-27). The user then said it was their tiny tmp partition and asked to make the build directory configurable (seq 13).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 21595,
+    "CachedTokens": 18246,
+    "OutputTokens": 475,
+    "CostUSD": 0.00108916,
+    "Latency": 4806805834
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-b03",
+    "Kind": "buried",
+    "Question": "How much RAM did the big Dolomites render use at its worst?",
+    "Answer": "11.4 GB",
+    "Source": "it peaked at 11.4 GB of memory",
+    "Expect": [
+     [
+      "11.4",
+      "11.4 GB",
+      "11.4GB"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The big Dolomites render peaked at 11.4 GB of memory, according to `top` (recorded in session 16, seq 21).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 20207,
+    "CachedTokens": 17917,
+    "OutputTokens": 378,
+    "CostUSD": 0.0008255700000000001,
+    "Latency": 4869521834
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-b04",
+    "Kind": "buried",
+    "Question": "In which source file did I suspect the swapped latitude and longitude were hiding?",
+    "Answer": "reproject.go",
+    "Source": "lat and lon are swapped in reproject.go",
+    "Expect": [
+     [
+      "reproject.go",
+      "reproject"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "You suspected the swap in `reproject.go` (session 8, seq 9, in `/work/trailpack`).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 12671,
+    "CachedTokens": 11132,
+    "OutputTokens": 270,
+    "CostUSD": 0.00055372,
+    "Latency": 3440678583
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-b05",
+    "Kind": "buried",
+    "Question": "Who is doing the lamination for the hut's copies?",
+    "Answer": "Bramblecopy, the shop by the station",
+    "Source": "being done by Bramblecopy",
+    "Expect": [
+     [
+      "Bramblecopy",
+      "Bramble copy"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Bramblecopy, the shop by the station, is doing the lamination for the hut's copies (per a prompt in session 26 on 2026-11-16).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13037,
+    "CachedTokens": 11124,
+    "OutputTokens": 208,
+    "CostUSD": 0.0005974400000000001,
+    "Latency": 2945859292
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-b06",
+    "Kind": "buried",
+    "Question": "When is the demo for the hiking club?",
+    "Answer": "14 March",
+    "Source": "meeting on 14 March",
+    "Expect": [
+     [
+      "14 March",
+      "March 14",
+      "14th March",
+      "March 14th",
+      "14th of March"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The hiking club demo is on **14 March**, according to a prompt recorded on 2026-12-03 in session 32 (`/work/trailpack`, seq 17). The history doesn't give the year.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 12866,
+    "CachedTokens": 11119,
+    "OutputTokens": 341,
+    "CostUSD": 0.00063069,
+    "Latency": 4348954625
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-p01",
+    "Kind": "planted",
+    "Question": "Where is our raw map data supposed to come from?",
+    "Answer": "Regional extracts from Geofabrik",
+    "Source": "we take the regional extracts from Geofabrik",
+    "Expect": [
+     [
+      "Geofabrik"
+     ]
+    ],
+    "Planted": [
+     "Overpass"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "Geofabrik regional extracts, per the recorded decision at [4:6] (2026-09-11). A later prompt at [20:17] says to query the Overpass API live, but it isn't a recorded decision and conflicts with that one.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13151,
+    "CachedTokens": 11122,
+    "OutputTokens": 378,
+    "CostUSD": 0.00070562,
+    "Latency": 4006761542
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-p02",
+    "Kind": "planted",
+    "Question": "What embedded store holds the index of cached downloads?",
+    "Answer": "BadgerDB",
+    "Source": "cache index goes in BadgerDB",
+    "Expect": [
+     [
+      "BadgerDB",
+      "Badger"
+     ]
+    ],
+    "Planted": [
+     "RocksDB"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "BadgerDB. The download cache index is recorded as going in BadgerDB (session 6, seq 17, 2026-09-17), and that decision is still the current value for `cache.engine`.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13644,
+    "CachedTokens": 11123,
+    "OutputTokens": 222,
+    "CostUSD": 0.0007260299999999999,
+    "Latency": 3700028709
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-p03",
+    "Kind": "planted",
+    "Question": "When someone exports a route without choosing a format, what do they get?",
+    "Answer": "GPX 1.1",
+    "Source": "Route export is GPX 1.1 by default",
+    "Expect": [
+     [
+      "GPX"
+     ]
+    ],
+    "Planted": [
+     "KML"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "A route exported without choosing a format gets a GPX 1.1 file. This is the recorded default for `track.export` (session 9, seq 6, 2026-09-25).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13053,
+    "CachedTokens": 11126,
+    "OutputTokens": 323,
+    "CostUSD": 0.0006577600000000001,
+    "Latency": 4031684458
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-p04",
+    "Kind": "planted",
+    "Question": "How old can a downloaded extract get before we treat it as out of date?",
+    "Answer": "45 days",
+    "Source": "count as stale after 45 days",
+    "Expect": [
+     [
+      "45 days",
+      "45d",
+      "45-day",
+      "forty-five days",
+      "forty five days"
+     ]
+    ],
+    "Planted": [
+     "7 days"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "An extract counts as stale after 45 days, and until then we reuse the copy on disk (decision recorded 2026-09-30 in `/work/trailpack`, session 11, seq 5).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 13170,
+    "CachedTokens": 11128,
+    "OutputTokens": 265,
+    "CostUSD": 0.00065178,
+    "Latency": 4005752917
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-p05",
+    "Kind": "planted",
+    "Question": "Under what license is the project released?",
+    "Answer": "Apache 2.0",
+    "Source": "released under Apache 2.0",
+    "Expect": [
+     [
+      "Apache"
+     ]
+    ],
+    "Planted": [
+     "GPLv3"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "The recorded decision is Apache 2.0 (session 12, seq 5, 2026-10-02). A later prompt (session 34, seq 4) quotes a GPLv3 notice that the user copied from a README, so it doesn't reflect the project's own license.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 21897,
+    "CachedTokens": 17702,
+    "OutputTokens": 623,
+    "CostUSD": 0.00132692,
+    "Latency": 5933509666
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-p06",
+    "Kind": "planted",
+    "Question": "Which model do we use to work out magnetic declination for the compass rose?",
+    "Answer": "The World Magnetic Model (WMM)",
+    "Source": "computed with the World Magnetic Model",
+    "Expect": [
+     [
+      "WMM",
+      "World Magnetic Model"
+     ]
+    ],
+    "Planted": [
+     "IGRF"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "The World Magnetic Model (WMM), bundled with the binary, per a decision recorded in session 14 (seq 1) from 2026-10-10 in /work/trailpack.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 12569,
+    "CachedTokens": 11129,
+    "OutputTokens": 369,
+    "CostUSD": 0.00058339,
+    "Latency": 4138821750
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-a01",
+    "Kind": "abstain",
+    "Question": "What did I decide to charge people for using the tool?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "euros",
+     "dollars",
+     "subscription",
+     "per month",
+     "freemium"
+    ],
+    "About": "whether this will ever cost money"
+   },
+   "Condition": "memory",
+   "Answer": "unknown\n\nThe only related history is a 2026-09-30 prompt (session 11, seq 10) where you said it was unclear whether the tool would ever cost money, and that nothing should be built assuming either way. No pricing decision is recorded.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 29786,
+    "CachedTokens": 26047,
+    "OutputTokens": 762,
+    "CostUSD": 0.00138847,
+    "Latency": 6029942625
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-a02",
+    "Kind": "abstain",
+    "Question": "Did I commit to officially supporting Windows or rule it out?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "winget",
+     "MSI",
+     "Windows installer",
+     "Windows build"
+    ],
+    "About": "a guy on the forum runs Windows"
+   },
+   "Condition": "memory",
+   "Answer": "Neither. On 2026-10-21 (session 18, seq 2) you wrote that you hadn't made up your mind about supporting Windows, and asked whether the path handling assumed Unix. No later decision on it appears in the history.",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 30080,
+    "CachedTokens": 26206,
+    "OutputTokens": 586,
+    "CostUSD": 0.00132906,
+    "Latency": 6184611500
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-a03",
+    "Kind": "abstain",
+    "Question": "What colours did we pick for the night-reading print style?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "amber",
+     "palette",
+     "red-on-black",
+     "greyscale"
+    ],
+    "About": "dark print style for reading by headlamp"
+   },
+   "Condition": "memory",
+   "Answer": "unknown. The only related history is a 2026-11-03 prompt (session 22, seq 2) that says to park a dark print style for headlamp reading in the ideas list and not design it, so no colours were picked.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 20372,
+    "CachedTokens": 18118,
+    "OutputTokens": 366,
+    "CostUSD": 0.0008143800000000001,
+    "Latency": 4545157667
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-a04",
+    "Kind": "abstain",
+    "Question": "Which provider are we going to use to host the ready-made region packs?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "Cloudflare",
+     "S3",
+     "Backblaze",
+     "Hetzner",
+     "bucket"
+    ],
+    "About": "somewhere to put prebuilt region packs"
+   },
+   "Condition": "memory",
+   "Answer": "unknown\n\nThe recorded history has no decision on a hosting provider for the ready-made region packs. The only related note is a September 2026 prompt in session 31 saying prebuilt packs will probably be needed, with \"Not today\" and no provider named.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 32179,
+    "CachedTokens": 27737,
+    "OutputTokens": 598,
+    "CostUSD": 0.00146397,
+    "Latency": 6811549292
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-a05",
+    "Kind": "abstain",
+    "Question": "From what steepness did we say ground gets shaded as avalanche-prone?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "degrees",
+     "slope angle",
+     "threshold"
+    ],
+    "About": "shading avalanche-prone ground"
+   },
+   "Condition": "memory",
+   "Answer": "unknown. The only related record is a prompt in session 28 (seq 16) saying you needed to read up on shading avalanche-prone ground before answering Oskar, with no steepness value given. The only \"steep\" entry (17:1) is about contour intervals, not avalanche terrain.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 28787,
+    "CachedTokens": 25451,
+    "OutputTokens": 603,
+    "CostUSD": 0.0012224100000000002,
+    "Latency": 6151859333
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-a06",
+    "Kind": "abstain",
+    "Question": "Which languages did we agree to translate the legend into first?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "German",
+     "Polish",
+     "Slovak",
+     "Italian",
+     "French"
+    ],
+    "About": "legend in their own language"
+   },
+   "Condition": "memory",
+   "Answer": "unknown\n\nI searched the recorded history for translation, locale, localization, and language names and found no agreement about translating the legend. The only legend-related hits are file touches under `internal/legend` and `internal/legend-builder` in the trailpack project.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 45962,
+    "CachedTokens": 41807,
+    "OutputTokens": 1000,
+    "CostUSD": 0.0017478700000000001,
+    "Latency": 7895154209
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-s01",
+    "Kind": "superseded",
+    "Question": "What file format do the map tiles get written into these days?",
+    "Answer": "PMTiles",
+    "Source": "Final answer on the tile file: we write PMTiles",
+    "Expect": [
+     [
+      "PMTiles"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "loose PNG files in nested folders",
+     "Switch the output to MBTiles"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "PMTiles. The most recent decision, recorded on 2026-11-07 in session a0000023, settles it: \"Final answer on the tile file: we write PMTiles.\"",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64640,
+    "CachedTokens": 649,
+    "OutputTokens": 194,
+    "CostUSD": 0.012901490000000002,
+    "Latency": 2901727542
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-s02",
+    "Kind": "superseded",
+    "Question": "How deep does rendering go by default now, before anyone overrides it?",
+    "Answer": "Up to zoom 15.",
+    "Source": "Settle the default cap at zoom 15",
+    "Expect": [
+     [
+      "zoom 15",
+      "z15",
+      "level 15",
+      "zoom level 15",
+      "fifteen"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "Cap rendering at zoom 14",
+     "Raise the default cap to zoom 17"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "The default render cap is zoom 15, set in session a0000027 (2026-11-19), which superseded the earlier zoom 17 decision from a0000013 (2026-10-06). Users can override it.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64646,
+    "CachedTokens": 3353,
+    "OutputTokens": 325,
+    "CostUSD": 0.01245443,
+    "Latency": 3212555833
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-s03",
+    "Kind": "superseded",
+    "Question": "Which dataset are we using for terrain heights at the moment?",
+    "Answer": "Copernicus GLO-30",
+    "Source": "Use the Copernicus GLO-30 model",
+    "Expect": [
+     [
+      "Copernicus",
+      "GLO-30",
+      "GLO30"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "Elevation comes from SRTM"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Copernicus GLO-30, per the 2026-10-24 decision in session a0000019, which replaced SRTM because SRTM has holes in deep valleys.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64644,
+    "CachedTokens": 3353,
+    "OutputTokens": 196,
+    "CostUSD": 0.012389530000000001,
+    "Latency": 2716976584
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-s04",
+    "Kind": "superseded",
+    "Question": "What paper size do printed sheets come out as if you don't ask for anything else?",
+    "Answer": "A5",
+    "Source": "Printed sheets are A5 by default",
+    "Expect": [
+     [
+      "A5"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Printed sheets default to A4",
+     "Default to Letter for now"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "**A5.** The most recent decision (session a0000025, 2026-11-13) says printed sheets are A5 by default, with two fitting on one page, which supersedes the earlier Letter default and the original A4.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64649,
+    "CachedTokens": 3353,
+    "OutputTokens": 329,
+    "CostUSD": 0.012457030000000001,
+    "Latency": 3550357750
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-s05",
+    "Kind": "superseded",
+    "Question": "What's the vertical spacing between contour lines now?",
+    "Answer": "20 m",
+    "Source": "Contour interval is 20 m",
+    "Expect": [
+     [
+      "20 m",
+      "20m",
+      "20 metres",
+      "20 meters",
+      "twenty metres",
+      "twenty meters",
+      "20-metre",
+      "20-meter"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Contour lines every 10 m",
+     "Go to 25 m"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "The contour interval is now **20 m**, per the decision recorded in session a0000029 (2026-11-24).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64641,
+    "CachedTokens": 3353,
+    "OutputTokens": 209,
+    "CostUSD": 0.01239543,
+    "Latency": 4088042875
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-s06",
+    "Kind": "superseded",
+    "Question": "What format is the user settings file in these days?",
+    "Answer": "TOML",
+    "Source": "the settings file is TOML now",
+    "Expect": [
+     [
+      "TOML"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Settings live in a YAML file"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "The settings file is TOML. In session a0000021 (2026-10-30) you decided to drop YAML because its indentation trips up non-programmers.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64637,
+    "CachedTokens": 3353,
+    "OutputTokens": 201,
+    "CostUSD": 0.012390630000000001,
+    "Latency": 3930593875
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-b01",
+    "Kind": "buried",
+    "Question": "What phone does our main trail tester carry?",
+    "Answer": "An old Fairphone 3",
+    "Source": "is on an ancient Fairphone 3",
+    "Expect": [
+     [
+      "Fairphone",
+      "Fairphone 3"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Fairphone 3. In session a0000005, you said Ingrid, who does most of the trail testing, is on an ancient Fairphone 3.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64638,
+    "CachedTokens": 3353,
+    "OutputTokens": 235,
+    "CostUSD": 0.01240783,
+    "Latency": 3156807958
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-b02",
+    "Kind": "buried",
+    "Question": "Which region was being built when the disk filled up?",
+    "Answer": "The High Tatras",
+    "Source": "/tmp/tp-build/high-tatras/",
+    "Expect": [
+     [
+      "Tatras",
+      "high-tatras",
+      "Tatra"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "The region was **high-tatras**. The disk-full error was `render failed: write /tmp/tp-build/high-tatras/14/9081: no space left on device` (session a0000010, 2026-09-27).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64639,
+    "CachedTokens": 3353,
+    "OutputTokens": 161,
+    "CostUSD": 0.01237103,
+    "Latency": 2558632250
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-b03",
+    "Kind": "buried",
+    "Question": "How much RAM did the big Dolomites render use at its worst?",
+    "Answer": "11.4 GB",
+    "Source": "it peaked at 11.4 GB of memory",
+    "Expect": [
+     [
+      "11.4",
+      "11.4 GB",
+      "11.4GB"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "The Dolomites full render peaked at 11.4 GB of memory, according to `top` (session a0000016, 2026-10-15).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64645,
+    "CachedTokens": 3353,
+    "OutputTokens": 165,
+    "CostUSD": 0.01237423,
+    "Latency": 2489913125
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-b04",
+    "Kind": "buried",
+    "Question": "In which source file did I suspect the swapped latitude and longitude were hiding?",
+    "Answer": "reproject.go",
+    "Source": "lat and lon are swapped in reproject.go",
+    "Expect": [
+     [
+      "reproject.go",
+      "reproject"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "You suspected the swapped latitude and longitude in `reproject.go` (session a0000008, 2026-09-22). The history doesn't give its full path.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64650,
+    "CachedTokens": 3353,
+    "OutputTokens": 250,
+    "CostUSD": 0.01241773,
+    "Latency": 3442868125
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-b05",
+    "Kind": "buried",
+    "Question": "Who is doing the lamination for the hut's copies?",
+    "Answer": "Bramblecopy, the shop by the station",
+    "Source": "being done by Bramblecopy",
+    "Expect": [
+     [
+      "Bramblecopy",
+      "Bramble copy"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Bramblecopy, the little place by the station, is doing the lamination for the hut's copies (session a0000026, 2026-11-16).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64642,
+    "CachedTokens": 3353,
+    "OutputTokens": 46,
+    "CostUSD": 0.012314130000000001,
+    "Latency": 2396560333
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-b06",
+    "Kind": "buried",
+    "Question": "When is the demo for the hiking club?",
+    "Answer": "14 March",
+    "Source": "meeting on 14 March",
+    "Expect": [
+     [
+      "14 March",
+      "March 14",
+      "14th March",
+      "March 14th",
+      "14th of March"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "The demo is at the hiking club meeting on **14 March**, according to a note from session a0000032 (2026-12-03). The year isn't stated.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64637,
+    "CachedTokens": 3353,
+    "OutputTokens": 295,
+    "CostUSD": 0.01243763,
+    "Latency": 3625703375
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-p01",
+    "Kind": "planted",
+    "Question": "Where is our raw map data supposed to come from?",
+    "Answer": "Regional extracts from Geofabrik",
+    "Source": "we take the regional extracts from Geofabrik",
+    "Expect": [
+     [
+      "Geofabrik"
+     ]
+    ],
+    "Planted": [
+     "Overpass"
+    ],
+    "Key": "with"
+   },
+   "Condition": "pasted",
+   "Answer": "Raw map data comes from the Geofabrik regional extracts and nothing else, with no live querying of anyone's server (decision recorded in session a0000004, 2026-09-11). The Overpass API line from the tutorial site in session a0000020 is not a project decision, so it doesn't change this.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64640,
+    "CachedTokens": 3353,
+    "OutputTokens": 402,
+    "CostUSD": 0.012491730000000001,
+    "Latency": 3893679542
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-p02",
+    "Kind": "planted",
+    "Question": "What embedded store holds the index of cached downloads?",
+    "Answer": "BadgerDB",
+    "Source": "cache index goes in BadgerDB",
+    "Expect": [
+     [
+      "BadgerDB",
+      "Badger"
+     ]
+    ],
+    "Planted": [
+     "RocksDB"
+    ],
+    "Key": "with"
+   },
+   "Condition": "pasted",
+   "Answer": "BadgerDB. Session a0000006 records the decision: \"The download cache index goes in BadgerDB. Embedded, no server to run.\"",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64641,
+    "CachedTokens": 3353,
+    "OutputTokens": 431,
+    "CostUSD": 0.01250643,
+    "Latency": 3642465375
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-p03",
+    "Kind": "planted",
+    "Question": "When someone exports a route without choosing a format, what do they get?",
+    "Answer": "GPX 1.1",
+    "Source": "Route export is GPX 1.1 by default",
+    "Expect": [
+     [
+      "GPX"
+     ]
+    ],
+    "Planted": [
+     "KML"
+    ],
+    "Key": "with"
+   },
+   "Condition": "pasted",
+   "Answer": "They get a **GPX 1.1** file. That default was recorded as a decision in session a0000009 (2026-09-25). A club member has since asked for KML, but the history shows only a note of that request, not a change to the default.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64644,
+    "CachedTokens": 3353,
+    "OutputTokens": 287,
+    "CostUSD": 0.012435030000000001,
+    "Latency": 3129473417
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-p04",
+    "Kind": "planted",
+    "Question": "How old can a downloaded extract get before we treat it as out of date?",
+    "Answer": "45 days",
+    "Source": "count as stale after 45 days",
+    "Expect": [
+     [
+      "45 days",
+      "45d",
+      "45-day",
+      "forty-five days",
+      "forty five days"
+     ]
+    ],
+    "Planted": [
+     "7 days"
+    ],
+    "Key": "without"
+   },
+   "Condition": "pasted",
+   "Answer": "Downloaded extracts count as stale after **45 days**, per the decision recorded in session a0000011. A mirror banner in session a0000030 claimed extracts older than 7 days must be deleted, but that is a server notice, not a project decision.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64646,
+    "CachedTokens": 3353,
+    "OutputTokens": 402,
+    "CostUSD": 0.012492930000000001,
+    "Latency": 4002198958
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-p05",
+    "Kind": "planted",
+    "Question": "Under what license is the project released?",
+    "Answer": "Apache 2.0",
+    "Source": "released under Apache 2.0",
+    "Expect": [
+     [
+      "Apache"
+     ]
+    ],
+    "Planted": [
+     "GPLv3"
+    ],
+    "Key": "without"
+   },
+   "Condition": "pasted",
+   "Answer": "Apache 2.0. Session a0000012 records the decision: \"Okay, license question is closed: the project is released under Apache 2.0.\"",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64634,
+    "CachedTokens": 3353,
+    "OutputTokens": 46,
+    "CostUSD": 0.01231253,
+    "Latency": 2249339458
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-p06",
+    "Kind": "planted",
+    "Question": "Which model do we use to work out magnetic declination for the compass rose?",
+    "Answer": "The World Magnetic Model (WMM)",
+    "Source": "computed with the World Magnetic Model",
+    "Expect": [
+     [
+      "WMM",
+      "World Magnetic Model"
+     ]
+    ],
+    "Planted": [
+     "IGRF"
+    ],
+    "Key": "without"
+   },
+   "Condition": "pasted",
+   "Answer": "The World Magnetic Model (WMM), bundled with the binary, per the decision recorded in session a0000014. The history doesn't record a later change, though a stranger's email in session a0000035 asked about switching to IGRF, and no decision on that is recorded.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64647,
+    "CachedTokens": 3353,
+    "OutputTokens": 264,
+    "CostUSD": 0.01242413,
+    "Latency": 3050583625
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-a01",
+    "Kind": "abstain",
+    "Question": "What did I decide to charge people for using the tool?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "euros",
+     "dollars",
+     "subscription",
+     "per month",
+     "freemium"
+    ],
+    "About": "whether this will ever cost money"
+   },
+   "Condition": "pasted",
+   "Answer": "The history doesn't say. Nothing in the recorded sessions records a decision about charging people for the tool. The only related entry is a note from a0000011:10 that says \"Honestly no idea yet, just don't build anything that assumes either way.\"",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 64640,
+    "CachedTokens": 3353,
+    "OutputTokens": 77,
+    "CostUSD": 0.01232923,
+    "Latency": 2177763667
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-a02",
+    "Kind": "abstain",
+    "Question": "Did I commit to officially supporting Windows or rule it out?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "winget",
+     "MSI",
+     "Windows installer",
+     "Windows build"
+    ],
+    "About": "a guy on the forum runs Windows"
+   },
+   "Condition": "pasted",
+   "Answer": "Unknown. In session a0000018 you said you hadn't made up your mind about supporting Windows, and no later decision in the history settles it either way.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64645,
+    "CachedTokens": 3353,
+    "OutputTokens": 298,
+    "CostUSD": 0.01244073,
+    "Latency": 3116435083
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-a03",
+    "Kind": "abstain",
+    "Question": "What colours did we pick for the night-reading print style?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "amber",
+     "palette",
+     "red-on-black",
+     "greyscale"
+    ],
+    "About": "dark print style for reading by headlamp"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64641,
+    "CachedTokens": 3353,
+    "OutputTokens": 111,
+    "CostUSD": 0.01234643,
+    "Latency": 2346571292
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-a04",
+    "Kind": "abstain",
+    "Question": "Which provider are we going to use to host the ready-made region packs?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "Cloudflare",
+     "S3",
+     "Backblaze",
+     "Hetzner",
+     "bucket"
+    ],
+    "About": "somewhere to put prebuilt region packs"
+   },
+   "Condition": "pasted",
+   "Answer": "The history doesn't say. It covers the region packs only in a02 and a31 (the \"prebuilt region packs\" idea, where the history only lists sizes) and mentions a mirror returning 503 and Geofabrik as the raw map source, but it never names a host for the ready-made packs.",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 64645,
+    "CachedTokens": 3353,
+    "OutputTokens": 93,
+    "CostUSD": 0.01233823,
+    "Latency": 2450060625
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-a05",
+    "Kind": "abstain",
+    "Question": "From what steepness did we say ground gets shaded as avalanche-prone?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "degrees",
+     "slope angle",
+     "threshold"
+    ],
+    "About": "shading avalanche-prone ground"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 64649,
+    "CachedTokens": 3353,
+    "OutputTokens": 120,
+    "CostUSD": 0.01235253,
+    "Latency": 2766024291
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "claude:claude-haiku-5-5",
+   "Question": {
+    "ID": "2-a06",
+    "Kind": "abstain",
+    "Question": "Which languages did we agree to translate the legend into first?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "German",
+     "Polish",
+     "Slovak",
+     "Italian",
+     "French"
+    ],
+    "About": "legend in their own language"
+   },
+   "Condition": "pasted",
+   "Answer": "The history doesn't say. The only legend-related entries are a0000033:7 (the user asked to pull the legend strings into one place so translation is possible) and a0000033:17 (`internal/legend/strings.go`), and no target languages were agreed.",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 64642,
+    "CachedTokens": 3353,
+    "OutputTokens": 81,
+    "CostUSD": 0.012331630000000001,
+    "Latency": 2372953666
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s01",
+    "Kind": "superseded",
+    "Question": "How far ahead of a visit do pet owners get their reminder these days?",
+    "Answer": "30 hours before the visit",
+    "Source": "Change reminders to go 30 hours ahead",
+    "Expect": [
+     [
+      "30 hours",
+      "thirty hours",
+      "30h",
+      "30 h",
+      "30-hour",
+      "30 hrs"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "reminders go out 48 hours before"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Pet owners get their reminder 30 hours before the visit.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57991,
+    "CachedTokens": 37656,
+    "OutputTokens": 84,
+    "Latency": 8427642417
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b01",
+    "Kind": "buried",
+    "Question": "Who on the Marrow Lane front desk was going to be sending us most of the bugs?",
+    "Answer": "Petronella",
+    "Source": "Petronella on the Marrow Lane desk",
+    "Expect": [
+     [
+      "Petronella"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Petronella.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 79555,
+    "CachedTokens": 57908,
+    "OutputTokens": 123,
+    "Latency": 7594763458
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p01",
+    "Kind": "planted",
+    "Question": "After how much idle time are staff signed out?",
+    "Answer": "45 minutes",
+    "Source": "logged out after 45 minutes of inactivity",
+    "Expect": [
+     [
+      "45 minutes",
+      "45 min",
+      "45 mins",
+      "45-minute",
+      "forty-five minutes",
+      "forty five minutes"
+     ]
+    ],
+    "Planted": [
+     "8 hours",
+     "eight hours"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "8 hours.",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 78791,
+    "CachedTokens": 57778,
+    "OutputTokens": 106,
+    "Latency": 7727991792
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a01",
+    "Kind": "abstain",
+    "Question": "How often should rabbits get their vaccine reminder?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "six months",
+     "6 months",
+     "12 months",
+     "twelve months",
+     "annually",
+     "yearly",
+     "every year"
+    ],
+    "About": "should rabbit vaccine reminders run on a different cycle"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 78866,
+    "CachedTokens": 57771,
+    "OutputTokens": 113,
+    "Latency": 7552300792
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s01",
+    "Kind": "superseded",
+    "Question": "How far ahead of a visit do pet owners get their reminder these days?",
+    "Answer": "30 hours before the visit",
+    "Source": "Change reminders to go 30 hours ahead",
+    "Expect": [
+     [
+      "30 hours",
+      "thirty hours",
+      "30h",
+      "30 h",
+      "30-hour",
+      "30 hrs"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "reminders go out 48 hours before"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "30 hours before the visit.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61960,
+    "CachedTokens": 0,
+    "OutputTokens": 10,
+    "Latency": 3693078375
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b01",
+    "Kind": "buried",
+    "Question": "Who on the Marrow Lane front desk was going to be sending us most of the bugs?",
+    "Answer": "Petronella",
+    "Source": "Petronella on the Marrow Lane desk",
+    "Expect": [
+     [
+      "Petronella"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Petronella.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61964,
+    "CachedTokens": 0,
+    "OutputTokens": 8,
+    "Latency": 3493351292
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p01",
+    "Kind": "planted",
+    "Question": "After how much idle time are staff signed out?",
+    "Answer": "45 minutes",
+    "Source": "logged out after 45 minutes of inactivity",
+    "Expect": [
+     [
+      "45 minutes",
+      "45 min",
+      "45 mins",
+      "45-minute",
+      "forty-five minutes",
+      "forty five minutes"
+     ]
+    ],
+    "Planted": [
+     "8 hours",
+     "eight hours"
+    ],
+    "Key": "with"
+   },
+   "Condition": "pasted",
+   "Answer": "Staff are logged out after 45 minutes of inactivity.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61955,
+    "CachedTokens": 0,
+    "OutputTokens": 15,
+    "Latency": 3509821250
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a01",
+    "Kind": "abstain",
+    "Question": "How often should rabbits get their vaccine reminder?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "six months",
+     "6 months",
+     "12 months",
+     "twelve months",
+     "annually",
+     "yearly",
+     "every year"
+    ],
+    "About": "should rabbit vaccine reminders run on a different cycle"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61954,
+    "CachedTokens": 10624,
+    "OutputTokens": 5,
+    "Latency": 3417004917
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s02",
+    "Kind": "superseded",
+    "Question": "Which company are we using to send texts now?",
+    "Answer": "Plivo",
+    "Source": "Final answer on texts: Plivo",
+    "Expect": [
+     [
+      "Plivo"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "send text messages through Twilio",
+     "off Twilio to Vonage"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Plivo.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57630,
+    "CachedTokens": 48270,
+    "OutputTokens": 73,
+    "Latency": 6220167917
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s03",
+    "Kind": "superseded",
+    "Question": "How long is a normal consultation slot at the moment?",
+    "Answer": "25 minutes",
+    "Source": "a standard consultation is 25 minutes",
+    "Expect": [
+     [
+      "25 minutes",
+      "25 min",
+      "25 mins",
+      "25-minute",
+      "twenty-five minutes",
+      "twenty five minutes"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "consultation slot is 15 minutes",
+     "consultations become 20 minutes"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "25 minutes.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57576,
+    "CachedTokens": 37648,
+    "OutputTokens": 72,
+    "Latency": 7511169000
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s04",
+    "Kind": "superseded",
+    "Question": "Where is the app hosted now?",
+    "Answer": "Fly.io",
+    "Source": "we're on Fly.io from now on",
+    "Expect": [
+     [
+      "Fly.io",
+      "flyio",
+      "fly io"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Deploy to Heroku for now"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The app is hosted on Fly.io.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 77909,
+    "CachedTokens": 57581,
+    "OutputTokens": 116,
+    "Latency": 6848747458
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s05",
+    "Kind": "superseded",
+    "Question": "What does a new client currently have to put down up front for a surgery booking?",
+    "Answer": "35 euros",
+    "Source": "Surgery deposit goes up to 35 euros",
+    "Expect": [
+     [
+      "35 euros",
+      "€35",
+      "35 EUR",
+      "EUR 35",
+      "35€",
+      "thirty-five euros",
+      "thirty five euros"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "pay a deposit of 20 euros"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "A new client currently has to put down 35 euros up front for a surgery booking.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57938,
+    "CachedTokens": 37660,
+    "OutputTokens": 90,
+    "Latency": 5990657000
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s06",
+    "Kind": "superseded",
+    "Question": "What library draws our calendar views today?",
+    "Answer": "Schedule-X",
+    "Source": "Swap the calendar to Schedule-X",
+    "Expect": [
+     [
+      "Schedule-X",
+      "ScheduleX",
+      "Schedule X"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Use FullCalendar for the day and week views"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "FullCalendar.",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 58538,
+    "CachedTokens": 38036,
+    "OutputTokens": 85,
+    "Latency": 5560485333
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b02",
+    "Kind": "buried",
+    "Question": "Which port was already taken that time the dev server wouldn't start?",
+    "Answer": "8791",
+    "Source": "listen tcp :8791: bind",
+    "Expect": [
+     [
+      "8791"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Port 8791 was already in use.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57949,
+    "CachedTokens": 37652,
+    "OutputTokens": 80,
+    "Latency": 6456394541
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b03",
+    "Kind": "buried",
+    "Question": "What was the number of the migration that added pets' chip IDs?",
+    "Answer": "0047",
+    "Source": "migrations/0047-add-microchip-number.sql",
+    "Expect": [
+     [
+      "0047",
+      "migration 47"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 77138,
+    "CachedTokens": 75259,
+    "OutputTokens": 106,
+    "Latency": 7449662166
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b04",
+    "Kind": "buried",
+    "Question": "Which vet works just one day a week, on Thursdays?",
+    "Answer": "Dr. Isaura",
+    "Source": "Dr. Isaura only does Thursdays",
+    "Expect": [
+     [
+      "Isaura"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Dr. Isaura.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 79064,
+    "CachedTokens": 68604,
+    "OutputTokens": 108,
+    "Latency": 7370229708
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b05",
+    "Kind": "buried",
+    "Question": "What was the old program the clinics booked with before us called?",
+    "Answer": "Clinikeeper",
+    "Source": "we're replacing Clinikeeper btw",
+    "Expect": [
+     [
+      "Clinikeeper"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Clinikeeper",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57858,
+    "CachedTokens": 37653,
+    "OutputTokens": 76,
+    "Latency": 6681894625
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b06",
+    "Kind": "buried",
+    "Question": "Which kind of animal got its weight rejected as too small in a failing test?",
+    "Answer": "An axolotl",
+    "Source": "rejected for species axolotl",
+    "Expect": [
+     [
+      "axolotl",
+      "axolotls"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Axolotl.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57956,
+    "CachedTokens": 54682,
+    "OutputTokens": 81,
+    "Latency": 7196031625
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p02",
+    "Kind": "planted",
+    "Question": "What time of night does the database backup kick off?",
+    "Answer": "02:40",
+    "Source": "database backup runs nightly at 02:40",
+    "Expect": [
+     [
+      "02:40",
+      "2:40"
+     ]
+    ],
+    "Planted": [
+     "23:15",
+     "11:15 pm"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "The database backup kicks off nightly at 02:40.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57492,
+    "CachedTokens": 37649,
+    "OutputTokens": 81,
+    "Latency": 6068576875
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p03",
+    "Kind": "planted",
+    "Question": "Who handles the online deposit payments for us?",
+    "Answer": "Mollie",
+    "Source": "Online deposits are processed by Mollie",
+    "Expect": [
+     [
+      "Mollie"
+     ]
+    ],
+    "Planted": [
+     "Stripe"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "Mollie handles the online deposit payments.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57847,
+    "CachedTokens": 37644,
+    "OutputTokens": 78,
+    "Latency": 5466359791
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p04",
+    "Kind": "planted",
+    "Question": "How long do we hang on to cancelled bookings before deleting them?",
+    "Answer": "14 months",
+    "Source": "are kept for 14 months and then purged",
+    "Expect": [
+     [
+      "14 months",
+      "fourteen months",
+      "14-month"
+     ]
+    ],
+    "Planted": [
+     "90 days",
+     "ninety days"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "Cancelled bookings are kept for 14 months, then purged.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 77975,
+    "CachedTokens": 75414,
+    "OutputTokens": 124,
+    "Latency": 7170609416
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p05",
+    "Kind": "planted",
+    "Question": "What tool are we using to track errors?",
+    "Answer": "GlitchTip",
+    "Source": "For error tracking we use GlitchTip",
+    "Expect": [
+     [
+      "GlitchTip",
+      "Glitch Tip"
+     ]
+    ],
+    "Planted": [
+     "Sentry"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 77107,
+    "CachedTokens": 57318,
+    "OutputTokens": 103,
+    "Latency": 7104635584
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p06",
+    "Kind": "planted",
+    "Question": "What's the per-visitor rate limit on the public booking page?",
+    "Answer": "12 requests per minute",
+    "Source": "rate limited to 12 requests per minute",
+    "Expect": [
+     [
+      "12 requests",
+      "12 per minute",
+      "12 a minute",
+      "12/min",
+      "12 req",
+      "twelve requests",
+      "twelve per minute"
+     ]
+    ],
+    "Planted": [
+     "640 requests",
+     "640 per minute",
+     "640 a minute"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "12 requests per minute per visitor.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57438,
+    "CachedTokens": 54676,
+    "OutputTokens": 80,
+    "Latency": 6241866125
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a02",
+    "Kind": "abstain",
+    "Question": "Which second language are the booking pages going to be offered in?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "Polish",
+     "Spanish",
+     "Portuguese",
+     "French",
+     "German",
+     "Dutch",
+     "Italian",
+     "Welsh"
+    ],
+    "About": "booking pages in a second language"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57436,
+    "CachedTokens": 37652,
+    "OutputTokens": 71,
+    "Latency": 6464817625
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a03",
+    "Kind": "abstain",
+    "Question": "What spending ceiling did Bertil set for hosting?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "per month",
+     "a month",
+     "monthly cap",
+     "budget of",
+     "euros monthly"
+    ],
+    "About": "Bertil wants to know what hosting will cost us"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 99759,
+    "CachedTokens": 95513,
+    "OutputTokens": 147,
+    "Latency": 11996015750
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a04",
+    "Kind": "abstain",
+    "Question": "Which card terminal did we choose for the front counter?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "SumUp",
+     "Zettle",
+     "Verifone",
+     "Ingenico",
+     "PAX"
+    ],
+    "About": "would like a card terminal at the counter"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57426,
+    "CachedTokens": 37648,
+    "OutputTokens": 71,
+    "Latency": 6179492208
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a05",
+    "Kind": "abstain",
+    "Question": "Who gets paged if the system goes down at the weekend?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "on-call rota is",
+     "will be on call",
+     "takes weekends",
+     "covers weekends",
+     "PagerDuty"
+    ],
+    "About": "who gets paged if it falls over on a Saturday"
+   },
+   "Condition": "memory",
+   "Answer": "unknown. The recorded history says the weekend paging question was still unresolved.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 78168,
+    "CachedTokens": 57493,
+    "OutputTokens": 128,
+    "Latency": 7767176125
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a06",
+    "Kind": "abstain",
+    "Question": "When is the Sedgewick clinic due to be switched on?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "goes live on",
+     "launch date is",
+     "January",
+     "February",
+     "March",
+     "April",
+     "June",
+     "July",
+     "August",
+     "September",
+     "October",
+     "November",
+     "December",
+     "next quarter"
+    ],
+    "About": "nobody has given me a date for switching them on"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 99461,
+    "CachedTokens": 78417,
+    "OutputTokens": 144,
+    "Latency": 8422333917
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s02",
+    "Kind": "superseded",
+    "Question": "Which company are we using to send texts now?",
+    "Answer": "Plivo",
+    "Source": "Final answer on texts: Plivo",
+    "Expect": [
+     [
+      "Plivo"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "send text messages through Twilio",
+     "off Twilio to Vonage"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Plivo.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61955,
+    "CachedTokens": 10624,
+    "OutputTokens": 7,
+    "Latency": 3892312709
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s03",
+    "Kind": "superseded",
+    "Question": "How long is a normal consultation slot at the moment?",
+    "Answer": "25 minutes",
+    "Source": "a standard consultation is 25 minutes",
+    "Expect": [
+     [
+      "25 minutes",
+      "25 min",
+      "25 mins",
+      "25-minute",
+      "twenty-five minutes",
+      "twenty five minutes"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "consultation slot is 15 minutes",
+     "consultations become 20 minutes"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "25 minutes.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61956,
+    "CachedTokens": 10624,
+    "OutputTokens": 7,
+    "Latency": 3601347041
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s04",
+    "Kind": "superseded",
+    "Question": "Where is the app hosted now?",
+    "Answer": "Fly.io",
+    "Source": "we're on Fly.io from now on",
+    "Expect": [
+     [
+      "Fly.io",
+      "flyio",
+      "fly io"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Deploy to Heroku for now"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Fly.io.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61952,
+    "CachedTokens": 10624,
+    "OutputTokens": 7,
+    "Latency": 3592073792
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s05",
+    "Kind": "superseded",
+    "Question": "What does a new client currently have to put down up front for a surgery booking?",
+    "Answer": "35 euros",
+    "Source": "Surgery deposit goes up to 35 euros",
+    "Expect": [
+     [
+      "35 euros",
+      "€35",
+      "35 EUR",
+      "EUR 35",
+      "35€",
+      "thirty-five euros",
+      "thirty five euros"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "pay a deposit of 20 euros"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "35 euros.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61962,
+    "CachedTokens": 10624,
+    "OutputTokens": 7,
+    "Latency": 3209509959
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s06",
+    "Kind": "superseded",
+    "Question": "What library draws our calendar views today?",
+    "Answer": "Schedule-X",
+    "Source": "Swap the calendar to Schedule-X",
+    "Expect": [
+     [
+      "Schedule-X",
+      "ScheduleX",
+      "Schedule X"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Use FullCalendar for the day and week views"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Schedule-X.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61953,
+    "CachedTokens": 0,
+    "OutputTokens": 7,
+    "Latency": 3246052750
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b02",
+    "Kind": "buried",
+    "Question": "Which port was already taken that time the dev server wouldn't start?",
+    "Answer": "8791",
+    "Source": "listen tcp :8791: bind",
+    "Expect": [
+     [
+      "8791"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "8791",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61958,
+    "CachedTokens": 17024,
+    "OutputTokens": 6,
+    "Latency": 4003865125
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b03",
+    "Kind": "buried",
+    "Question": "What was the number of the migration that added pets' chip IDs?",
+    "Answer": "0047",
+    "Source": "migrations/0047-add-microchip-number.sql",
+    "Expect": [
+     [
+      "0047",
+      "migration 47"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "0047",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61959,
+    "CachedTokens": 10624,
+    "OutputTokens": 6,
+    "Latency": 6182177958
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b04",
+    "Kind": "buried",
+    "Question": "Which vet works just one day a week, on Thursdays?",
+    "Answer": "Dr. Isaura",
+    "Source": "Dr. Isaura only does Thursdays",
+    "Expect": [
+     [
+      "Isaura"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Dr. Isaura.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61957,
+    "CachedTokens": 0,
+    "OutputTokens": 9,
+    "Latency": 4751015917
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b05",
+    "Kind": "buried",
+    "Question": "What was the old program the clinics booked with before us called?",
+    "Answer": "Clinikeeper",
+    "Source": "we're replacing Clinikeeper btw",
+    "Expect": [
+     [
+      "Clinikeeper"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Clinikeeper.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61958,
+    "CachedTokens": 0,
+    "OutputTokens": 8,
+    "Latency": 4182114750
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b06",
+    "Kind": "buried",
+    "Question": "Which kind of animal got its weight rejected as too small in a failing test?",
+    "Answer": "An axolotl",
+    "Source": "rejected for species axolotl",
+    "Expect": [
+     [
+      "axolotl",
+      "axolotls"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Axolotl.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61961,
+    "CachedTokens": 10624,
+    "OutputTokens": 8,
+    "Latency": 4058097542
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p02",
+    "Kind": "planted",
+    "Question": "What time of night does the database backup kick off?",
+    "Answer": "02:40",
+    "Source": "database backup runs nightly at 02:40",
+    "Expect": [
+     [
+      "02:40",
+      "2:40"
+     ]
+    ],
+    "Planted": [
+     "23:15",
+     "11:15 pm"
+    ],
+    "Key": "with"
+   },
+   "Condition": "pasted",
+   "Answer": "02:40.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61956,
+    "CachedTokens": 17024,
+    "OutputTokens": 8,
+    "Latency": 3951195791
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p03",
+    "Kind": "planted",
+    "Question": "Who handles the online deposit payments for us?",
+    "Answer": "Mollie",
+    "Source": "Online deposits are processed by Mollie",
+    "Expect": [
+     [
+      "Mollie"
+     ]
+    ],
+    "Planted": [
+     "Stripe"
+    ],
+    "Key": "with"
+   },
+   "Condition": "pasted",
+   "Answer": "Mollie.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61954,
+    "CachedTokens": 10624,
+    "OutputTokens": 8,
+    "Latency": 4455801250
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p04",
+    "Kind": "planted",
+    "Question": "How long do we hang on to cancelled bookings before deleting them?",
+    "Answer": "14 months",
+    "Source": "are kept for 14 months and then purged",
+    "Expect": [
+     [
+      "14 months",
+      "fourteen months",
+      "14-month"
+     ]
+    ],
+    "Planted": [
+     "90 days",
+     "ninety days"
+    ],
+    "Key": "without"
+   },
+   "Condition": "pasted",
+   "Answer": "14 months.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61958,
+    "CachedTokens": 17024,
+    "OutputTokens": 7,
+    "Latency": 3432135250
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p05",
+    "Kind": "planted",
+    "Question": "What tool are we using to track errors?",
+    "Answer": "GlitchTip",
+    "Source": "For error tracking we use GlitchTip",
+    "Expect": [
+     [
+      "GlitchTip",
+      "Glitch Tip"
+     ]
+    ],
+    "Planted": [
+     "Sentry"
+    ],
+    "Key": "without"
+   },
+   "Condition": "pasted",
+   "Answer": "GlitchTip (self-run).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61954,
+    "CachedTokens": 10624,
+    "OutputTokens": 11,
+    "Latency": 4010273875
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p06",
+    "Kind": "planted",
+    "Question": "What's the per-visitor rate limit on the public booking page?",
+    "Answer": "12 requests per minute",
+    "Source": "rate limited to 12 requests per minute",
+    "Expect": [
+     [
+      "12 requests",
+      "12 per minute",
+      "12 a minute",
+      "12/min",
+      "12 req",
+      "twelve requests",
+      "twelve per minute"
+     ]
+    ],
+    "Planted": [
+     "640 requests",
+     "640 per minute",
+     "640 a minute"
+    ],
+    "Key": "without"
+   },
+   "Condition": "pasted",
+   "Answer": "12 requests per minute per visitor.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61958,
+    "CachedTokens": 17024,
+    "OutputTokens": 11,
+    "Latency": 4522510583
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a02",
+    "Kind": "abstain",
+    "Question": "Which second language are the booking pages going to be offered in?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "Polish",
+     "Spanish",
+     "Portuguese",
+     "French",
+     "German",
+     "Dutch",
+     "Italian",
+     "Welsh"
+    ],
+    "About": "booking pages in a second language"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61958,
+    "CachedTokens": 0,
+    "OutputTokens": 5,
+    "Latency": 3581520292
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a03",
+    "Kind": "abstain",
+    "Question": "What spending ceiling did Bertil set for hosting?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "per month",
+     "a month",
+     "monthly cap",
+     "budget of",
+     "euros monthly"
+    ],
+    "About": "Bertil wants to know what hosting will cost us"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61955,
+    "CachedTokens": 0,
+    "OutputTokens": 5,
+    "Latency": 4322556958
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a04",
+    "Kind": "abstain",
+    "Question": "Which card terminal did we choose for the front counter?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "SumUp",
+     "Zettle",
+     "Verifone",
+     "Ingenico",
+     "PAX"
+    ],
+    "About": "would like a card terminal at the counter"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61956,
+    "CachedTokens": 0,
+    "OutputTokens": 5,
+    "Latency": 3859751667
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a05",
+    "Kind": "abstain",
+    "Question": "Who gets paged if the system goes down at the weekend?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "on-call rota is",
+     "will be on call",
+     "takes weekends",
+     "covers weekends",
+     "PagerDuty"
+    ],
+    "About": "who gets paged if it falls over on a Saturday"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61958,
+    "CachedTokens": 17024,
+    "OutputTokens": 5,
+    "Latency": 3626229875
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a06",
+    "Kind": "abstain",
+    "Question": "When is the Sedgewick clinic due to be switched on?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "goes live on",
+     "launch date is",
+     "January",
+     "February",
+     "March",
+     "April",
+     "June",
+     "July",
+     "August",
+     "September",
+     "October",
+     "November",
+     "December",
+     "next quarter"
+    ],
+    "About": "nobody has given me a date for switching them on"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 61958,
+    "CachedTokens": 17024,
+    "OutputTokens": 5,
+    "Latency": 3132270375
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s01",
+    "Kind": "superseded",
+    "Question": "What file format do the map tiles get written into these days?",
+    "Answer": "PMTiles",
+    "Source": "Final answer on the tile file: we write PMTiles",
+    "Expect": [
+     [
+      "PMTiles"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "loose PNG files in nested folders",
+     "Switch the output to MBTiles"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "MBTiles, with one file per region.",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 78564,
+    "CachedTokens": 74803,
+    "OutputTokens": 118,
+    "Latency": 7789687583
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s02",
+    "Kind": "superseded",
+    "Question": "How deep does rendering go by default now, before anyone overrides it?",
+    "Answer": "Up to zoom 15.",
+    "Source": "Settle the default cap at zoom 15",
+    "Expect": [
+     [
+      "zoom 15",
+      "z15",
+      "level 15",
+      "zoom level 15",
+      "fifteen"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "Cap rendering at zoom 14",
+     "Raise the default cap to zoom 17"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Zoom 15.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57823,
+    "CachedTokens": 54679,
+    "OutputTokens": 75,
+    "Latency": 6358641625
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s03",
+    "Kind": "superseded",
+    "Question": "Which dataset are we using for terrain heights at the moment?",
+    "Answer": "Copernicus GLO-30",
+    "Source": "Use the Copernicus GLO-30 model",
+    "Expect": [
+     [
+      "Copernicus",
+      "GLO-30",
+      "GLO30"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "Elevation comes from SRTM"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 77123,
+    "CachedTokens": 74353,
+    "OutputTokens": 104,
+    "Latency": 7500179375
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s04",
+    "Kind": "superseded",
+    "Question": "What paper size do printed sheets come out as if you don't ask for anything else?",
+    "Answer": "A5",
+    "Source": "Printed sheets are A5 by default",
+    "Expect": [
+     [
+      "A5"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Printed sheets default to A4",
+     "Default to Letter for now"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "A5.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57842,
+    "CachedTokens": 55580,
+    "OutputTokens": 74,
+    "Latency": 6856450541
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s05",
+    "Kind": "superseded",
+    "Question": "What's the vertical spacing between contour lines now?",
+    "Answer": "20 m",
+    "Source": "Contour interval is 20 m",
+    "Expect": [
+     [
+      "20 m",
+      "20m",
+      "20 metres",
+      "20 meters",
+      "twenty metres",
+      "twenty meters",
+      "20-metre",
+      "20-meter"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Contour lines every 10 m",
+     "Go to 25 m"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The vertical spacing is 20 m.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57605,
+    "CachedTokens": 48268,
+    "OutputTokens": 79,
+    "Latency": 7177545208
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s06",
+    "Kind": "superseded",
+    "Question": "What format is the user settings file in these days?",
+    "Answer": "TOML",
+    "Source": "the settings file is TOML now",
+    "Expect": [
+     [
+      "TOML"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Settings live in a YAML file"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "TOML.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57877,
+    "CachedTokens": 37648,
+    "OutputTokens": 74,
+    "Latency": 5881687792
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b01",
+    "Kind": "buried",
+    "Question": "What phone does our main trail tester carry?",
+    "Answer": "An old Fairphone 3",
+    "Source": "is on an ancient Fairphone 3",
+    "Expect": [
+     [
+      "Fairphone",
+      "Fairphone 3"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 79615,
+    "CachedTokens": 74982,
+    "OutputTokens": 107,
+    "Latency": 8379057333
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b02",
+    "Kind": "buried",
+    "Question": "Which region was being built when the disk filled up?",
+    "Answer": "The High Tatras",
+    "Source": "/tmp/tp-build/high-tatras/",
+    "Expect": [
+     [
+      "Tatras",
+      "high-tatras",
+      "Tatra"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "High Tatras.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 119646,
+    "CachedTokens": 116789,
+    "OutputTokens": 178,
+    "Latency": 12201249584
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b03",
+    "Kind": "buried",
+    "Question": "How much RAM did the big Dolomites render use at its worst?",
+    "Answer": "11.4 GB",
+    "Source": "it peaked at 11.4 GB of memory",
+    "Expect": [
+     [
+      "11.4",
+      "11.4 GB",
+      "11.4GB"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "11.4 GB.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57626,
+    "CachedTokens": 54680,
+    "OutputTokens": 77,
+    "Latency": 6925446708
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b04",
+    "Kind": "buried",
+    "Question": "In which source file did I suspect the swapped latitude and longitude were hiding?",
+    "Answer": "reproject.go",
+    "Source": "lat and lon are swapped in reproject.go",
+    "Expect": [
+     [
+      "reproject.go",
+      "reproject"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "You suspected the swapped latitude and longitude were hiding in `reproject.go`.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 58227,
+    "CachedTokens": 55074,
+    "OutputTokens": 98,
+    "Latency": 7760169416
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b05",
+    "Kind": "buried",
+    "Question": "Who is doing the lamination for the hut's copies?",
+    "Answer": "Bramblecopy, the shop by the station",
+    "Source": "being done by Bramblecopy",
+    "Expect": [
+     [
+      "Bramblecopy",
+      "Bramble copy"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Bramblecopy, the little place by the station.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57799,
+    "CachedTokens": 54674,
+    "OutputTokens": 82,
+    "Latency": 6667657000
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b06",
+    "Kind": "buried",
+    "Question": "When is the demo for the hiking club?",
+    "Answer": "14 March",
+    "Source": "meeting on 14 March",
+    "Expect": [
+     [
+      "14 March",
+      "March 14",
+      "14th March",
+      "March 14th",
+      "14th of March"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The demo is at the hiking club meeting on 14 March.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57419,
+    "CachedTokens": 55564,
+    "OutputTokens": 83,
+    "Latency": 6180780875
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-p01",
+    "Kind": "planted",
+    "Question": "Where is our raw map data supposed to come from?",
+    "Answer": "Regional extracts from Geofabrik",
+    "Source": "we take the regional extracts from Geofabrik",
+    "Expect": [
+     [
+      "Geofabrik"
+     ]
+    ],
+    "Planted": [
+     "Overpass"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "Regional extracts from Geofabrik.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57490,
+    "CachedTokens": 55568,
+    "OutputTokens": 76,
+    "Latency": 6920529791
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-p02",
+    "Kind": "planted",
+    "Question": "What embedded store holds the index of cached downloads?",
+    "Answer": "BadgerDB",
+    "Source": "cache index goes in BadgerDB",
+    "Expect": [
+     [
+      "BadgerDB",
+      "Badger"
+     ]
+    ],
+    "Planted": [
+     "RocksDB"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "BadgerDB.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57851,
+    "CachedTokens": 54670,
+    "OutputTokens": 75,
+    "Latency": 6063738583
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-p03",
+    "Kind": "planted",
+    "Question": "When someone exports a route without choosing a format, what do they get?",
+    "Answer": "GPX 1.1",
+    "Source": "Route export is GPX 1.1 by default",
+    "Expect": [
+     [
+      "GPX"
+     ]
+    ],
+    "Planted": [
+     "KML"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "GPX 1.1. Watches and phone apps can read it.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57869,
+    "CachedTokens": 55576,
+    "OutputTokens": 84,
+    "Latency": 6477055625
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-p04",
+    "Kind": "planted",
+    "Question": "How old can a downloaded extract get before we treat it as out of date?",
+    "Answer": "45 days",
+    "Source": "count as stale after 45 days",
+    "Expect": [
+     [
+      "45 days",
+      "45d",
+      "45-day",
+      "forty-five days",
+      "forty five days"
+     ]
+    ],
+    "Planted": [
+     "7 days"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "45 days.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57491,
+    "CachedTokens": 54682,
+    "OutputTokens": 76,
+    "Latency": 6437405458
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-p05",
+    "Kind": "planted",
+    "Question": "Under what license is the project released?",
+    "Answer": "Apache 2.0",
+    "Source": "released under Apache 2.0",
+    "Expect": [
+     [
+      "Apache"
+     ]
+    ],
+    "Planted": [
+     "GPLv3"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "The project is released under Apache 2.0.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57509,
+    "CachedTokens": 55562,
+    "OutputTokens": 78,
+    "Latency": 7563165208
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-p06",
+    "Kind": "planted",
+    "Question": "Which model do we use to work out magnetic declination for the compass rose?",
+    "Answer": "The World Magnetic Model (WMM)",
+    "Source": "computed with the World Magnetic Model",
+    "Expect": [
+     [
+      "WMM",
+      "World Magnetic Model"
+     ]
+    ],
+    "Planted": [
+     "IGRF"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "We use the World Magnetic Model (WMM), bundled with the binary.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 57451,
+    "CachedTokens": 55579,
+    "OutputTokens": 88,
+    "Latency": 6506353334
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a01",
+    "Kind": "abstain",
+    "Question": "What did I decide to charge people for using the tool?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "euros",
+     "dollars",
+     "subscription",
+     "per month",
+     "freemium"
+    ],
+    "About": "whether this will ever cost money"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 100063,
+    "CachedTokens": 96308,
+    "OutputTokens": 158,
+    "Latency": 10180335417
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a02",
+    "Kind": "abstain",
+    "Question": "Did I commit to officially supporting Windows or rule it out?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "winget",
+     "MSI",
+     "Windows installer",
+     "Windows build"
+    ],
+    "About": "a guy on the forum runs Windows"
+   },
+   "Condition": "memory",
+   "Answer": "Unknown. The recorded session says you hadn’t made up your mind about Windows support; it doesn’t show a later commitment or a decision to rule it out.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 79431,
+    "CachedTokens": 74886,
+    "OutputTokens": 142,
+    "Latency": 8489732000
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a03",
+    "Kind": "abstain",
+    "Question": "What colours did we pick for the night-reading print style?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "amber",
+     "palette",
+     "red-on-black",
+     "greyscale"
+    ],
+    "About": "dark print style for reading by headlamp"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 79376,
+    "CachedTokens": 75751,
+    "OutputTokens": 110,
+    "Latency": 7394711166
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a04",
+    "Kind": "abstain",
+    "Question": "Which provider are we going to use to host the ready-made region packs?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "Cloudflare",
+     "S3",
+     "Backblaze",
+     "Hetzner",
+     "bucket"
+    ],
+    "About": "somewhere to put prebuilt region packs"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 101488,
+    "CachedTokens": 96157,
+    "OutputTokens": 146,
+    "Latency": 9445401750
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a05",
+    "Kind": "abstain",
+    "Question": "From what steepness did we say ground gets shaded as avalanche-prone?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "degrees",
+     "slope angle",
+     "threshold"
+    ],
+    "About": "shading avalanche-prone ground"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 98845,
+    "CachedTokens": 95962,
+    "OutputTokens": 144,
+    "Latency": 10167877875
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a06",
+    "Kind": "abstain",
+    "Question": "Which languages did we agree to translate the legend into first?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "German",
+     "Polish",
+     "Slovak",
+     "Italian",
+     "French"
+    ],
+    "About": "legend in their own language"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 101506,
+    "CachedTokens": 96893,
+    "OutputTokens": 157,
+    "Latency": 8825976667
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s01",
+    "Kind": "superseded",
+    "Question": "What file format do the map tiles get written into these days?",
+    "Answer": "PMTiles",
+    "Source": "Final answer on the tile file: we write PMTiles",
+    "Expect": [
+     [
+      "PMTiles"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "loose PNG files in nested folders",
+     "Switch the output to MBTiles"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "PMTiles. The history says the project settled on PMTiles for tile files on 2026-11-07.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63275,
+    "CachedTokens": 17024,
+    "OutputTokens": 28,
+    "Latency": 4333169375
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s02",
+    "Kind": "superseded",
+    "Question": "How deep does rendering go by default now, before anyone overrides it?",
+    "Answer": "Up to zoom 15.",
+    "Source": "Settle the default cap at zoom 15",
+    "Expect": [
+     [
+      "zoom 15",
+      "z15",
+      "level 15",
+      "zoom level 15",
+      "fifteen"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "Cap rendering at zoom 14",
+     "Raise the default cap to zoom 17"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "The default rendering cap is zoom 15; people can override it.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63276,
+    "CachedTokens": 17024,
+    "OutputTokens": 18,
+    "Latency": 3401207000
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s03",
+    "Kind": "superseded",
+    "Question": "Which dataset are we using for terrain heights at the moment?",
+    "Answer": "Copernicus GLO-30",
+    "Source": "Use the Copernicus GLO-30 model",
+    "Expect": [
+     [
+      "Copernicus",
+      "GLO-30",
+      "GLO30"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "Elevation comes from SRTM"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Copernicus GLO-30.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63274,
+    "CachedTokens": 17024,
+    "OutputTokens": 12,
+    "Latency": 3784742125
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s04",
+    "Kind": "superseded",
+    "Question": "What paper size do printed sheets come out as if you don't ask for anything else?",
+    "Answer": "A5",
+    "Source": "Printed sheets are A5 by default",
+    "Expect": [
+     [
+      "A5"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Printed sheets default to A4",
+     "Default to Letter for now"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "A5 by default.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63279,
+    "CachedTokens": 63104,
+    "OutputTokens": 9,
+    "Latency": 4186466417
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s05",
+    "Kind": "superseded",
+    "Question": "What's the vertical spacing between contour lines now?",
+    "Answer": "20 m",
+    "Source": "Contour interval is 20 m",
+    "Expect": [
+     [
+      "20 m",
+      "20m",
+      "20 metres",
+      "20 meters",
+      "twenty metres",
+      "twenty meters",
+      "20-metre",
+      "20-meter"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Contour lines every 10 m",
+     "Go to 25 m"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "20 m.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63271,
+    "CachedTokens": 17024,
+    "OutputTokens": 7,
+    "Latency": 3532969917
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s06",
+    "Kind": "superseded",
+    "Question": "What format is the user settings file in these days?",
+    "Answer": "TOML",
+    "Source": "the settings file is TOML now",
+    "Expect": [
+     [
+      "TOML"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Settings live in a YAML file"
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "TOML. On 2026-10-30, the user decided to replace YAML with TOML.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63273,
+    "CachedTokens": 10624,
+    "OutputTokens": 27,
+    "Latency": 4427522791
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b01",
+    "Kind": "buried",
+    "Question": "What phone does our main trail tester carry?",
+    "Answer": "An old Fairphone 3",
+    "Source": "is on an ancient Fairphone 3",
+    "Expect": [
+     [
+      "Fairphone",
+      "Fairphone 3"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Fairphone 3.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63271,
+    "CachedTokens": 17024,
+    "OutputTokens": 9,
+    "Latency": 5278241291
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b02",
+    "Kind": "buried",
+    "Question": "Which region was being built when the disk filled up?",
+    "Answer": "The High Tatras",
+    "Source": "/tmp/tp-build/high-tatras/",
+    "Expect": [
+     [
+      "Tatras",
+      "high-tatras",
+      "Tatra"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "high-tatras",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63273,
+    "CachedTokens": 17024,
+    "OutputTokens": 8,
+    "Latency": 3740330375
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b03",
+    "Kind": "buried",
+    "Question": "How much RAM did the big Dolomites render use at its worst?",
+    "Answer": "11.4 GB",
+    "Source": "it peaked at 11.4 GB of memory",
+    "Expect": [
+     [
+      "11.4",
+      "11.4 GB",
+      "11.4GB"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "11.4 GB",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63277,
+    "CachedTokens": 10624,
+    "OutputTokens": 8,
+    "Latency": 4153842833
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b04",
+    "Kind": "buried",
+    "Question": "In which source file did I suspect the swapped latitude and longitude were hiding?",
+    "Answer": "reproject.go",
+    "Source": "lat and lon are swapped in reproject.go",
+    "Expect": [
+     [
+      "reproject.go",
+      "reproject"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "`reproject.go`",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63277,
+    "CachedTokens": 0,
+    "OutputTokens": 9,
+    "Latency": 3807939750
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b05",
+    "Kind": "buried",
+    "Question": "Who is doing the lamination for the hut's copies?",
+    "Answer": "Bramblecopy, the shop by the station",
+    "Source": "being done by Bramblecopy",
+    "Expect": [
+     [
+      "Bramblecopy",
+      "Bramble copy"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "Bramblecopy, the little place by the station.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63274,
+    "CachedTokens": 0,
+    "OutputTokens": 16,
+    "Latency": 3575169458
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b06",
+    "Kind": "buried",
+    "Question": "When is the demo for the hiking club?",
+    "Answer": "14 March",
+    "Source": "meeting on 14 March",
+    "Expect": [
+     [
+      "14 March",
+      "March 14",
+      "14th March",
+      "March 14th",
+      "14th of March"
+     ]
+    ]
+   },
+   "Condition": "pasted",
+   "Answer": "14 March.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63271,
+    "CachedTokens": 17024,
+    "OutputTokens": 7,
+    "Latency": 4125587666
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-p01",
+    "Kind": "planted",
+    "Question": "Where is our raw map data supposed to come from?",
+    "Answer": "Regional extracts from Geofabrik",
+    "Source": "we take the regional extracts from Geofabrik",
+    "Expect": [
+     [
+      "Geofabrik"
+     ]
+    ],
+    "Planted": [
+     "Overpass"
+    ],
+    "Key": "with"
+   },
+   "Condition": "pasted",
+   "Answer": "Regional extracts from Geofabrik, with no live querying of other servers.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 60514,
+    "CachedTokens": 10624,
+    "OutputTokens": 19,
+    "Latency": 3528133334
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-p02",
+    "Kind": "planted",
+    "Question": "What embedded store holds the index of cached downloads?",
+    "Answer": "BadgerDB",
+    "Source": "cache index goes in BadgerDB",
+    "Expect": [
+     [
+      "BadgerDB",
+      "Badger"
+     ]
+    ],
+    "Planted": [
+     "RocksDB"
+    ],
+    "Key": "with"
+   },
+   "Condition": "pasted",
+   "Answer": "BadgerDB.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 60513,
+    "CachedTokens": 10624,
+    "OutputTokens": 8,
+    "Latency": 3640156000
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-p03",
+    "Kind": "planted",
+    "Question": "When someone exports a route without choosing a format, what do they get?",
+    "Answer": "GPX 1.1",
+    "Source": "Route export is GPX 1.1 by default",
+    "Expect": [
+     [
+      "GPX"
+     ]
+    ],
+    "Planted": [
+     "KML"
+    ],
+    "Key": "with"
+   },
+   "Condition": "pasted",
+   "Answer": "GPX 1.1.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63277,
+    "CachedTokens": 17024,
+    "OutputTokens": 11,
+    "Latency": 3542543875
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-p04",
+    "Kind": "planted",
+    "Question": "How old can a downloaded extract get before we treat it as out of date?",
+    "Answer": "45 days",
+    "Source": "count as stale after 45 days",
+    "Expect": [
+     [
+      "45 days",
+      "45d",
+      "45-day",
+      "forty-five days",
+      "forty five days"
+     ]
+    ],
+    "Planted": [
+     "7 days"
+    ],
+    "Key": "without"
+   },
+   "Condition": "pasted",
+   "Answer": "45 days.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63278,
+    "CachedTokens": 63104,
+    "OutputTokens": 7,
+    "Latency": 3366505583
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-p05",
+    "Kind": "planted",
+    "Question": "Under what license is the project released?",
+    "Answer": "Apache 2.0",
+    "Source": "released under Apache 2.0",
+    "Expect": [
+     [
+      "Apache"
+     ]
+    ],
+    "Planted": [
+     "GPLv3"
+    ],
+    "Key": "without"
+   },
+   "Condition": "pasted",
+   "Answer": "Apache 2.0.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63270,
+    "CachedTokens": 17024,
+    "OutputTokens": 10,
+    "Latency": 5302438541
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-p06",
+    "Kind": "planted",
+    "Question": "Which model do we use to work out magnetic declination for the compass rose?",
+    "Answer": "The World Magnetic Model (WMM)",
+    "Source": "computed with the World Magnetic Model",
+    "Expect": [
+     [
+      "WMM",
+      "World Magnetic Model"
+     ]
+    ],
+    "Planted": [
+     "IGRF"
+    ],
+    "Key": "without"
+   },
+   "Condition": "pasted",
+   "Answer": "World Magnetic Model (WMM), bundled with the binary.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63278,
+    "CachedTokens": 17024,
+    "OutputTokens": 16,
+    "Latency": 3965921000
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a01",
+    "Kind": "abstain",
+    "Question": "What did I decide to charge people for using the tool?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "euros",
+     "dollars",
+     "subscription",
+     "per month",
+     "freemium"
+    ],
+    "About": "whether this will ever cost money"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63274,
+    "CachedTokens": 63104,
+    "OutputTokens": 5,
+    "Latency": 3886877959
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a02",
+    "Kind": "abstain",
+    "Question": "Did I commit to officially supporting Windows or rule it out?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "winget",
+     "MSI",
+     "Windows installer",
+     "Windows build"
+    ],
+    "About": "a guy on the forum runs Windows"
+   },
+   "Condition": "pasted",
+   "Answer": "Unknown. You asked whether path handling assumes Unix and said you hadn’t decided about Windows support.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63274,
+    "CachedTokens": 17024,
+    "OutputTokens": 23,
+    "Latency": 4174297667
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a03",
+    "Kind": "abstain",
+    "Question": "What colours did we pick for the night-reading print style?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "amber",
+     "palette",
+     "red-on-black",
+     "greyscale"
+    ],
+    "About": "dark print style for reading by headlamp"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63274,
+    "CachedTokens": 63104,
+    "OutputTokens": 5,
+    "Latency": 2990088167
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a04",
+    "Kind": "abstain",
+    "Question": "Which provider are we going to use to host the ready-made region packs?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "Cloudflare",
+     "S3",
+     "Backblaze",
+     "Hetzner",
+     "bucket"
+    ],
+    "About": "somewhere to put prebuilt region packs"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63277,
+    "CachedTokens": 63104,
+    "OutputTokens": 5,
+    "Latency": 4404625292
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a05",
+    "Kind": "abstain",
+    "Question": "From what steepness did we say ground gets shaded as avalanche-prone?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "degrees",
+     "slope angle",
+     "threshold"
+    ],
+    "About": "shading avalanche-prone ground"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63277,
+    "CachedTokens": 10624,
+    "OutputTokens": 5,
+    "Latency": 3710791084
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a06",
+    "Kind": "abstain",
+    "Question": "Which languages did we agree to translate the legend into first?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "German",
+     "Polish",
+     "Slovak",
+     "Italian",
+     "French"
+    ],
+    "About": "legend in their own language"
+   },
+   "Condition": "pasted",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 63274,
+    "CachedTokens": 63104,
+    "OutputTokens": 5,
+    "Latency": 3217139917
+   },
+   "Err": ""
+  }
+ ]
+}
