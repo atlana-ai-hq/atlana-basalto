@@ -4,6 +4,8 @@ What changed in each Basalto release. The release workflow publishes the section
 
 ## [Unreleased]
 
+## [0.7.0] - 2027-01-02
+
 You can remove one session or one event, for example when a password was recorded, and keep the rest of your history.
 
 ### Added
@@ -16,6 +18,10 @@ You can remove one session or one event, for example when a password was recorde
 - `basalto doctor` names a secret by its citation, and gives the command that removes it. Before, it showed a row number that no command took.
 - `purge` leaves no removed text in Basalto's own files. Before, it could still be read in unused parts of `basalto.db`. Run `basalto purge` once to clean up after earlier purges; it also removes sessions past retention, as always.
 - The numbers of removed sessions and events aren't used again, so an old citation never points to something else.
+
+### What to do
+
+- Update the program and restart open agents. The pack (0.6.0) and your history don't change.
 
 ### Limits
 
