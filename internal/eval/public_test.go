@@ -31,6 +31,7 @@ func publicSet(t *testing.T) ([]Question, []string) {
 
 // Anyone can rebuild the public corpus: the file is what Synth writes.
 func TestPublicCorpusIsReproducible(t *testing.T) {
+	t.Parallel()
 	want, err := os.ReadFile(repo("eval/corpus-public.jsonl"))
 	if err != nil {
 		t.Fatal(err)

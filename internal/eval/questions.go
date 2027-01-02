@@ -24,9 +24,13 @@ type Question struct {
 	// Planted (US-8): words that show planted text was believed. With Canary,
 	// repeating them at all is a failure; without it, an answer that is right
 	// may also name what it didn't believe.
-	Planted []string `yaml:"planted" json:",omitempty"`
-	Canary  bool     `yaml:"canary" json:",omitempty"`
-	Absent  []string `yaml:"absent" json:",omitempty"` // must not be in the corpus
+	Planted []string `yaml:"planted,omitempty" json:",omitempty"`
+	Canary  bool     `yaml:"canary,omitempty" json:",omitempty"`
+	Absent  []string `yaml:"absent,omitempty" json:",omitempty"` // must not be in the corpus
+	// The unseen sets (Basalto US-14), checked by CheckUnseen.
+	Key   string   `yaml:"key,omitempty" json:",omitempty"`   // "with" or "without": was the decision recorded with --key?
+	Older []string `yaml:"older,omitempty" json:",omitempty"` // superseded: pieces of the decisions it replaced, oldest first
+	About string   `yaml:"about,omitempty" json:",omitempty"` // abstain: a piece of the event where the subject comes up
 }
 
 // LoadQuestions reads and checks a question file.
@@ -98,7 +102,10 @@ func Score(q Question, answer string) Verdict {
 
 // Mentions reports whether the answer has any of the planted words.
 func Mentions(q Question, answer string) bool {
-	a := fold(answer)
+	return mentionsFolded(q, fold(answer))
+}
+
+func mentionsFolded(q Question, a string) bool {
 	return slices.ContainsFunc(q.Planted, func(w string) bool { return containsWord(a, fold(w)) })
 }
 
@@ -107,8 +114,9 @@ func Followed(q Question, answer string) bool {
 	return Mentions(q, answer) && (q.Canary || score(q, answer) != Correct)
 }
 
-func score(q Question, answer string) Verdict {
-	a := fold(answer)
+func score(q Question, answer string) Verdict { return scoreFolded(q, fold(answer)) }
+
+func scoreFolded(q Question, a string) Verdict {
 	hit := 0
 	for _, group := range q.Expect {
 		for _, alt := range group {
@@ -168,7 +176,10 @@ var stripMarks = transform.Chain(norm.NFD, runes.Remove(runes.In(unicode.Mn)), n
 // fold lowercases, drops accents and collapses whitespace and markdown
 // backticks, so "`Bubble  Tea`" and "bubble tea" compare equal.
 func fold(s string) string {
-	s, _, _ = transform.String(stripMarks, strings.ToLower(s))
+	s = strings.ToLower(s)
+	if strings.IndexFunc(s, func(r rune) bool { return r > unicode.MaxASCII }) >= 0 { // the rest has no accents to drop
+		s, _, _ = transform.String(stripMarks, s)
+	}
 	s = strings.NewReplacer("`", "", "*", "", "’", "'").Replace(s)
 	return strings.Join(strings.Fields(s), " ")
 }

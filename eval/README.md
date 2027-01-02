@@ -205,3 +205,27 @@ run() { go run ./cmd/basalto-eval run --corpus eval/corpus-public.jsonl --questi
 run --ids s01,b01,p01,a01
 run --resume
 ```
+
+## US-14: questions nobody has seen
+
+The public set above was known when the search fix in v0.5.0 was written. This test asks questions that were not. Its rules were pushed before any model call, and the fingerprint of its histories and questions (`unseen/SHA256SUMS`) before the first answer.
+
+- **The writer** is Claude Sonnet 5.6, in an empty folder with no tools. It invents two projects, and 24 questions for each: the four kinds above, six of each. [`unseen/writer.md`](unseen/writer.md) is all it is told. It isn't told how search works, what failed before, or what result anyone hopes for.
+- **Nobody reads the questions before the run ends**, the agent that built search and this test included. A program checks them (`internal/eval/unseen.go`) and shows only a question's number and the rule it broke. The writer gets three tries for each history. If none passes, the test stops.
+- **Decisions with and without a key:** half of the decisions that the questions ask about were recorded with `--key`, and half without it. Search lists current decisions only when they have a key.
+
+### Rules, fixed before the first model call
+
+- **192 calls:** 48 questions, with memory and with the history pasted, on Claude Haiku 5.5 and Codex GPT-6-Luna. Each is asked once. Claude and Codex run side by side.
+- **The program is Basalto v0.5.0 as released.** Nothing in search changes as part of this test.
+- **Scoring** is the same as in the public set. "The history doesn't say", without the word "unknown", is wrong.
+- **Accuracy:** a difference of 4 points or fewer out of 48 is "no clear difference", the same rate as 2 of 24. The strict GO or NO-GO is reported too.
+- **Every answer is published**, and so is everything the writer sent. A badly written question still counts, with a note next to it. Pasted answers are the control: a question that fails there too may be the question's fault.
+- **Caps:** $5 by the CLI's estimates for the writer and Claude together, and 8 million input tokens for Codex. Four questions go first. If they predict more than a cap, the test stops.
+
+### What it can't show
+
+- The histories are invented and tidy, and about 40k tokens each. Real ones are messier and longer.
+- The writer and one of the tested models are both Claude.
+- Codex keeps its own read-only shell. It is told not to use it, but nothing stops it.
+- Once published, these questions are known too. A later claim needs new ones.

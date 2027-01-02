@@ -3,6 +3,7 @@
 //	basalto-eval corpus --db <path> <transcripts>...   build a DB from Claude Code transcripts
 //	basalto-eval export --db <path> --out eval/corpus.jsonl
 //	basalto-eval synth --out eval/corpus-public.jsonl    rebuild the public corpus (no model)
+//	basalto-eval unseen --n 1 --about "<a kind of project>" --dir <folder>   have a model write a history and questions (US-14)
 //	basalto-eval run [--model m] [--hook-p95 7.3ms] [--out eval/report.md]
 package main
 
@@ -57,6 +58,26 @@ func main() {
 		check(eval.WriteCorpus(f, recs))
 		check(f.Close())
 		fmt.Printf("wrote %d events to %s; pasted history is about %d tokens\n", len(recs), *out, len(eval.RenderContext(recs))/4)
+	case "unseen":
+		// Prints only question ids and rules: whoever runs it must not learn
+		// the questions before the test is over.
+		fs := flag.NewFlagSet("unseen", flag.ExitOnError)
+		n := fs.Int("n", 1, "the history's number; question ids start with it")
+		about := fs.String("about", "", "the kind of project to invent")
+		dir := fs.String("dir", "eval/private/unseen", "folder for the files")
+		model := fs.String("model", "claude-sonnet-5-6", "the writer")
+		bin := fs.String("claude", "claude", "claude binary")
+		tries := fs.Int("tries", 3, "how many times to ask in all")
+		maxCost := fs.Float64("max-cost", 1, "don't ask again once the CLI's cost estimates reach this many dollars")
+		brief := fs.String("brief", "eval/unseen/writer.md", "the writer's instructions")
+		fs.Parse(os.Args[2:])
+		if *about == "" {
+			usage()
+		}
+		text, err := os.ReadFile(*brief)
+		check(err)
+		w := eval.Writer{Bin: *bin, Model: *model, Brief: string(text), Tries: *tries, MaxCost: *maxCost, Log: os.Stdout}
+		check(w.Write(ctx, *n, *about, *dir))
 	case "run":
 		fs := flag.NewFlagSet("run", flag.ExitOnError)
 		model := fs.String("model", "claude-sonnet-5-5", "model for claude -p (single-provider run)")
@@ -195,8 +216,24 @@ func main() {
 		fs := flag.NewFlagSet("report", flag.ExitOnError)
 		results := fs.String("results", "eval/report.json", "raw results from run")
 		out := fs.String("out", "", "report file (default: the results path with .md)")
+		merge := fs.String("merge", "", "comma-separated raw results of other runs: join them into --results first")
 		rescore := fs.String("rescore", "", "question file: score the saved answers again with its current expect groups (also rewrites the results file)")
 		fs.Parse(os.Args[2:])
+		if *merge != "" {
+			var runs []eval.Saved
+			for _, p := range strings.Split(*merge, ",") {
+				raw, err := os.ReadFile(p)
+				check(err)
+				var one eval.Saved
+				check(json.Unmarshal(raw, &one))
+				runs = append(runs, one)
+			}
+			all, err := eval.Merge(runs)
+			check(err)
+			raw, err := json.MarshalIndent(all, "", " ")
+			check(err)
+			check(os.WriteFile(*results, raw, 0o644))
+		}
 		raw, err := os.ReadFile(*results)
 		check(err)
 		var sv eval.Saved

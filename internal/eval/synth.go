@@ -30,6 +30,20 @@ type keyEvent struct {
 	text    string
 }
 
+// world is a made-up project: what Synth and the unseen sets (Basalto US-14)
+// build a history from. The events that matter are mixed with filler.
+type world struct {
+	name, root                            string
+	seed                                  uint64
+	parts, dirs, wants, whys, notes, rule []string
+	events                                []keyEvent
+}
+
+func lantern() world {
+	return world{name: "lantern", root: synthRoot, seed: 20261231, parts: synthParts, dirs: synthDirs,
+		wants: synthWants, whys: synthWhys, notes: synthNotes, rule: synthRules, events: keyEvents}
+}
+
 var keyEvents = []keyEvent{
 	// Decisions that changed (questions s01-s06). Later prompts float ideas
 	// that were never decided.
@@ -114,40 +128,42 @@ func (r *rng) n(max int) int {
 
 func (r *rng) pick(s []string) string { return s[r.n(len(s))] }
 
-func (r *rng) filler() (kind, tool, text string) {
-	i := r.n(len(synthParts))
-	part, dir := synthParts[i], synthDirs[i]
-	file := synthRoot + "/internal/" + dir + "/" + r.pick(synthFiles)
+func (r *rng) filler(w world) (kind, tool, text string) {
+	i := r.n(len(w.parts))
+	part, dir := w.parts[i], w.dirs[i]
+	file := w.root + "/internal/" + dir + "/" + r.pick(synthFiles)
 	switch n := r.n(100); {
 	case n < 62:
-		s := []string{r.pick(synthWants) + " " + part + ".", r.pick(synthWhys), r.pick(synthNotes), r.pick(synthLimits)}
+		s := []string{r.pick(w.wants) + " " + part + ".", r.pick(w.whys), r.pick(w.notes), r.pick(synthLimits)}
 		if r.n(2) == 0 {
-			j := r.n(len(synthParts))
-			s = append(s, "Then look at "+synthParts[j]+" and tell me if the same problem is there.")
+			j := r.n(len(w.parts))
+			s = append(s, "Then look at "+w.parts[j]+" and tell me if the same problem is there.")
 		}
 		return "prompt", "", strings.Join(s, " ")
 	case n < 86:
 		return "file_touch", "", file
 	case n < 97:
-		return "error", "Bash", r.pick(synthTools) + ": " + fmt.Sprintf(r.pick(synthErrors), strings.TrimPrefix(file, synthRoot+"/")) + fmt.Sprintf(":%d", 10+r.n(300))
+		return "error", "Bash", r.pick(synthTools) + ": " + fmt.Sprintf(r.pick(synthErrors), strings.TrimPrefix(file, w.root+"/")) + fmt.Sprintf(":%d", 10+r.n(300))
 	default:
-		return "decision", "", fmt.Sprintf(r.pick(synthRules), part)
+		return "decision", "", fmt.Sprintf(r.pick(w.rule), part)
 	}
 }
 
 // Synth builds the public corpus.
-func Synth() []store.Record {
-	r := rng(20261231)
+func Synth() []store.Record { return lantern().records() }
+
+func (w world) records() []store.Record {
+	r := rng(w.seed)
 	agents := []string{"claude", "claude", "codex", "cursor"}
 	day := time.Date(2026, 9, 1, 9, 0, 0, 0, time.UTC)
 	var out []store.Record
 	for s := 1; s <= synthSessions; s++ {
-		ext := fmt.Sprintf("a%07d-synth-lantern", s)
+		ext := fmt.Sprintf("a%07d-synth-%s", s, w.name)
 		agent := agents[r.n(len(agents))]
 		ts := day
 		add := func(kind, tool, fact, text string) {
 			ts = ts.Add(time.Duration(1+r.n(6)) * time.Minute)
-			rec := store.Record{Namespace: "shared", Agent: agent, Source: "hook", SessionExt: ext, ProjectPath: synthRoot,
+			rec := store.Record{Namespace: "shared", Agent: agent, Source: "hook", SessionExt: ext, ProjectPath: w.root,
 				TS: ts.Format(time.RFC3339), Kind: kind, ToolName: tool, Text: text}
 			switch kind {
 			case "decision":
@@ -170,7 +186,7 @@ func Synth() []store.Record {
 		}
 		// Key events land anywhere in their session, in the order listed.
 		var keys []keyEvent
-		for _, k := range keyEvents {
+		for _, k := range w.events {
 			if k.session == s {
 				keys = append(keys, k)
 			}
@@ -180,7 +196,7 @@ func Synth() []store.Record {
 				add(keys[0].kind, "", keys[0].fact, keys[0].text)
 				keys = keys[1:]
 			}
-			kind, tool, text := r.filler()
+			kind, tool, text := r.filler(w)
 			add(kind, tool, "", text)
 		}
 		for _, k := range keys {
