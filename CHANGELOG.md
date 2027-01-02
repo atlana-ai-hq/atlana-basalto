@@ -4,7 +4,9 @@ What changed in each Basalto release. The release workflow publishes the section
 
 ## [Unreleased]
 
-`search` finds what was recorded in other words. Before, every word of a search had to be in the record, so "terrain heights" didn't find "Elevation comes from Copernicus".
+## [0.6.0] - 2027-01-01
+
+`search` finds what was recorded in other words. Before, it only found records that share a word with your search, so "terrain heights" didn't find "Elevation comes from Copernicus".
 
 ### Changed
 
@@ -18,6 +20,16 @@ What changed in each Basalto release. The release workflow publishes the section
 
 - On [48 new questions](https://github.com/atlana-ai-hq/atlana-basalto/blob/main/eval/README.md#us-15-related-words-in-search) that nobody had seen, right answers with memory went from 41 to 47 with GPT-6-Luna, and from 45 to 47 with Claude Haiku 5.5, which is no clear difference. Pasting the whole history got 48 and 47. The histories are invented and tidy, so expect less on your own.
 - Version 0.5.0 on [48 questions nobody had seen](https://github.com/atlana-ai-hq/atlana-basalto/blob/main/eval/README.md#us-14-questions-nobody-has-seen): Claude Haiku 5.5 got 45 right with memory and 44 with the whole history pasted. GPT-6-Luna got 41 with memory and 48 pasted, so the 23 of 24 reported for 0.5.0 was too good for it. Search matches words, not meanings, which likely explains most of what it missed.
+
+### What to do
+
+- Update the program and restart open agents. The pack (0.6.0) and your history don't change.
+
+### Limits
+
+- Search still matches words. It finds other words only when the agent sends them; in the test, both agents always did.
+- A search takes longer on a very large history: about 130 ms with 84,000 events, where 0.5.0 took 41 ms.
+- Asked for one project, `search` doesn't list older decisions without a key that have no project.
 
 ## [0.5.0] - 2026-12-31
 
