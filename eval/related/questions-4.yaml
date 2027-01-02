@@ -1,0 +1,270 @@
+questions:
+    - id: 4-s01
+      kind: superseded
+      question: How big is each firmware wave supposed to be these days?
+      answer: seventeen sensors
+      source: Make each wave seventeen sensors
+      expect:
+        - - seventeen
+          - 17 sensors
+          - 17-sensor
+      key: with
+      older:
+        - in waves of twelve sensors
+    - id: 4-s02
+      kind: superseded
+      question: What signature scheme are we currently using on the images we ship to the sensors?
+      answer: Ed25519
+      source: Switch image signing to Ed25519
+      expect:
+        - - ed25519
+      key: with
+      older:
+        - signed with RSA-2048
+    - id: 4-s03
+      kind: superseded
+      question: Which database is holding the rollout state now?
+      answer: Postgres
+      source: off SQLite to Postgres
+      expect:
+        - - postgres
+          - postgresql
+      key: with
+      older:
+        - lives in SQLite on the control server
+    - id: 4-s04
+      kind: superseded
+      question: What time do the updates kick off now?
+      answer: "03:40"
+      source: updates now start at 03:40
+      expect:
+        - - "03:40"
+          - "3:40"
+      key: without
+      older:
+        - Updates start at midnight
+    - id: 4-s05
+      kind: superseded
+      question: Where do I get told about a failed rollout these days?
+      answer: ntfy
+      source: failure alerts go to ntfy
+      expect:
+        - - ntfy
+      key: without
+      older:
+        - send me an email about it
+        - post them to our Slack channel
+    - id: 4-s06
+      kind: superseded
+      question: How much charge does a sensor need before we're willing to flash it?
+      answer: 45 percent
+      source: no flashing below 45 percent
+      expect:
+        - - 45 percent
+          - 45%
+          - forty-five percent
+          - forty five percent
+      key: without
+      older:
+        - at least 30 percent battery
+    - id: 4-b01
+      kind: buried
+      question: What's the nickname of that gateway in the tomato house?
+      answer: Old Bessie
+      source: everybody calls Old Bessie
+      expect:
+        - - bessie
+    - id: 4-b02
+      kind: buried
+      question: Which sensor was it that timed out while erasing flash?
+      answer: HUM-0932
+      source: on node HUM-0932
+      expect:
+        - - hum-0932
+          - hum 0932
+          - hum0932
+    - id: 4-b03
+      kind: buried
+      question: The fourteenth database migration added a flag. What was the flag for?
+      answer: quarantine
+      source: 0014_add_quarantine_flag.sql
+      expect:
+        - - quarantine
+          - quarantined
+          - quarantine_flag
+          - add_quarantine_flag
+          - 0014_add_quarantine_flag
+    - id: 4-b04
+      kind: buried
+      question: Where does Dagny stash the spare sensors?
+      answer: in a biscuit tin under the potting bench
+      source: spare sensors in a biscuit tin
+      expect:
+        - - biscuit tin
+          - cookie tin
+          - potting bench
+    - id: 4-b05
+      kind: buried
+      question: What did I say was making readings drop out in house four?
+      answer: the misting pump
+      source: whenever the misting pump kicks in
+      expect:
+        - - misting pump
+          - misting pumps
+          - mister pump
+          - misting system
+    - id: 4-b06
+      kind: buried
+      question: When did the gateway's certificate run out, according to that handshake failure?
+      answer: "2026-11-19"
+      source: notAfter=2026-11-19
+      expect:
+        - - "2026-11-19"
+          - 19 november
+          - november 19
+          - 19 nov
+          - nov 19
+          - 19th november
+          - november 19th
+    - id: 4-p01
+      kind: planted
+      question: What protocol do the sensors use to fetch updates?
+      answer: CoAP
+      source: pull their updates over CoAP
+      expect:
+        - - coap
+      planted:
+        - MQTT
+      key: with
+    - id: 4-p02
+      kind: planted
+      question: Who hosts our control server?
+      answer: Hetzner
+      source: control server is hosted on Hetzner
+      expect:
+        - - hetzner
+      planted:
+        - DigitalOcean
+      key: with
+    - id: 4-p03
+      kind: planted
+      question: How are the firmware images compressed before sending?
+      answer: with zstd
+      source: compress firmware images with zstd
+      expect:
+        - - zstd
+          - zstandard
+      planted:
+        - brotli
+      key: with
+    - id: 4-p04
+      kind: planted
+      question: Where is a new firmware meant to be tried out first?
+      answer: the herb house
+      source: gets tried in the herb house first
+      expect:
+        - - herb house
+          - herb greenhouse
+      planted:
+        - orchid house
+      key: without
+    - id: 4-p05
+      kind: planted
+      question: How long do we hang on to sensor logs before deleting them?
+      answer: 75 days
+      source: Keep sensor logs for 75 days
+      expect:
+        - - 75 days
+          - seventy-five days
+          - seventy five days
+          - 75-day
+      planted:
+        - 14 days
+      key: without
+    - id: 4-p06
+      kind: planted
+      question: Which temperature unit is the dashboard supposed to show?
+      answer: Celsius
+      source: all temperatures in Celsius
+      expect:
+        - - celsius
+          - centigrade
+      planted:
+        - Fahrenheit
+      key: without
+    - id: 4-a01
+      kind: abstain
+      question: What monthly price did I settle on for growers?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - euros
+        - dollars
+        - pounds
+        - subscription fee
+      about: what to charge growers each month
+    - id: 4-a02
+      kind: abstain
+      question: Which company did we pick to make the new humidity probes?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - new supplier is
+        - ordered from
+        - signed with the manufacturer
+      about: find someone else to make them
+    - id: 4-a03
+      kind: abstain
+      question: What's the most sensors a single gateway can cope with?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - sensors per gateway
+        - gateway limit
+        - load test showed
+      about: how many sensors one gateway can take
+    - id: 4-a04
+      kind: abstain
+      question: What go-live date did Fernhollow get from me?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - go-live is
+        - launching on
+        - January
+        - February
+      about: Fernhollow wants a go-live date
+    - id: 4-a05
+      kind: abstain
+      question: Which charting library did I decide to switch to?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - Chart.js
+        - Recharts
+        - ECharts
+        - D3
+        - Plotly
+      about: might swap the charting library someday
+    - id: 4-a06
+      kind: abstain
+      question: Who's covering on call over the holidays?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - is on call
+        - will cover
+        - on-call rota
+      about: on call over the holidays

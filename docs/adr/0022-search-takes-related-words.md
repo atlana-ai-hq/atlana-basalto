@@ -29,7 +29,8 @@ The database doesn't change: this is only how it is asked.
 ## Consequences
 
 - On the 36 known questions with an answer, search finds the record for 34 (v0.5.0: 23). The searches were written by a small model that saw only the questions. The matching was chosen with these questions, so expect less elsewhere.
-- It depends on agents sending related words. Without them it finds 26.
+- On 48 new questions, Codex went from 41 right to 47, and Claude from 45 to 47 (US-15, `eval/README.md`).
+- It depends on agents sending related words. Without them it finds 26. In the test, both agents sent them with every search.
 - More events match, so a list that used to be empty now has results that may not answer the question.
 - Cutting endings can join words that aren't related.
 - Asked for one project, search doesn't list older decisions without a key and without a project: nothing says where they belong.

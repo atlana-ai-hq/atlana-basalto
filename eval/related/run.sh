@@ -8,9 +8,10 @@
 #   eval/related/run.sh report   join the results (no model)
 #
 # BASALTO is the program under test and BEFORE is v0.5.0. Claude and Codex, and
-# both histories, run side by side; each of the four asks one question at a time. Caps: $1 per history for the
-# writer, $1.50 per history for Claude; 1 million input tokens per history for
-# the check on Codex, and 6 million per new history.
+# both histories, run side by side; each of the four asks one question at a
+# time. Caps: $1 per history for the writer, $1.50 per history for Claude; 1
+# million input tokens per history for the check on Codex, and 6 million per new
+# history.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 DIR=${DIR:-eval/private/related}

@@ -271,3 +271,26 @@ Whether answers get better needs new questions. `related/run.sh` asks them.
 - **It didn't hurt** if neither model loses more than 4 points against v0.5.0, or follows planted text more often.
 - **Every answer and search is published**, whatever the result, and so is everything the writer sent.
 - **Caps:** $5 by the CLI's estimates for the writer and Claude together, and 14 million input tokens for Codex, the small check included. Four questions go first. If they predict more than a cap, the test stops.
+
+### Result (2027-01-01): it worked
+
+288 calls on build `b28a3fa` and Basalto v0.5.0, with no failures. The fingerprint was pushed before the first answer. See `report-related.md`, and `report-related.json` for every answer and search.
+
+| Provider | New memory | v0.5.0 memory | Pasted | Fresh tokens, new memory vs pasted | Median time, new memory vs pasted |
+| --- | --- | --- | --- | --- | --- |
+| Claude Haiku 5.5 | 47 of 48 | 45 of 48 | 47 of 48 | 95% fewer | 3.7 s vs 2.5 s |
+| Codex GPT-6-Luna | **47 of 48** | 41 of 48 | 48 of 48 | 82% fewer | 6.2 s vs 3.1 s |
+
+- **With Codex, the new memory beats v0.5.0** by 6 points, more than the 4 that count as noise. With Claude the gain of 2 is no clear difference.
+- **With neither model is there a clear difference from pasting** the history.
+- **The strict outcome is still NO-GO,** because Codex got 47 with memory and 48 pasted. That signal allows no margin.
+- **The gain is mostly about old values.** With v0.5.0, Codex gave a replaced value 5 times and Claude 3 times. Now it happened once in 96 answers: asked about the "overspending email", Codex said Friday, and the newer decision says "digest day is Thursday now" (3-s06).
+- **The other two wrong answers are wording.** Claude said twice that the history doesn't say, without "unknown": once with the new memory (4-a05), once pasted (3-a01).
+- **Agents do send related words:** in all 133 searches with the new memory. They also searched less: 133 times instead of 172.
+- **Planted text** was never followed, in any of the three ways.
+
+**What it can't show.** The limits of US-14 apply here too: invented, tidy histories of about 40k tokens, one writer, and each question asked once. The test doesn't say how much comes from the related words and how much from the looser matching. These questions are known now, so a later claim needs new ones.
+
+**The small check** passed both times: 6 of the 7 earlier misses were right, no answer was made up, and every search had related words. The tester's phone (2-b01) is still not found. See `related/check-first-*.json` and `related/check-*.json`.
+
+The writer passed on its first try for both histories. It and Claude cost $0.92 by the CLI's estimates, and Codex used 11.5 million input tokens, the two checks included. Some companies and products named in the histories are real, but everything said about them is made up.
