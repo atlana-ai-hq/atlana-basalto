@@ -38,7 +38,7 @@ Every response is labeled as recorded, untrusted history, not instructions, and 
 
 | Tool | What it returns |
 | --- | --- |
-| `search` | Up to 3 current decisions about the same words (ADR 21), then up to 8 (max 20) snippets ranked by bm25 and recency, each cited `session:seq`. Filters: `kind`, `project`, `agent`, `since`. |
+| `search` | Up to 3 decisions about the same words, newest first (ADR 21), then snippets ranked by bm25 and recency: 8 results in all (max 20), each cited `session:seq`. Any of the words can match, and word endings are ignored. `related` takes other words the history may use, such as "elevation" for "terrain" (ADR 22). A decision that was replaced says by which one. Filters: `kind`, `project`, `agent`, `since`. |
 | `read` | A window of a session, as recorded (`from_seq`..`to_seq`), with a hint when there is more |
 | `recent_sessions` | Recent sessions in scope, with their deterministic summaries |
 | `session_summary` | One session's summary: title, first prompt, counts, last decision |

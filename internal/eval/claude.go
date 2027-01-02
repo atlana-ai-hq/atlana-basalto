@@ -21,6 +21,8 @@ type ClaudeCLI struct {
 	Bin     string // default "claude"
 	Model   string // e.g. claude-sonnet-5-5
 	Basalto string // basalto binary for the MCP server; default "basalto"
+	Before  string // the earlier binary, for the Before condition
+	Tap     string // the basalto-eval binary, to save the tool calls; "" doesn't
 	DBPath  string // the eval DB (InstallCorpus)
 	WorkDir string // an empty folder
 	Timeout time.Duration
@@ -41,7 +43,7 @@ func (c ClaudeCLI) Args(cond Condition, mcpConfig string) []string {
 	if c.Model != "" {
 		args = append(args, "--model", c.Model)
 	}
-	if cond == Memory {
+	if cond != Pasted {
 		tools := MemoryTools
 		if c.NoFacts {
 			tools = slices.DeleteFunc(slices.Clone(tools), func(t string) bool { return t == FactsTool })
@@ -52,13 +54,10 @@ func (c ClaudeCLI) Args(cond Condition, mcpConfig string) []string {
 	return args
 }
 
-func (c ClaudeCLI) mcpConfig() (string, error) {
-	basalto := c.Basalto
-	if basalto == "" {
-		basalto = "basalto"
-	}
+func (c ClaudeCLI) mcpConfig(cond Condition) (string, error) {
+	srv := server(cond, c.Basalto, c.Before, c.Tap, filepath.Join(c.WorkDir, callsFile))
 	cfg := map[string]any{"mcpServers": map[string]any{"basalto": map[string]any{
-		"command": basalto, "args": []string{"mcp", "--write", "shared", "--read", "shared"},
+		"command": srv[0], "args": srv[1:],
 		"env": map[string]string{"BASALTO_DB": c.DBPath},
 	}}}
 	b, _ := json.Marshal(cfg)
@@ -84,7 +83,9 @@ func (c ClaudeCLI) Ask(ctx context.Context, cond Condition, prompt string) (stri
 	if bin == "" {
 		bin = "claude"
 	}
-	cfg, err := c.mcpConfig()
+	calls := filepath.Join(c.WorkDir, callsFile)
+	os.Remove(calls)
+	cfg, err := c.mcpConfig(cond)
 	if err != nil {
 		return "", Usage{}, err
 	}
@@ -112,6 +113,9 @@ func (c ClaudeCLI) Ask(ctx context.Context, cond Condition, prompt string) (stri
 	u.CachedTokens = r.Usage.CacheReadInputTokens
 	u.OutputTokens = r.Usage.OutputTokens
 	u.CostUSD = r.Cost
+	if u.Calls, err = readCalls(calls); err != nil {
+		return "", u, err
+	}
 	if r.IsError {
 		return r.Result, u, fmt.Errorf("claude reported an error: %s", r.Result)
 	}

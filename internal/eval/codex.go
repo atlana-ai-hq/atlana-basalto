@@ -6,7 +6,9 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"time"
 )
@@ -22,6 +24,8 @@ type CodexCLI struct {
 	Bin     string // default "codex"
 	Model   string // e.g. a small GPT model
 	Basalto string // default "basalto"
+	Before  string // see ClaudeCLI
+	Tap     string // see ClaudeCLI
 	DBPath  string
 	WorkDir string
 	Timeout time.Duration
@@ -34,15 +38,13 @@ func (c CodexCLI) Args(cond Condition) []string {
 	if c.Model != "" {
 		args = append(args, "-m", c.Model)
 	}
-	if cond == Memory {
-		basalto := c.Basalto
-		if basalto == "" {
-			basalto = "basalto"
-		}
+	if cond != Pasted {
+		srv := server(cond, c.Basalto, c.Before, c.Tap, filepath.Join(c.WorkDir, callsFile))
+		list, _ := json.Marshal(srv[1:])
 		args = append(args,
 			"-c", `mcp_servers.basalto.default_tools_approval_mode="approve"`,
-			"-c", "mcp_servers.basalto.command="+toml(basalto),
-			"-c", `mcp_servers.basalto.args=["mcp","--write","shared","--read","shared"]`,
+			"-c", "mcp_servers.basalto.command="+toml(srv[0]),
+			"-c", "mcp_servers.basalto.args="+string(list),
 			"-c", "mcp_servers.basalto.env={BASALTO_DB="+toml(c.DBPath)+"}")
 	}
 	return append(args, "-")
@@ -61,6 +63,8 @@ func (c CodexCLI) Ask(ctx context.Context, cond Condition, prompt string) (strin
 		ctx, cancel = context.WithTimeout(ctx, c.Timeout)
 		defer cancel()
 	}
+	calls := filepath.Join(c.WorkDir, callsFile)
+	os.Remove(calls)
 	cmd := exec.CommandContext(ctx, bin, c.Args(cond)...)
 	cmd.Stdin = strings.NewReader(prompt + "\n\nDo not run shell commands or read files: answer only from the history given here or the basalto tools.")
 	var out, errb bytes.Buffer
@@ -114,6 +118,10 @@ func (c CodexCLI) Ask(ctx context.Context, cond Condition, prompt string) (strin
 		return "", u, fmt.Errorf("codex: %s", failure)
 	case runErr != nil:
 		return "", u, fmt.Errorf("codex: %v: %s", runErr, strings.TrimSpace(errb.String()))
+	}
+	var err error
+	if u.Calls, err = readCalls(calls); err != nil {
+		return "", u, err
 	}
 	return strings.Join(answer, "\n\n"), u, nil
 }

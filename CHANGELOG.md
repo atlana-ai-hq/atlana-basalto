@@ -4,6 +4,16 @@ What changed in each Basalto release. The release workflow publishes the section
 
 ## [Unreleased]
 
+`search` finds what was recorded in other words. Before, every word of a search had to be in the record, so "terrain heights" didn't find "Elevation comes from Copernicus".
+
+### Changed
+
+- `search` takes `related`, a list of other words the history may use, and asks agents to send it ([ADR 22](https://github.com/atlana-ai-hq/atlana-basalto/blob/main/docs/adr/0022-search-takes-related-words.md)). Searches without it still work.
+- Any of the words can match, and English and Portuguese word endings are ignored: "reminder" finds "reminders".
+- Decisions without a key are listed first too, marked "no key", newest first. Basalto can't tell whether a later one replaced them.
+- A replaced decision that shows up among the events says which one replaced it.
+- The decisions count toward `limit`, and aren't repeated as events.
+
 ### Measured
 
 - Version 0.5.0 on [48 questions nobody had seen](https://github.com/atlana-ai-hq/atlana-basalto/blob/main/eval/README.md#us-14-questions-nobody-has-seen): Claude Haiku 5.5 got 45 right with memory and 44 with the whole history pasted. GPT-6-Luna got 41 with memory and 48 pasted, so the 23 of 24 reported for 0.5.0 was too good for it. Search matches words, not meanings, which likely explains most of what it missed.
