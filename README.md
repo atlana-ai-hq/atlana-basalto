@@ -28,7 +28,7 @@ Go 1.21 or later works: it downloads the Go version Basalto needs. Basalto runs 
 | `basalto mcp … --brief` | Also puts the brief into the MCP server's `instructions`, which clients that read them add at session start. Off by default. |
 | `basalto suggest [--min-sessions 2] [--min-shared 1] [--draft N --out dir]` | Lists repeated error→fix patterns: an error (agent guardrails and plain command output left out) fixed in several sessions by edits to the same files, each cited. `--draft` writes a `SKILL.md` proposal for Station; it never installs anything (ADR 16). No model. |
 | `basalto doctor` | Rescans for secrets and checks permissions (of the real files, if any are links), schema, integrity and the spool, including batches a crash left behind |
-| `basalto purge [--namespace ns] [--all]` | Removes sessions past retention (90 days by default; `--set-retention` changes it), and applies the same rules to events waiting in the spool. It isn't a secure erase: see [Storage](docs/storage.md). |
+| `basalto purge [--namespace ns] [--all] [--dry-run]` | Removes sessions past retention (90 days by default; `--set-retention` changes it), and applies the same rules to events waiting in the spool. `--session 12` and `--event 12:5` remove only what you name, and `--dry-run` shows it first. It isn't a secure erase: see [Storage](docs/storage.md). |
 
 `BASALTO_DB` overrides the database path, and `BASALTO_NAMESPACE` sets the namespace `record` writes to (default `shared`).
 

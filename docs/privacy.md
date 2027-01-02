@@ -69,6 +69,7 @@ If some history must never reach a remote provider, keep it in a namespace that 
 | Stop both, keep the log | `station uninstall basalto-memory --scope user` |
 | Turn a moon's memory off | `memory: { mode: off }` in its `moon.yaml` |
 | Change how long sessions are kept | `basalto purge --set-retention 30`. Nothing is removed until you run `basalto purge` |
+| Remove one session or one event | `basalto purge --session 12` or `--event 12:5`, with the numbers that `search` shows |
 | Remove a namespace's history | `basalto purge --namespace <ns> --all` |
 | Remove everything | Close the agents and delete `~/.basalto` |
 
@@ -77,7 +78,7 @@ If some history must never reach a remote provider, keep it in a namespace that 
 ## If a secret was recorded
 
 1. **Rotate it.** Nothing below makes it safe again.
-2. Run `basalto doctor`. It lists secrets in shapes it knows, by row, without showing them.
-3. Purge the namespace. `purge` can't remove a single event or session yet, and [isn't a secure erase](storage.md#deleting).
+2. Run `basalto doctor`. It lists secrets in shapes it knows, by citation, without showing them, and gives the command that removes each one.
+3. Run that command, with `--dry-run` first if you want to see what goes. For a secret `doctor` doesn't know, find its citation with `search`, using words near it and not the secret itself. `purge` [isn't a secure erase](storage.md#deleting).
 
 If Basalto should have recognized it, please [report the shape](../SECURITY.md), not the secret.

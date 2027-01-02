@@ -287,3 +287,17 @@ func announced(t *testing.T, dir string, histories ...int) {
 		}
 	}
 }
+
+// Tests and runs score answers at the same time.
+func TestFoldWorksInParallel(t *testing.T) {
+	for range 8 {
+		t.Run("", func(t *testing.T) {
+			t.Parallel()
+			for range 2000 {
+				if got := fold("Café São João"); got != "cafe sao joao" {
+					t.Fatal(got)
+				}
+			}
+		})
+	}
+}

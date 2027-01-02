@@ -26,6 +26,8 @@ The files aren't encrypted. Programs running as your user, and administrators, c
 - Sessions are kept for 90 days after their last event. `basalto purge --set-retention <days>` changes that, and `--namespace <ns>` limits the change to one namespace.
 - **Nothing is deleted on its own.** Sessions past retention stay until you run `basalto purge`.
 - `basalto purge --namespace <ns> --all` removes every session of a namespace, whatever its age.
+- `basalto purge --session 12` removes one session, and `--event 12:5` one event. Use the numbers that `search`, `read` and `doctor` show. You can repeat both flags. If one of them doesn't exist, nothing is removed.
+- `--dry-run` shows what any of these would remove. **There is no undo.**
 
 `purge` first moves the spool into the log, so events waiting there follow the same rules. It tells you when it had to leave something:
 
@@ -34,11 +36,18 @@ The files aren't encrypted. Programs running as your user, and administrators, c
 
 ## Deleting
 
-`purge` is a logical delete: Basalto no longer finds or returns the events. **It is not a secure erase.** Old text can remain in:
+`purge` removes the events and then rebuilds `basalto.db`, its search index and `basalto.db-wal`, so the text isn't left in them ([ADR 23](adr/0023-purge-one-session-or-event.md)). That needs free disk space for a second copy of the file. If another program is using the file, `purge` says that the text may still be there: run it again.
 
-- unused pages of `basalto.db` and its search index, until SQLite reuses them
-- `basalto.db-wal`, until SQLite overwrites or removes it
+**It is not a secure erase.** The text can remain in:
+
 - backups, file system snapshots and the disk's own spare blocks
+- the places it came from: your agent keeps its own transcripts, and Moons its logs under `.moons/state`. If a Moons log is rewritten, the next import can bring the text back.
+
+Three things to know:
+
+- **Numbers aren't used again.** An old citation such as `12:5` finds nothing, never something else.
+- **Removing a decision** makes an older one with the same key current again. `purge` tells you when it removed a decision.
+- **Removing the session you are in** doesn't stop the recording. What comes next goes to a new session.
 
 If a secret was recorded, rotate it. Purging doesn't make it safe again.
 
