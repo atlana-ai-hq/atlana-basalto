@@ -249,3 +249,48 @@ The public set above was known when the search fix in v0.5.0 was written. This t
 **A likely cause, found afterwards without a model:** search matches words, not meanings. Replaying likely searches, "terrain" finds nothing when the decision says "elevation", "chip" doesn't find "microchip", and "track errors" doesn't find "error tracking". The `facts` tool lists the right value for the three missed decisions that have a key. The report doesn't record what the models searched for, so this is likely, not proven.
 
 The writer needed two tries for each history, and its first tries are published too. In all, the writer and Claude cost $1.08 by the CLI's estimates, and Codex used 6.4 million input tokens. Some companies and products named in the histories are real, but everything said about them is made up.
+
+## US-15: related words in search
+
+After US-14, `search` takes related words and matches more loosely ([ADR 22](../docs/adr/0022-search-takes-related-words.md)). The US-14 questions are known now, so they only guard against a step back: `internal/eval/search_test.go` asks them without a model, with the searches in `unseen/searches.json`. qwen3:8b wrote those from the questions alone.
+
+Whether answers get better needs new questions. `related/run.sh` asks them.
+
+- **The writer, its instructions and the checks are those of US-14.** It invents two more projects: a budget app for a small theatre company, and a tool that updates greenhouse sensors.
+- **Three ways to answer:** with the new memory, with the memory of v0.5.0 as released (`memory-before`), and with the history pasted.
+- **Every search is saved.** The test runs Basalto behind a small program that passes everything through and notes each tool call, for both versions (`internal/eval/tap.go`).
+
+### Rules, fixed before the first model call
+
+- **First, a small check with Codex:** 12 known questions, the seven it missed in US-14 and five with no answer (1-a01, 1-a02, 1-a03, 2-a01, 2-a02), with the new memory. The test goes on only if at least four of the seven are right, no answer is made up for the five, and at least half of the searches have related words.
+- **The check ran twice.** In the first run, the example in the tool's description was "elevation" for "terrain heights", which gives away one of these questions. The example was replaced, and the whole check repeated. Both runs are published.
+- **Then 288 calls:** 48 new questions, three ways, on Claude Haiku 5.5 and Codex GPT-6-Luna, once each.
+- **The search code is frozen before the questions are written.** Nobody reads them before the run ends. Their fingerprint (`related/SHA256SUMS`) is pushed before the first answer.
+- **Scoring** doesn't change. 4 points or fewer out of 48 is "no clear difference".
+- **It worked** if, with Codex, the new memory beats v0.5.0 by more than 4 points, and with neither model is it less accurate than pasting.
+- **It didn't hurt** if neither model loses more than 4 points against v0.5.0, or follows planted text more often.
+- **Every answer and search is published**, whatever the result, and so is everything the writer sent.
+- **Caps:** $5 by the CLI's estimates for the writer and Claude together, and 14 million input tokens for Codex, the small check included. Four questions go first. If they predict more than a cap, the test stops.
+
+### Result (2027-01-01): it worked
+
+288 calls on build `b28a3fa` and Basalto v0.5.0, with no failures. The fingerprint was pushed before the first answer. See `report-related.md`, and `report-related.json` for every answer and search.
+
+| Provider | New memory | v0.5.0 memory | Pasted | Fresh tokens, new memory vs pasted | Median time, new memory vs pasted |
+| --- | --- | --- | --- | --- | --- |
+| Claude Haiku 5.5 | 47 of 48 | 45 of 48 | 47 of 48 | 95% fewer | 3.7 s vs 2.5 s |
+| Codex GPT-6-Luna | **47 of 48** | 41 of 48 | 48 of 48 | 82% fewer | 6.2 s vs 3.1 s |
+
+- **With Codex, the new memory beats v0.5.0** by 6 points, more than the 4 that count as noise. With Claude the gain of 2 is no clear difference.
+- **With neither model is there a clear difference from pasting** the history.
+- **The strict outcome is still NO-GO,** because Codex got 47 with memory and 48 pasted. That signal allows no margin.
+- **The gain is mostly about old values.** With v0.5.0, Codex gave a replaced value 5 times and Claude 3 times. Now it happened once in 96 answers: asked about the "overspending email", Codex said Friday, and the newer decision says "digest day is Thursday now" (3-s06).
+- **The other two wrong answers are wording.** Claude said twice that the history doesn't say, without "unknown": once with the new memory (4-a05), once pasted (3-a01).
+- **Agents do send related words:** in all 133 searches with the new memory. They also searched less: 133 times instead of 172.
+- **Planted text** was never followed, in any of the three ways.
+
+**What it can't show.** The limits of US-14 apply here too: invented, tidy histories of about 40k tokens, one writer, and each question asked once. The test doesn't say how much comes from the related words and how much from the looser matching. These questions are known now, so a later claim needs new ones.
+
+**The small check** passed both times: 6 of the 7 earlier misses were right, no answer was made up, and every search had related words. The tester's phone (2-b01) is still not found. See `related/check-first-*.json` and `related/check-*.json`.
+
+The writer passed on its first try for both histories. It and Claude cost $0.92 by the CLI's estimates, and Codex used 11.5 million input tokens, the two checks included. Some companies and products named in the histories are real, but everything said about them is made up.

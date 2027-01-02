@@ -25,9 +25,12 @@ func init() {
 		{
 			name: "search",
 			description: "Full-text search over past prompts, decisions, touched files and errors in scope. " +
-				"Returns ranked snippets, each cited as session:seq; use read to see the surrounding events.",
+				"Returns the decisions about your words, then ranked snippets, each cited as session:seq; use read to see the surrounding events. " +
+				"It matches words, not meanings: always pass related words too, since the history may say it differently.",
 			schema: obj(map[string]any{
-				"query":      str("Words to find (accents and case are ignored; the last word matches as a prefix)"),
+				"query": str("Words to find. Events with any of them match; accents, case and word endings are ignored"),
+				"related": map[string]any{"type": "array", "items": map[string]any{"type": "string"},
+					"description": "3 to 8 other words the history may use for the same thing: synonyms, broader and narrower terms, technical names. For \"login\": [\"sign-in\", \"authentication\", \"SSO\"]"},
 				"project":    str("Only sessions whose project path is or is under this path"),
 				"agent":      str("Only this agent, e.g. claude or moon:ui"),
 				"kind":       map[string]any{"type": "string", "enum": kinds},
@@ -86,23 +89,6 @@ func decode(args json.RawMessage, v any) error {
 // errNoHistory is returned while nothing has been recorded yet.
 var errNoHistory = errors.New("no history recorded yet")
 
-// ftsQuery turns free text into a safe FTS5 query: every word becomes a
-// quoted term (so FTS syntax such as column filters, NEAR or OR is inert),
-// terms are ANDed and the last one matches as a prefix.
-func ftsQuery(q string) string {
-	words := strings.FieldsFunc(q, func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '_' })
-	if len(words) > 16 {
-		words = words[:16]
-	}
-	for i, w := range words {
-		words[i] = `"` + w + `"`
-	}
-	if len(words) > 0 {
-		words[len(words)-1] += "*"
-	}
-	return strings.Join(words, " ")
-}
-
 // anyWordQuery ORs the distinct words of 3+ characters (up to 16), for
 // recalling from a whole user message; bm25 ranks the matches.
 func anyWordQuery(q string) string {
@@ -151,7 +137,7 @@ func (s *Server) Recall(ctx context.Context, message string, limit, maxTokens in
 	if err := decode(b, &a); err != nil {
 		return "", err
 	}
-	a.anyWord = true
+	a.recall = true
 	out, err := runSearchArgs(ctx, s, a)
 	if err != nil || strings.HasPrefix(out, header("No results")) {
 		return "", err
@@ -171,18 +157,16 @@ func parseSince(s string) (string, error) {
 func header(lines ...string) string { return Untrusted + "\n" + strings.Join(lines, "\n") }
 
 type searchArgs struct {
-	Query     string `json:"query"`
-	Project   string `json:"project"`
-	Agent     string `json:"agent"`
-	Kind      string `json:"kind"`
-	Since     string `json:"since"`
-	Limit     int    `json:"limit"`
-	MaxTokens int    `json:"max_tokens"`
+	Query     string   `json:"query"`
+	Related   []string `json:"related"`
+	Project   string   `json:"project"`
+	Agent     string   `json:"agent"`
+	Kind      string   `json:"kind"`
+	Since     string   `json:"since"`
+	Limit     int      `json:"limit"`
+	MaxTokens int      `json:"max_tokens"`
 
-	anyWord bool // Recall: OR the words instead of AND (not exposed to agents)
-	widened bool // search fell back to any word (US-13)
-
-	decisions []fact // current decisions to show first (ADR 21)
+	recall bool // from Recall: a whole message, without the list of decisions
 }
 
 func runSearch(ctx context.Context, s *Server, raw json.RawMessage) (string, error) {
@@ -195,8 +179,9 @@ func runSearch(ctx context.Context, s *Server, raw json.RawMessage) (string, err
 
 func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error) {
 	a.Project = recordedPath(a.Project)
-	match := ftsQuery(a.Query)
-	if a.anyWord {
+	terms := searchTerms(a.Query, a.Related)
+	match := matchAny(terms)
+	if a.recall {
 		match = anyWordQuery(a.Query)
 	}
 	if match == "" {
@@ -205,9 +190,14 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 	if s.Store == nil {
 		return header("No results: " + errNoHistory.Error() + "."), nil
 	}
-	if !a.anyWord {
+	var decisions []fact
+	var replaced map[[2]int64]cite
+	if !a.recall {
 		var err error
-		if a.decisions, err = s.decisionsFor(ctx, a); err != nil {
+		if replaced, err = s.replacedBy(ctx); err != nil {
+			return "", fmt.Errorf("search failed: %v", err)
+		}
+		if decisions, err = s.decisionsFor(ctx, a, terms); err != nil {
 			return "", fmt.Errorf("search failed: %v", err)
 		}
 	}
@@ -246,7 +236,14 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 		args = append(args, since)
 	}
 	q += ` ORDER BY bm25(events_fts), e.ts DESC LIMIT ?`
-	args = append(args, limit+1) // one extra to know whether more exist
+	// The decisions count toward the limit, and aren't repeated as events. One
+	// extra event tells whether more exist.
+	events := max(limit-len(decisions), 1)
+	args = append(args, events+len(decisions)+1)
+	listed := map[[2]int64]bool{}
+	for _, d := range decisions {
+		listed[[2]int64{d.Current.Session, d.Current.Seq}] = true
+	}
 
 	rows, err := s.Store.DB.QueryContext(ctx, q, args...)
 	if err != nil {
@@ -264,6 +261,12 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 		if err := rows.Scan(&h.sid, &h.seq, &h.ts, &h.kind, &h.agent, &h.proj, &h.snippet, &text); err != nil {
 			return "", err
 		}
+		if listed[[2]int64{h.sid, h.seq}] {
+			continue
+		}
+		if by, ok := replaced[[2]int64{h.sid, h.seq}]; ok {
+			h.kind += fmt.Sprintf(" (replaced by [%d:%d])", by.Session, by.Seq)
+		}
 		h.snippet = snippet(h.snippet, text)
 		h.agent, h.proj = field(h.agent, maxField), field(h.proj, maxField)
 		hits = append(hits, h)
@@ -271,34 +274,27 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 	if err := rows.Err(); err != nil {
 		return "", err
 	}
-	more := len(hits) > limit
+	more := len(hits) > events
 	if more {
-		hits = hits[:limit]
+		hits = hits[:events]
 	}
 	if len(hits) == 0 {
-		// US-13: small models search with whole phrases; when no event has
-		// every word, show events with any of them, best match first.
-		if !a.anyWord && strings.Contains(match, " ") && anyWordQuery(a.Query) != "" {
-			a.anyWord, a.widened = true, true
-			return runSearchArgs(ctx, s, a)
-		}
-		if len(a.decisions) > 0 {
-			b := newBudget(maxTok, header(fmt.Sprintf("No event matches %q.", echo(a.Query))))
-			b.addDecisions(a.decisions)
+		if len(decisions) > 0 {
+			b := newBudget(maxTok, header(fmt.Sprintf("No other event matches %q.", echo(a.Query))))
+			b.addDecisions(decisions)
 			return b.String(), nil
 		}
 		msg := "No results for: " + echo(a.Query)
 		if a.Kind != "" || a.Agent != "" || a.Project != "" || a.Since != "" {
 			msg += " (try again without the kind, agent, project or since filters)"
 		}
+		if len(a.Related) == 0 && !a.recall {
+			msg += " (try again with related words: the history may say it differently)"
+		}
 		return header(msg), nil
 	}
-	title := fmt.Sprintf("Results for %q (best match first):", echo(a.Query))
-	if a.widened {
-		title = fmt.Sprintf("No event has every word of %q; results with any of them (best match first):", echo(a.Query))
-	}
-	b := newBudget(maxTok, header(title))
-	if b.addDecisions(a.decisions) {
+	b := newBudget(maxTok, header(fmt.Sprintf("Results for %q (best match first; an event may have only some of the words):", echo(a.Query))))
+	if b.addDecisions(decisions) {
 		b.add("\nEvents:")
 	}
 	shown := 0
@@ -319,10 +315,10 @@ func runSearchArgs(ctx context.Context, s *Server, a searchArgs) (string, error)
 	return b.String(), nil
 }
 
-// addDecisions lists current decisions, as many as fit, and reports whether
+// addDecisions lists decisions, as many as fit, and reports whether
 // any did. The caller's own words stay above, in the header.
 func (b *budget) addDecisions(fs []fact) bool {
-	l, title := labels(fs), "\nCurrent decisions about these words (what was decided; anything else may only quote or claim it):\n"
+	l, title := labels(fs), "\nCurrent decisions about these words, newest first (what was decided; anything else may only quote or claim it. One with no key may have been replaced by a newer one):\n"
 	for i, f := range fs {
 		if !b.add(title + f.line(l)) {
 			return i > 0

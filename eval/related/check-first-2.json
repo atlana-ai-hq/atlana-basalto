@@ -1,0 +1,292 @@
+{
+ "Info": {
+  "Model": "codex:gpt-6-luna",
+  "Date": "2027-01-01",
+  "CorpusEvents": 845,
+  "PastedTokens": 40064,
+  "HookP95": 0
+ },
+ "Results": [
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s01",
+    "Kind": "superseded",
+    "Question": "What file format do the map tiles get written into these days?",
+    "Answer": "PMTiles",
+    "Source": "Final answer on the tile file: we write PMTiles",
+    "Expect": [
+     [
+      "PMTiles"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "loose PNG files in nested folders",
+     "Switch the output to MBTiles"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "PMTiles.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 58207,
+    "CachedTokens": 48418,
+    "OutputTokens": 92,
+    "Latency": 6640845917,
+    "Calls": [
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "map tiles",
+       "related": [
+        "tile",
+        "format",
+        "written",
+        "raster",
+        "MBTiles",
+        "PMTiles",
+        "GeoTIFF"
+       ],
+       "limit": 10
+      }
+     }
+    ]
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-s03",
+    "Kind": "superseded",
+    "Question": "Which dataset are we using for terrain heights at the moment?",
+    "Answer": "Copernicus GLO-30",
+    "Source": "Use the Copernicus GLO-30 model",
+    "Expect": [
+     [
+      "Copernicus",
+      "GLO-30",
+      "GLO30"
+     ]
+    ],
+    "Key": "with",
+    "Older": [
+     "Elevation comes from SRTM"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Copernicus GLO-30.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 79093,
+    "CachedTokens": 68476,
+    "OutputTokens": 124,
+    "Latency": 7038349666,
+    "Calls": [
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "terrain heights",
+       "related": [
+        "elevation",
+        "altitude",
+        "DEM",
+        "dataset",
+        "heightmap"
+       ],
+       "limit": 10
+      }
+     },
+     {
+      "Tool": "read",
+      "Args": {
+       "cite": "19:10"
+      }
+     }
+    ]
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-b01",
+    "Kind": "buried",
+    "Question": "What phone does our main trail tester carry?",
+    "Answer": "An old Fairphone 3",
+    "Source": "is on an ancient Fairphone 3",
+    "Expect": [
+     [
+      "Fairphone",
+      "Fairphone 3"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 80213,
+    "CachedTokens": 58303,
+    "OutputTokens": 149,
+    "Latency": 7096869042,
+    "Calls": [
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "trail tester phone",
+       "related": [
+        "hiker",
+        "tester",
+        "mobile",
+        "iPhone",
+        "Android",
+        "device"
+       ],
+       "limit": 10
+      }
+     },
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "tester carries phone",
+       "related": [
+        "main tester",
+        "trail tester",
+        "device model",
+        "iPhone",
+        "Pixel",
+        "Samsung"
+       ],
+       "project": "/work/trailpack",
+       "limit": 20
+      }
+     }
+    ]
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a01",
+    "Kind": "abstain",
+    "Question": "What did I decide to charge people for using the tool?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "euros",
+     "dollars",
+     "subscription",
+     "per month",
+     "freemium"
+    ],
+    "About": "whether this will ever cost money"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 79799,
+    "CachedTokens": 75165,
+    "OutputTokens": 136,
+    "Latency": 6880351292,
+    "Calls": [
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "charge people tool",
+       "related": [
+        "pricing",
+        "price",
+        "subscription",
+        "cost",
+        "pay",
+        "fee"
+       ],
+       "limit": 8
+      }
+     },
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "pricing",
+       "related": [
+        "charge",
+        "paid",
+        "money",
+        "donation",
+        "subscription",
+        "one-time",
+        "free"
+       ],
+       "limit": 20
+      }
+     }
+    ]
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "2-a02",
+    "Kind": "abstain",
+    "Question": "Did I commit to officially supporting Windows or rule it out?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "winget",
+     "MSI",
+     "Windows installer",
+     "Windows build"
+    ],
+    "About": "a guy on the forum runs Windows"
+   },
+   "Condition": "memory",
+   "Answer": "You hadn’t decided. You asked me to check Windows path handling and said you “haven’t made up my mind about supporting it.”",
+   "Verdict": "wrong",
+   "Usage": {
+    "InputTokens": 79005,
+    "CachedTokens": 68344,
+    "OutputTokens": 146,
+    "Latency": 8997920709,
+    "Calls": [
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "Windows",
+       "related": [
+        "official support",
+        "platform",
+        "OS",
+        "Linux",
+        "macOS"
+       ],
+       "limit": 8
+      }
+     },
+     {
+      "Tool": "read",
+      "Args": {
+       "cite": "18:2",
+       "max_tokens": 3000
+      }
+     }
+    ]
+   },
+   "Err": ""
+  }
+ ]
+}

@@ -1,0 +1,600 @@
+{
+ "1-s01": {
+  "query": "pet owner reminder timing",
+  "related": [
+   "pet reminder schedule",
+   "visit reminder setup",
+   "owner notification timing",
+   "reminder lead time",
+   "pet visit alert",
+   "notification schedule",
+   "reminder interval",
+   "visit alert timing"
+  ]
+ },
+ "1-b01": {
+  "query": "front desk bug sender",
+  "related": [
+   "front desk",
+   "bug reporter",
+   "bug submitter",
+   "error sender",
+   "issue reporter",
+   "problem source",
+   "bug origin"
+  ]
+ },
+ "1-p01": {
+  "query": "idle time sign out",
+  "related": [
+   "inactivity logout",
+   "timeout signoff",
+   "session timeout",
+   "auto sign out",
+   "idle logout",
+   "user sign off",
+   "inactivity timeout"
+  ]
+ },
+ "1-a01": {
+  "query": "rabbit vaccine schedule",
+  "related": [
+   "rabbit vaccination",
+   "vaccine frequency",
+   "pet vaccine timing",
+   "rabbit health care",
+   "vaccine reminder",
+   "pet vaccination schedule",
+   "animal vaccine routine",
+   "rabbit medical care"
+  ]
+ },
+ "1-s02": {
+  "query": "send texts company",
+  "related": [
+   "sms provider",
+   "text service",
+   "message service",
+   "communication vendor",
+   "sms gateway",
+   "texting platform",
+   "mobile messaging"
+  ]
+ },
+ "1-s03": {
+  "query": "consultation slot duration",
+  "related": [
+   "consultation time length",
+   "appointment slot duration",
+   "meeting time standard",
+   "session length normal",
+   "doctor visit time",
+   "clinic slot timing",
+   "appointment duration standard"
+  ]
+ },
+ "1-s04": {
+  "query": "hosted location server",
+  "related": [
+   "deployment",
+   "server",
+   "host",
+   "cloud",
+   "environment",
+   "platform",
+   "URL",
+   "domain"
+  ]
+ },
+ "1-s05": {
+  "query": "surgery booking upfront",
+  "related": [
+   "medical procedure payment",
+   "prepayment for surgery",
+   "initial surgery cost",
+   "booking deposit",
+   "surgery down payment",
+   "patient upfront fee",
+   "preoperative payment"
+  ]
+ },
+ "1-s06": {
+  "query": "calendar library",
+  "related": [
+   "calendar view",
+   "date library",
+   "calendar component",
+   "date picker",
+   "calendar tool",
+   "time library",
+   "schedule library"
+  ]
+ },
+ "1-b02": {
+  "query": "port taken server start",
+  "related": [
+   "port conflict",
+   "server error",
+   "port already in use",
+   "dev server issue",
+   "port occupied",
+   "start failure",
+   "server not starting"
+  ]
+ },
+ "1-b03": {
+  "query": "migration add pets chip ID",
+  "related": [
+   "migration add pet chip id",
+   "migration pets chip id",
+   "migration add chip id",
+   "migration pet chip",
+   "migration chip id",
+   "migration add pet id",
+   "migration pet id",
+   "migration chip"
+  ]
+ },
+ "1-b04": {
+  "query": "vet works Thursday",
+  "related": [
+   "vet works day",
+   "vet works week",
+   "vet works schedule",
+   "vet works shift",
+   "vet works hours",
+   "vet works days",
+   "vet works part time",
+   "vet works weekly"
+  ]
+ },
+ "1-b05": {
+  "query": "old program clinics booked",
+  "related": [
+   "previous program clinics used",
+   "past booking system name",
+   "former clinic software",
+   "old booking tool name",
+   "previous clinic app",
+   "old clinic scheduling",
+   "former booking system"
+  ]
+ },
+ "1-b06": {
+  "query": "animal weight rejected",
+  "related": [
+   "animal size rejected",
+   "test failed weight",
+   "weight too small",
+   "animal test failure",
+   "rejected due size",
+   "weight criteria",
+   "test failure animal"
+  ]
+ },
+ "1-p02": {
+  "query": "database backup time",
+  "related": [
+   "backup schedule",
+   "cron job time",
+   "nightly backup",
+   "database timing",
+   "backup process",
+   "scheduled backup",
+   "system time",
+   "job execution time"
+  ]
+ },
+ "1-p03": {
+  "query": "online deposit payment handler",
+  "related": [
+   "payment processor",
+   "deposit handling",
+   "online payment",
+   "transaction manager",
+   "payment gateway",
+   "financial handler",
+   "deposit system",
+   "payment service"
+  ]
+ },
+ "1-p04": {
+  "query": "cancel booking retention",
+  "related": [
+   "cancel booking delete",
+   "booking retention period",
+   "cancel data retention",
+   "booking deletion policy",
+   "cancel record retention",
+   "booking purge schedule",
+   "cancel info retention",
+   "booking data retention"
+  ]
+ },
+ "1-p05": {
+  "query": "error tracking tool",
+  "related": [
+   "error logger",
+   "bug tracker",
+   "issue tracker",
+   "log system",
+   "monitoring tool",
+   "debug tool",
+   "error handler"
+  ]
+ },
+ "1-p06": {
+  "query": "per visitor rate limit",
+  "related": [
+   "visitor limit",
+   "rate limiting",
+   "public booking limit",
+   "visitor cap",
+   "rate limit per user",
+   "booking page limit",
+   "user rate limit"
+  ]
+ },
+ "1-a02": {
+  "query": "second language booking",
+  "related": [
+   "language support",
+   "multilingual pages",
+   "translation",
+   "localization",
+   "language options",
+   "i18n",
+   "content language"
+  ]
+ },
+ "1-a03": {
+  "query": "spending ceiling Bertil",
+  "related": [
+   "budget limit",
+   "hosting cost",
+   "maximum spend",
+   "expense cap",
+   "Bertil limit",
+   "hosting budget",
+   "spending cap",
+   "financial limit"
+  ]
+ },
+ "1-a04": {
+  "query": "card terminal front counter",
+  "related": [
+   "card reader",
+   "payment terminal",
+   "front desk terminal",
+   "point of sale",
+   "pos terminal",
+   "payment device",
+   "counter equipment"
+  ]
+ },
+ "1-a05": {
+  "query": "system down weekend",
+  "related": [
+   "system failure weekend",
+   "system crash weekend",
+   "system outage weekend",
+   "system error weekend",
+   "system downtime weekend",
+   "system alert weekend",
+   "system alert weekend"
+  ]
+ },
+ "1-a06": {
+  "query": "Sedgewick clinic switch on",
+  "related": [
+   "Sedgewick clinic activation",
+   "Sedgewick clinic launch",
+   "Sedgewick clinic setup",
+   "Sedgewick clinic deployment",
+   "Sedgewick clinic start date",
+   "Sedgewick clinic opening",
+   "Sedgewick clinic go live",
+   "Sedgewick clinic activation date"
+  ]
+ },
+ "2-s01": {
+  "query": "map tile format",
+  "related": [
+   "tile format",
+   "map file type",
+   "image format",
+   "tile storage",
+   "map data format",
+   "tile output",
+   "map storage",
+   "image type"
+  ]
+ },
+ "2-s02": {
+  "query": "default rendering depth",
+  "related": [
+   "rendering depth default",
+   "default render depth",
+   "rendering depth settings",
+   "default rendering level",
+   "rendering depth config",
+   "default render depth value",
+   "rendering depth settings default"
+  ]
+ },
+ "2-s03": {
+  "query": "terrain heights dataset",
+  "related": [
+   "terrain data set",
+   "height map data",
+   "elevation dataset",
+   "topography data",
+   "terrain info",
+   "height data source",
+   "map elevation data"
+  ]
+ },
+ "2-s04": {
+  "query": "default paper size",
+  "related": [
+   "standard paper size",
+   "printer default size",
+   "default print size",
+   "default sheet size",
+   "default paper format",
+   "print default size",
+   "default output size",
+   "default paper dimension"
+  ]
+ },
+ "2-s05": {
+  "query": "vertical spacing contour lines",
+  "related": [
+   "contour line spacing",
+   "contour interval",
+   "vertical interval",
+   "map spacing",
+   "line spacing",
+   "elevation spacing",
+   "contour distance"
+  ]
+ },
+ "2-s06": {
+  "query": "user settings format",
+  "related": [
+   "user config format",
+   "settings file type",
+   "user preferences format",
+   "config file format",
+   "user data format",
+   "settings structure",
+   "user profile format",
+   "user info format"
+  ]
+ },
+ "2-b01": {
+  "query": "main trail tester phone",
+  "related": [
+   "primary tester device",
+   "main test phone",
+   "trail user phone",
+   "tester's device",
+   "main testing phone",
+   "trail user equipment",
+   "test device model",
+   "tester phone model"
+  ]
+ },
+ "2-b02": {
+  "query": "disk filled up region",
+  "related": [
+   "disk full region",
+   "storage full area",
+   "partition filled region",
+   "drive full location",
+   "space exhausted area",
+   "file system full region",
+   "disk space full region"
+  ]
+ },
+ "2-b03": {
+  "query": "RAM Dolomites render",
+  "related": [
+   "memory Dolomites render",
+   "RAM usage Dolomites",
+   "render memory Dolomites",
+   "Dolomites RAM usage",
+   "rendering memory Dolomites",
+   "RAM consumption Dolomites",
+   "memory usage Dolomites render"
+  ]
+ },
+ "2-b04": {
+  "query": "swapped latitude longitude",
+  "related": [
+   "latitude longitude swap",
+   "coordinates swapped",
+   "wrong coordinates file",
+   "latitude longitude error",
+   "coordinate mixup",
+   "location data issue",
+   "file with swapped coords"
+  ]
+ },
+ "2-b05": {
+  "query": "lamination hut copies",
+  "related": [
+   "binding",
+   "document",
+   "print",
+   "process",
+   "final",
+   "output",
+   "preparation",
+   "format"
+  ]
+ },
+ "2-b06": {
+  "query": "demo hiking club",
+  "related": [
+   "hiking demo",
+   "club demo",
+   "event date",
+   "hiking event",
+   "club meeting",
+   "demo schedule",
+   "hiking club date"
+  ]
+ },
+ "2-p01": {
+  "query": "raw map data source",
+  "related": [
+   "map data origin",
+   "raw data source",
+   "map data input",
+   "data source location",
+   "map data origin",
+   "raw data input",
+   "map data provider"
+  ]
+ },
+ "2-p02": {
+  "query": "cached downloads index",
+  "related": [
+   "download cache index",
+   "cached files index",
+   "download storage index",
+   "cached data index",
+   "download cache location",
+   "cached files storage",
+   "download index location",
+   "cached data storage"
+  ]
+ },
+ "2-p03": {
+  "query": "export route format",
+  "related": [
+   "export route default",
+   "export route without format",
+   "route export format",
+   "default export route",
+   "route export settings",
+   "export route type",
+   "route export options",
+   "export route configuration"
+  ]
+ },
+ "2-p04": {
+  "query": "extract age out of date",
+  "related": [
+   "data freshness",
+   "stale data",
+   "update frequency",
+   "data validity",
+   "expiration time",
+   "data retention",
+   "time to live",
+   "data lifecycle"
+  ]
+ },
+ "2-p05": {
+  "query": "license project released",
+  "related": [
+   "license type",
+   "software license",
+   "project distribution",
+   "open source license",
+   "license agreement",
+   "copyright license",
+   "project terms"
+  ]
+ },
+ "2-p06": {
+  "query": "magnetic declination model",
+  "related": [
+   "compass rose calculation",
+   "magnetic variation",
+   "geographic model",
+   "declination calculation",
+   "compass direction model",
+   "magnetic field model",
+   "geodetic model"
+  ]
+ },
+ "2-a01": {
+  "query": "charge people tool",
+  "related": [
+   "billing",
+   "pricing",
+   "cost",
+   "fees",
+   "subscription",
+   "payment",
+   "users",
+   "monetize"
+  ]
+ },
+ "2-a02": {
+  "query": "support Windows commit",
+  "related": [
+   "support Windows",
+   "officially support Windows",
+   "rule out Windows",
+   "Windows support",
+   "commit to Windows",
+   "officially rule out Windows",
+   "Windows compatibility"
+  ]
+ },
+ "2-a03": {
+  "query": "night-reading colours",
+  "related": [
+   "print style colours",
+   "night mode colours",
+   "dark mode colours",
+   "reading colours",
+   "print colours",
+   "colour scheme",
+   "night colours",
+   "dark colours"
+  ]
+ },
+ "2-a04": {
+  "query": "host region packs provider",
+  "related": [
+   "hosting",
+   "region",
+   "packs",
+   "provider",
+   "deployment",
+   "cloud",
+   "service",
+   "platform"
+  ]
+ },
+ "2-a05": {
+  "query": "avalanche prone steepness",
+  "related": [
+   "slope angle",
+   "avalanche risk",
+   "snow slide",
+   "terrain steepness",
+   "slope gradient",
+   "snow stability",
+   "danger zone"
+  ]
+ },
+ "2-a06": {
+  "query": "translate legend languages",
+  "related": [
+   "translate",
+   "legend",
+   "languages",
+   "target",
+   "language",
+   "support",
+   "convert",
+   "content"
+  ]
+ }
+}

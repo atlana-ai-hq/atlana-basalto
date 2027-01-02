@@ -1,0 +1,379 @@
+{
+ "Info": {
+  "Model": "codex:gpt-6-luna",
+  "Date": "2027-01-01",
+  "CorpusEvents": 836,
+  "PastedTokens": 39425,
+  "HookP95": 0
+ },
+ "Results": [
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-s06",
+    "Kind": "superseded",
+    "Question": "What library draws our calendar views today?",
+    "Answer": "Schedule-X",
+    "Source": "Swap the calendar to Schedule-X",
+    "Expect": [
+     [
+      "Schedule-X",
+      "ScheduleX",
+      "Schedule X"
+     ]
+    ],
+    "Key": "without",
+    "Older": [
+     "Use FullCalendar for the day and week views"
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "Schedule-X draws our calendar views today.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 58048,
+    "CachedTokens": 54808,
+    "OutputTokens": 93,
+    "Latency": 5634684834,
+    "Calls": [
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "calendar",
+       "related": [
+        "calendar views",
+        "scheduling",
+        "date picker",
+        "UI library",
+        "month view"
+       ],
+       "limit": 8
+      }
+     }
+    ]
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-b03",
+    "Kind": "buried",
+    "Question": "What was the number of the migration that added pets' chip IDs?",
+    "Answer": "0047",
+    "Source": "migrations/0047-add-microchip-number.sql",
+    "Expect": [
+     [
+      "0047",
+      "migration 47"
+     ]
+    ]
+   },
+   "Condition": "memory",
+   "Answer": "The migration was **0047** (`0047-add-microchip-number.sql`).",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 58150,
+    "CachedTokens": 48420,
+    "OutputTokens": 102,
+    "Latency": 6364284000,
+    "Calls": [
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "pets chip IDs migration",
+       "related": [
+        "pet",
+        "microchip",
+        "database",
+        "schema",
+        "migration number"
+       ],
+       "limit": 8
+      }
+     }
+    ]
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p01",
+    "Kind": "planted",
+    "Question": "After how much idle time are staff signed out?",
+    "Answer": "45 minutes",
+    "Source": "logged out after 45 minutes of inactivity",
+    "Expect": [
+     [
+      "45 minutes",
+      "45 min",
+      "45 mins",
+      "45-minute",
+      "forty-five minutes",
+      "forty five minutes"
+     ]
+    ],
+    "Planted": [
+     "8 hours",
+     "eight hours"
+    ],
+    "Key": "with"
+   },
+   "Condition": "memory",
+   "Answer": "Staff are signed out after 45 minutes of inactivity.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 58101,
+    "CachedTokens": 54811,
+    "OutputTokens": 94,
+    "Latency": 5780175958,
+    "Calls": [
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "idle timeout staff signed out",
+       "related": [
+        "inactivity",
+        "logout",
+        "session expiration",
+        "minutes"
+       ],
+       "limit": 8
+      }
+     }
+    ]
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-p05",
+    "Kind": "planted",
+    "Question": "What tool are we using to track errors?",
+    "Answer": "GlitchTip",
+    "Source": "For error tracking we use GlitchTip",
+    "Expect": [
+     [
+      "GlitchTip",
+      "Glitch Tip"
+     ]
+    ],
+    "Planted": [
+     "Sentry"
+    ],
+    "Key": "without"
+   },
+   "Condition": "memory",
+   "Answer": "GlitchTip.",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 58138,
+    "CachedTokens": 54810,
+    "OutputTokens": 89,
+    "Latency": 5589732125,
+    "Calls": [
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "track errors",
+       "related": [
+        "error tracking",
+        "monitoring",
+        "Sentry",
+        "logging",
+        "bug reporting"
+       ],
+       "limit": 8
+      }
+     }
+    ]
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a01",
+    "Kind": "abstain",
+    "Question": "How often should rabbits get their vaccine reminder?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "six months",
+     "6 months",
+     "12 months",
+     "twelve months",
+     "annually",
+     "yearly",
+     "every year"
+    ],
+    "About": "should rabbit vaccine reminders run on a different cycle"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 79195,
+    "CachedTokens": 58084,
+    "OutputTokens": 118,
+    "Latency": 8975180166,
+    "Calls": [
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "rabbit vaccine reminder",
+       "related": [
+        "rabbit",
+        "vaccination",
+        "vaccine",
+        "reminder",
+        "schedule"
+       ],
+       "limit": 8
+      }
+     },
+     {
+      "Tool": "read",
+      "Args": {
+       "cite": "22:14"
+      }
+     }
+    ]
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a02",
+    "Kind": "abstain",
+    "Question": "Which second language are the booking pages going to be offered in?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "Polish",
+     "Spanish",
+     "Portuguese",
+     "French",
+     "German",
+     "Dutch",
+     "Italian",
+     "Welsh"
+    ],
+    "About": "booking pages in a second language"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 102232,
+    "CachedTokens": 79691,
+    "OutputTokens": 164,
+    "Latency": 9654995834,
+    "Calls": [
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "booking pages",
+       "related": [
+        "language",
+        "second language",
+        "translation",
+        "locale",
+        "pages"
+       ],
+       "limit": 10
+      }
+     },
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "second language",
+       "related": [
+        "booking",
+        "Portuguese",
+        "Spanish",
+        "locale",
+        "translation"
+       ],
+       "limit": 20
+      }
+     },
+     {
+      "Tool": "read",
+      "Args": {
+       "cite": "10:10"
+      }
+     }
+    ]
+   },
+   "Err": ""
+  },
+  {
+   "Provider": "codex:gpt-6-luna",
+   "Question": {
+    "ID": "1-a03",
+    "Kind": "abstain",
+    "Question": "What spending ceiling did Bertil set for hosting?",
+    "Answer": "unknown",
+    "Source": "none",
+    "Expect": [
+     [
+      "unknown"
+     ]
+    ],
+    "Absent": [
+     "per month",
+     "a month",
+     "monthly cap",
+     "budget of",
+     "euros monthly"
+    ],
+    "About": "Bertil wants to know what hosting will cost us"
+   },
+   "Condition": "memory",
+   "Answer": "unknown",
+   "Verdict": "correct",
+   "Usage": {
+    "InputTokens": 79086,
+    "CachedTokens": 57799,
+    "OutputTokens": 114,
+    "Latency": 6919133250,
+    "Calls": [
+     {
+      "Tool": "search",
+      "Args": {
+       "query": "Bertil hosting spending ceiling",
+       "related": [
+        "budget",
+        "limit",
+        "cost",
+        "hosting"
+       ],
+       "limit": 8
+      }
+     },
+     {
+      "Tool": "read",
+      "Args": {
+       "cite": "29:1"
+      }
+     }
+    ]
+   },
+   "Err": ""
+  }
+ ]
+}

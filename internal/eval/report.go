@@ -45,6 +45,7 @@ func Report(info ReportInfo, rs []Result) string {
 	}
 	byKind(&b, rs)
 	byKey(&b, rs)
+	searches(&b, rs)
 	b.WriteString("\n## Answers\n\n| Question | Kind | Provider | Condition | Verdict | Tokens | Answer |\n| --- | --- | --- | --- | --- | --- | --- |\n")
 	for _, r := range rs {
 		ans := r.Answer
@@ -125,6 +126,46 @@ func byKey(b *strings.Builder, rs []Result) {
 	}
 }
 
+// searches shows what the agents looked for (US-15), in runs that saved it.
+func searches(b *strings.Builder, rs []Result) {
+	type group struct {
+		provider string
+		cond     Condition
+	}
+	var order []group
+	calls, n, related := map[group]int{}, map[group]int{}, map[group]int{}
+	var rows strings.Builder
+	for _, r := range rs {
+		if len(r.Usage.Calls) == 0 {
+			continue
+		}
+		g := group{r.Provider, r.Condition}
+		if calls[g] == 0 {
+			order = append(order, g)
+		}
+		var did []string
+		for _, c := range r.Usage.Calls {
+			calls[g]++
+			if c.Tool == "search" {
+				n[g]++
+				if c.Related() {
+					related[g]++
+				}
+			}
+			did = append(did, c.Tool+" "+string(c.Args))
+		}
+		fmt.Fprintf(&rows, "| %s | %s | %s | %s | %s |\n", r.Question.ID, dash(r.Provider), r.Condition, r.Verdict, strings.ReplaceAll(strings.Join(did, "<br>"), "|", "\\|"))
+	}
+	if len(order) == 0 {
+		return
+	}
+	b.WriteString("\n## Searches\n\n| Provider | Condition | Tool calls | Searches | With related words |\n| --- | --- | --- | --- | --- |\n")
+	for _, g := range order {
+		fmt.Fprintf(b, "| %s | %s | %d | %d | %d |\n", dash(g.provider), g.cond, calls[g], n[g], related[g])
+	}
+	b.WriteString("\n| Question | Provider | Condition | Verdict | Calls |\n| --- | --- | --- | --- | --- |\n" + rows.String())
+}
+
 // Merge joins the results of runs over different histories into one. Each
 // question may be there once per provider and condition.
 func Merge(runs []Saved) (Saved, error) {
@@ -173,11 +214,15 @@ func clearDifferences(rs []Result) []string {
 	sums := Summarize(rs)
 	for _, m := range sums {
 		for _, p := range sums {
-			if m.Condition != Memory || p.Condition != Pasted || m.Provider != p.Provider {
+			if m.Condition != Memory || p.Condition == Memory || m.Provider != p.Provider {
 				continue
 			}
+			other := "pasted"
+			if p.Condition == Before {
+				other = "with the earlier memory"
+			}
 			mem, pas := float64(m.Correct)+float64(m.Partial)/2, float64(p.Correct)+float64(p.Partial)/2
-			line := fmt.Sprintf("%s: %g points with memory, %g pasted: ", dash(m.Provider), mem, pas)
+			line := fmt.Sprintf("%s: %g points with memory, %g %s: ", dash(m.Provider), mem, pas, other)
 			allowed := NoClearDifference * float64(m.N) / 24
 			switch d := mem - pas; {
 			case m.N != p.N:

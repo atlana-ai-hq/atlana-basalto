@@ -15,6 +15,8 @@ type Condition string
 const (
 	// Memory: the model has the Basalto MCP server and nothing pasted.
 	Memory Condition = "memory"
+	// Before: like Memory, with an earlier Basalto (US-15).
+	Before Condition = "memory-before"
 	// Pasted: the whole corpus is pasted into the prompt, no tools.
 	Pasted Condition = "pasted"
 )
@@ -26,6 +28,7 @@ type Usage struct {
 	OutputTokens int
 	CostUSD      float64 `json:",omitempty"` // the CLI's own estimate; 0 when it gives none
 	Latency      time.Duration
+	Calls        []Call `json:",omitempty"` // Basalto tool calls, when the run saves them (US-15)
 }
 
 // Model answers one prompt. With Memory it must have the Basalto MCP

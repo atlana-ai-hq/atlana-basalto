@@ -78,6 +78,15 @@ func main() {
 		check(err)
 		w := eval.Writer{Bin: *bin, Model: *model, Brief: string(text), Tries: *tries, MaxCost: *maxCost, Log: os.Stdout}
 		check(w.Write(ctx, *n, *about, *dir))
+	case "tap":
+		// An MCP server between an agent and Basalto that saves the calls (US-15).
+		fs := flag.NewFlagSet("tap", flag.ExitOnError)
+		log := fs.String("log", "", "file to append the tool calls to")
+		fs.Parse(os.Args[2:])
+		if *log == "" || fs.NArg() == 0 {
+			usage()
+		}
+		check(eval.Tap(ctx, *log, fs.Args(), os.Stdin, os.Stdout, os.Stderr))
 	case "run":
 		fs := flag.NewFlagSet("run", flag.ExitOnError)
 		model := fs.String("model", "claude-sonnet-5-5", "model for claude -p (single-provider run)")
@@ -96,6 +105,7 @@ func main() {
 		maxCost := fs.Float64("max-cost", 0, "stop once the CLIs' own cost estimates reach this many dollars (0: no cap)")
 		maxInput := fs.Int("max-input-tokens", 0, "stop once the providers that report no cost used this many input tokens (0: no cap)")
 		basalto := fs.String("basalto", "basalto", "basalto binary for the MCP server")
+		before := fs.String("before", "", "an earlier basalto binary: ask every question with its memory too (US-15)")
 		fs.Parse(os.Args[2:])
 		qs, err := eval.LoadQuestions(*questions)
 		check(err)
@@ -158,15 +168,17 @@ func main() {
 			check(os.WriteFile(*results, raw, 0o644))
 			check(os.WriteFile(*out, []byte(eval.Report(sv.Info, sv.Results)), 0o644))
 		}
+		self, err := os.Executable()
+		check(err)
 		stopped := ""
 		for _, spec := range strings.Split(list, ",") {
 			name, mdl, _ := strings.Cut(strings.TrimSpace(spec), ":")
 			var m eval.Model
 			switch name {
 			case "claude", "claude-nofacts":
-				m = eval.ClaudeCLI{Model: mdl, Basalto: *basalto, DBPath: db, WorkDir: work, Timeout: 5 * time.Minute, NoFacts: name == "claude-nofacts"}
+				m = eval.ClaudeCLI{Model: mdl, Basalto: *basalto, Before: *before, Tap: self, DBPath: db, WorkDir: work, Timeout: 5 * time.Minute, NoFacts: name == "claude-nofacts"}
 			case "codex":
-				m = eval.CodexCLI{Model: mdl, Basalto: *basalto, DBPath: db, WorkDir: work, Timeout: 5 * time.Minute}
+				m = eval.CodexCLI{Model: mdl, Basalto: *basalto, Before: *before, Tap: self, DBPath: db, WorkDir: work, Timeout: 5 * time.Minute}
 			case "ollama":
 				m = eval.Ollama{Model: mdl, NumCtx: *numCtx, Recall: recall, Rewrite: *rewrite, Tools: toolSrv, Timeout: 2 * time.Minute}
 			default:
@@ -176,6 +188,9 @@ func main() {
 			conds := []eval.Condition{eval.Memory, eval.Pasted}
 			if *memOnly {
 				conds = conds[:1]
+			}
+			if *before != "" {
+				conds = slices.Insert(conds, 1, eval.Before)
 			}
 			label := ""
 			if *providers != "" {

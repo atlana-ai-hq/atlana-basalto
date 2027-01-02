@@ -590,10 +590,10 @@ func TestInProcessToolsMatchProtocol(t *testing.T) {
 	}
 }
 
-func TestSearchWidensWhenNoEventHasEveryWord(t *testing.T) {
+func TestSearchTakesAnyWord(t *testing.T) {
 	s := server(t, world(t), "shared", "")
 	out, isErr := call(t, s, "search", map[string]any{"query": "sqlite zebraquux"})
-	if isErr || !strings.Contains(out, `No event has every word of "sqlite zebraquux"`) || !strings.Contains(strings.ToLower(out), "«sqlite»") {
+	if isErr || !strings.Contains(out, `an event may have only some of the words`) || !strings.Contains(strings.ToLower(out), "«sqlite»") {
 		t.Fatalf("%v %s", isErr, out)
 	}
 	out, _ = call(t, s, "search", map[string]any{"query": "zebraquux", "kind": "error"})

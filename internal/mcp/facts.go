@@ -131,6 +131,9 @@ func labels(fs []fact) (l factLabels) {
 
 func (f fact) line(l factLabels) string {
 	k := field(f.Key, 100)
+	if f.Key == "" {
+		k = "no key"
+	}
 	if l.ns {
 		k += " (" + f.Namespace + ")"
 	}

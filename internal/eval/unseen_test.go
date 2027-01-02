@@ -243,9 +243,14 @@ func TestMergeAndKeys(t *testing.T) {
 // The published files are the ones whose fingerprint was pushed before the
 // first answer, and the histories and questions are what the writer sent.
 func TestUnseenFilesAreTheAnnouncedOnes(t *testing.T) {
-	t.Parallel()
+	t.Run("US-14", func(t *testing.T) { t.Parallel(); announced(t, "eval/unseen/", 1, 2) })
+	t.Run("US-15", func(t *testing.T) { t.Parallel(); announced(t, "eval/related/", 3, 4) })
+}
+
+func announced(t *testing.T, dir string, histories ...int) {
+	t.Helper()
 	read := func(name string) []byte {
-		b, err := os.ReadFile(repo("eval/unseen/" + name))
+		b, err := os.ReadFile(repo(dir + name))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -260,7 +265,7 @@ func TestUnseenFilesAreTheAnnouncedOnes(t *testing.T) {
 			t.Errorf("%s isn't the announced file", sums[i+1])
 		}
 	}
-	for n := 1; n <= 2; n++ {
+	for _, n := range histories {
 		var tries []Attempt
 		if err := json.Unmarshal(read(fmt.Sprintf("writer-%d.json", n)), &tries); err != nil {
 			t.Fatal(err)

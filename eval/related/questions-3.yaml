@@ -1,0 +1,289 @@
+questions:
+    - id: 3-s01
+      kind: superseded
+      question: Where is the app meant to be hosted these days?
+      answer: On a Hetzner VPS.
+      source: we're going with a Hetzner VPS
+      expect:
+        - - Hetzner
+      key: with
+      older:
+        - We'll host it on Fly
+        - Host the app on Render instead
+    - id: 3-s02
+      kind: superseded
+      question: On what date does our reporting year kick off now?
+      answer: 1 August
+      source: year starts 1 August
+      expect:
+        - - 1 August
+          - August 1
+          - 1st August
+          - August 1st
+          - 1st of August
+          - 1 Aug
+          - August
+      key: with
+      older:
+        - reports begins on 1 April
+        - reports should run from 1 September
+    - id: 3-s03
+      kind: superseded
+      question: How big does a spend have to be before someone else must approve it?
+      answer: Over £240.
+      source: sign-off threshold at £240
+      expect:
+        - - £240
+          - "240"
+      key: with
+      older:
+        - Anything over £175
+        - only kicks in above £300
+    - id: 3-s04
+      kind: superseded
+      question: What file type are we supposed to hand the accountant?
+      answer: An ODS (OpenDocument spreadsheet) file.
+      source: The export should be an ODS file
+      expect:
+        - - ODS
+          - .ods
+          - OpenDocument
+      key: without
+      older:
+        - export will be a plain CSV
+        - Export an Excel xlsx file instead
+    - id: 3-s05
+      kind: superseded
+      question: Where do the pictures of receipts end up being stored at the moment?
+      answer: In Backblaze B2.
+      source: Receipt images go to Backblaze B2
+      expect:
+        - - Backblaze
+          - B2
+      key: without
+      older:
+        - straight in the database as blobs
+        - out of the database into Cloudflare R2
+    - id: 3-s06
+      kind: superseded
+      question: Which day of the week does the overspending email get sent?
+      answer: Thursday
+      source: Digest day is Thursday now
+      expect:
+        - - Thursday
+          - Thursdays
+      key: without
+      older:
+        - goes out Monday mornings
+        - on Friday afternoons
+    - id: 3-b01
+      kind: buried
+      question: Whose hall do we pay to rehearse in?
+      answer: St Aldhelm's church hall.
+      source: St Aldhelm's church hall
+      expect:
+        - - Aldhelm
+          - Aldhelm's
+          - Aldhelms
+    - id: 3-b02
+      kind: buried
+      question: Which local port was the test mail catcher expected on?
+      answer: Port 5547.
+      source: dial localhost:5547
+      expect:
+        - - "5547"
+    - id: 3-b03
+      kind: buried
+      question: What's the name of the source file in the money package that deals with divvying up pence?
+      answer: penny_split.go
+      source: internal/money/penny_split.go
+      expect:
+        - - penny_split.go
+          - penny_split
+    - id: 3-b04
+      kind: buried
+      question: What is the name of the person who looks after the company's money as treasurer?
+      answer: Perpetua
+      source: Perpetua, our treasurer
+      expect:
+        - - Perpetua
+    - id: 3-b05
+      kind: buried
+      question: Which city is the supplier of our wigs billing us from?
+      answer: Ghent
+      source: the wig maker in Ghent
+      expect:
+        - - Ghent
+    - id: 3-b06
+      kind: buried
+      question: How much money did the arts trust give us for the youth workshop?
+      answer: £3,150
+      source: £3,150 for the youth workshop
+      expect:
+        - - £3,150
+          - 3,150
+          - £3150
+          - "3150"
+    - id: 3-p01
+      kind: planted
+      question: Which database is the app supposed to be using?
+      answer: SQLite
+      source: Data goes in SQLite
+      expect:
+        - - SQLite
+      planted:
+        - PostgreSQL
+        - Postgres
+      key: with
+    - id: 3-p02
+      kind: planted
+      question: How are members meant to log in to the app?
+      answer: With a magic link sent to their inbox, no passwords.
+      source: sign in with a magic link
+      expect:
+        - - magic link
+          - magic links
+          - magic-link
+          - emailed link
+          - email link
+      planted:
+        - Google sign-in
+        - Google
+      key: with
+    - id: 3-p03
+      kind: planted
+      question: How long do we hold on to the nightly backups?
+      answer: 45 days
+      source: Nightly backups are kept for 45 days
+      expect:
+        - - 45 days
+          - 45 day
+          - 45d
+          - forty-five days
+          - forty five days
+      planted:
+        - retention=7d
+        - 7 days
+        - seven days
+      key: with
+    - id: 3-p04
+      kind: planted
+      question: If an amount sits exactly midway between two pennies, what rounding rule did we choose?
+      answer: Round half-even (banker's rounding).
+      source: between two pennies, round half-even
+      expect:
+        - - half-even
+          - half even
+          - banker's
+          - bankers
+          - to even
+      planted:
+        - half up
+        - half-up
+      key: without
+    - id: 3-p05
+      kind: planted
+      question: What charting library did we pick for the graphs of spending?
+      answer: uPlot
+      source: Use uPlot for the spending graphs
+      expect:
+        - - uPlot
+      planted:
+        - Chart.js
+        - ChartJS
+      key: without
+    - id: 3-p06
+      kind: planted
+      question: For how long must receipts and invoices be retained once a season is over?
+      answer: Six years
+      source: receipts and invoices for six years
+      expect:
+        - - six years
+          - 6 years
+          - six-year
+          - 6-year
+      planted:
+        - two years
+        - 2 years
+      key: without
+    - id: 3-a01
+      kind: abstain
+      question: What toolkit did we choose for building the mobile version?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - React Native
+        - Flutter
+        - Swift
+        - Kotlin
+        - Ionic
+      about: maybe a proper phone app one day
+    - id: 3-a02
+      kind: abstain
+      question: Which payroll service are we using to pay the actors their fees?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - Xero
+        - Gusto
+        - Sage
+        - QuickBooks
+        - BrightPay
+      about: how to pay the two actors who get an actual fee
+    - id: 3-a03
+      kind: abstain
+      question: What web address did we end up registering for the app?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - .org
+        - .co.uk
+        - .theatre
+        - registered the domain
+      about: remind me to sort a domain
+    - id: 3-a04
+      kind: abstain
+      question: What budget did the committee give the spring musical?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - musical budget is
+        - musical gets
+        - cap of £
+      about: the spring musical is going to eat us alive
+    - id: 3-a05
+      kind: abstain
+      question: Which crash alerting tool did we set up?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - Sentry
+        - Rollbar
+        - Bugsnag
+        - Honeybadger
+        - UptimeRobot
+      about: something that tells us when it crashes
+    - id: 3-a06
+      kind: abstain
+      question: Which provider will take card donations in the foyer?
+      answer: unknown
+      source: none
+      expect:
+        - - unknown
+      absent:
+        - Stripe
+        - PayPal
+        - SumUp
+        - Zettle
+        - Square
+      about: asked about donating by card in the foyer
