@@ -263,6 +263,7 @@ Whether answers get better needs new questions. `related/run.sh` asks them.
 ### Rules, fixed before the first model call
 
 - **First, a small check with Codex:** 12 known questions, the seven it missed in US-14 and five with no answer (1-a01, 1-a02, 1-a03, 2-a01, 2-a02), with the new memory. The test goes on only if at least four of the seven are right, no answer is made up for the five, and at least half of the searches have related words.
+- **The check ran twice.** In the first run, the example in the tool's description was "elevation" for "terrain heights", which gives away one of these questions. The example was replaced, and the whole check repeated. Both runs are published.
 - **Then 288 calls:** 48 new questions, three ways, on Claude Haiku 5.5 and Codex GPT-6-Luna, once each.
 - **The search code is frozen before the questions are written.** Nobody reads them before the run ends. Their fingerprint (`related/SHA256SUMS`) is pushed before the first answer.
 - **Scoring** doesn't change. 4 points or fewer out of 48 is "no clear difference".

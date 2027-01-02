@@ -30,7 +30,7 @@ func init() {
 			schema: obj(map[string]any{
 				"query": str("Words to find. Events with any of them match; accents, case and word endings are ignored"),
 				"related": map[string]any{"type": "array", "items": map[string]any{"type": "string"},
-					"description": "3 to 8 other words the history may use for the same thing: synonyms, broader and narrower terms, technical names. For \"terrain heights\": [\"elevation\", \"altitude\", \"DEM\"]"},
+					"description": "3 to 8 other words the history may use for the same thing: synonyms, broader and narrower terms, technical names. For \"login\": [\"sign-in\", \"authentication\", \"SSO\"]"},
 				"project":    str("Only sessions whose project path is or is under this path"),
 				"agent":      str("Only this agent, e.g. claude or moon:ui"),
 				"kind":       map[string]any{"type": "string", "enum": kinds},
